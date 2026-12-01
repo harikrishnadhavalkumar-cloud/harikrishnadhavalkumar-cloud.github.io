@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://unpkg.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src data: blob: 'self'; media-src data: blob: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; worker-src blob:"><script>(function(){
+var noop=function(){return Promise.resolve({})};
+try{window.fetch=function(){return Promise.reject(new Error('preview copy: offline'))};}catch(e){}
+try{window.XMLHttpRequest=function(){return{open:function(){},send:function(){},setRequestHeader:function(){},abort:function(){},addEventListener:function(){}}}}catch(e){}
+try{window.WebSocket=function(){return{send:function(){},close:function(){},addEventListener:function(){}}}}catch(e){}
+try{navigator.sendBeacon=function(){return false}}catch(e){}
+try{window.open=function(){return null}}catch(e){}
+try{window.claude=new Proxy(function(){},{get:function(t,k){if(k==='then')return undefined;return window.claude},apply:function(){return noop()}})}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)||/^(mailto|tel):/i.test(h)){e.preventDefault();toast('Preview copy: links are switched off')}},true);
+document.addEventListener('submit',function(e){e.preventDefault()},true);
+document.addEventListener('DOMContentLoaded',function(){
+  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · click around freely, nothing here is live';
+  r.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(20,18,46,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;pointer-events:none;max-width:calc(100vw - 24px)';
+  document.body.appendChild(r)});
+function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;background:#16142E;color:#fff;font:600 13px system-ui;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+})();</script>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=55664bee-668c-4d5b-aff8-cff3ed1b4ca2
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Univest Studio</title>
+<meta name="description" content="Drop a design. Get every App Store size, checked, saved and packed.">
+<meta name="univest-studio" content="1">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+/* Layout concept: command-deck. Left = the Vault (saved history), centre = the live Core + pipeline, right = the six-size Output pack. */
+:root{
+  --bg:#03050b; --panel:rgba(14,22,44,.58); --panel-solid:#0b1226; --glass-edge:rgba(130,190,255,.18);
+  --line:rgba(120,170,255,.16); --line2:rgba(110,210,255,.42);
+  --fg:#eaf2ff; --dim:#8fa6cf; --mute:#5b719b;
+  --cyan:#33e6ff; --violet:#8f7bff; --pink:#ff56d6; --lime:#7dffb2; --amber:#ffc45c; --red:#ff6b7d;
+  --glow:0 0 28px rgba(51,230,255,.30);
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;overflow-x:hidden}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:radial-gradient(38% 34% at 15% 10%,rgba(51,230,255,.17),transparent 70%),radial-gradient(34% 38% at 90% 18%,rgba(143,123,255,.20),transparent 70%),
+             radial-gradient(40% 36% at 55% 105%,rgba(255,86,214,.11),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(2.5%,-3%,0) scale(1.06)}}
+.vignette{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55))}
+.wrap{position:relative;z-index:1;max-width:1560px;margin:0 auto;padding-block:20px 56px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--cyan)}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;position:relative}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,rgba(51,230,255,.22),rgba(143,123,255,.16));border:1px solid var(--line2);box-shadow:var(--glow)}
+.mark::after{content:"";position:absolute;inset:-5px;border-radius:17px;border:1px solid transparent;border-top-color:var(--cyan);border-right-color:var(--violet);animation:spin 5s linear infinite}
+.mark svg{width:26px;height:26px}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font:700 22px/1 var(--display);letter-spacing:.2em;margin:0;text-transform:uppercase;background:linear-gradient(90deg,#fff,#a9e8ff 55%,#c4b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 small{display:block;font:500 10px/1.6 var(--mono);letter-spacing:.3em;color:var(--mute);margin-top:6px;-webkit-text-fill-color:var(--mute)}
+.spacer{flex:1}
+.pill{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--dim);display:inline-flex;align-items:center;gap:9px;background:rgba(8,13,28,.7);backdrop-filter:blur(8px)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+.dot.off{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+@keyframes pulse{50%{opacity:.3}}
+.btn{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(51,230,255,.14),rgba(51,230,255,.04));color:var(--fg);padding:10px 16px;border-radius:11px;font:600 11.5px var(--mono);letter-spacing:.13em;text-transform:uppercase;transition:.2s;position:relative;overflow:hidden}
+.btn:hover{box-shadow:var(--glow);border-color:var(--cyan);transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn:focus-visible,.drop:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.icon:focus-visible,.tile:focus-visible,.vitem:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn.ghost{background:transparent;border-color:var(--line)}
+.btn.primary{background:linear-gradient(120deg,var(--cyan),var(--violet) 60%,var(--pink));color:#04060d;border:0;box-shadow:0 10px 36px rgba(51,230,255,.26)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.danger{border-color:rgba(255,107,125,.5);background:rgba(255,107,125,.08);color:var(--red)}
+.btn.danger:hover{box-shadow:0 0 24px rgba(255,107,125,.3);border-color:var(--red)}
+.btn.sm{padding:7px 11px;font-size:10.5px}
+.btn[disabled]{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
+.flow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fstep{flex:1 1 200px;display:flex;align-items:center;gap:11px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(9,15,32,.55);backdrop-filter:blur(8px)}
+.fstep b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--mono);color:var(--cyan);border:1px solid var(--line2);box-shadow:inset 0 0 10px rgba(51,230,255,.15)}
+.fstep span{font:500 12px/1.35 var(--body);color:var(--dim)} .fstep span em{display:block;font:600 12.5px var(--display);color:var(--fg);font-style:normal;letter-spacing:.02em}
+.alert{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:16px;font-size:13px}
+.alert.warn{border-color:rgba(255,196,92,.5);background:rgba(255,196,92,.07);color:var(--amber)}
+.alert.good{border-color:rgba(125,255,178,.4);background:rgba(125,255,178,.06);color:var(--lime)}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr) 430px;gap:16px;align-items:start}
+@media(max-width:1280px){.grid{grid-template-columns:320px minmax(0,1fr)}.col-out{grid-column:1/-1}}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{position:relative;background:var(--panel);border:1px solid var(--glass-edge);border-radius:18px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:16px;min-width:0;
+  box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.panel::before,.panel::after{content:"";position:absolute;width:16px;height:16px;border:1.5px solid var(--cyan);opacity:.7;pointer-events:none}
+.panel::before{left:-1px;top:-1px;border-right:0;border-bottom:0;border-top-left-radius:18px}
+.panel::after{right:-1px;bottom:-1px;border-left:0;border-top:0;border-bottom-right-radius:18px;border-color:var(--violet)}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ph h2{margin:0;font:600 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.ph h2 i{font-style:normal;color:var(--cyan)}
+.chip{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:7px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chip.ok{color:var(--lime);border-color:rgba(125,255,178,.45)} .chip.run{color:var(--cyan);border-color:rgba(51,230,255,.55)}
+.chip.err{color:var(--red);border-color:rgba(255,107,125,.55)} .chip.warn{color:var(--amber);border-color:rgba(255,196,92,.55)}
+.search{width:100%;background:rgba(4,7,16,.75);color:var(--fg);border:1px solid var(--line);border-radius:11px;padding:10px 12px 10px 34px;font:400 12.5px var(--mono);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b719b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:10px center;background-size:16px}
+.vlist{display:flex;flex-direction:column;gap:9px;margin-top:12px;max-height:560px;overflow:auto;padding-right:2px}
+.vitem{display:grid;grid-template-columns:20px 46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:13px;background:rgba(8,13,28,.6);transition:.2s;cursor:pointer;position:relative}
+.vitem:hover{border-color:var(--line2);transform:translateX(2px)}
+.vitem.sel{border-color:var(--cyan);box-shadow:var(--glow),inset 0 0 24px rgba(51,230,255,.07)}
+.vitem input{accent-color:#33e6ff;width:15px;height:15px;margin:0}
+.vitem img{width:46px;height:62px;object-fit:cover;border-radius:7px;border:1px solid var(--line);display:block}
+.vitem .t{font:600 13px var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vitem .m{font:400 10px var(--mono);color:var(--mute);letter-spacing:.06em;margin-top:2px}
+.vitem .r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.icon{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--mute);transition:.2s;padding:0}
+.icon:hover{color:var(--red);border-color:rgba(255,107,125,.6);box-shadow:0 0 16px rgba(255,107,125,.25)}
+.icon svg{width:15px;height:15px}
+.vbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.vfoot{margin-top:12px;font:400 10px var(--mono);color:var(--mute);letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:13px;padding:26px 14px;text-align:center;color:var(--mute);font:400 12px/1.6 var(--mono)}
+.drop{position:relative;border:1.5px dashed var(--line2);border-radius:16px;padding:26px 16px;text-align:center;overflow:hidden;transition:.25s;background:rgba(7,12,26,.55)}
+.drop.over{border-color:var(--cyan);box-shadow:inset 0 0 50px rgba(51,230,255,.18),var(--glow);background:rgba(51,230,255,.07)}
+.drop::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(180deg,transparent,rgba(51,230,255,.18),transparent);animation:scan 3.4s linear infinite;pointer-events:none}
+@keyframes scan{to{top:120%}}
+.drop b{display:block;font:600 15px var(--display);letter-spacing:.1em;margin-bottom:4px;text-transform:uppercase}
+.drop span{color:var(--mute);font:400 11px var(--mono)}
+.drop svg{width:32px;height:32px;margin-bottom:8px;color:var(--cyan);filter:drop-shadow(0 0 8px rgba(51,230,255,.6))}
+.core{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center;margin:16px 0 8px}
+@media(max-width:560px){.core{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.orb{position:relative;width:150px;height:150px}
+.orb svg{width:150px;height:150px;transform:rotate(-90deg)}
+.orb .trk{stroke:rgba(120,170,255,.14)}
+.orb .val{stroke:url(#og);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 8px rgba(51,230,255,.7))}
+.orb .spin{animation:spin 9s linear infinite;transform-origin:50% 50%;stroke:rgba(143,123,255,.45);stroke-dasharray:3 9}
+.orb .num{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.orb .num b{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#9fe6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orb .num span{font:500 9px var(--mono);letter-spacing:.24em;color:var(--mute);margin-top:6px;text-transform:uppercase}
+.orb.busy .val{animation:glow 1.4s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 16px rgba(255,86,214,.8))}}
+.cname{font:700 18px var(--display);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmeta{font:400 11px/1.7 var(--mono);color:var(--mute);margin-top:4px}
+.stage{display:grid;grid-template-columns:42px 1fr auto;gap:13px;align-items:center;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:rgba(8,13,28,.55);margin-bottom:10px;position:relative}
+.stage::before{content:"";position:absolute;left:33px;top:100%;height:10px;width:1px;background:linear-gradient(var(--line2),transparent)}
+.stage:last-child::before{display:none}
+.node{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);font:600 11px var(--mono);color:var(--dim);position:relative}
+.stage.run{border-color:rgba(51,230,255,.4);box-shadow:inset 0 0 24px rgba(51,230,255,.06)}
+.stage.run .node{color:var(--cyan);border-color:var(--cyan);box-shadow:var(--glow)}
+.stage.run .node::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-right-color:var(--pink);animation:spin 1s linear infinite}
+.stage.ok .node{color:var(--lime);border-color:var(--lime)} .stage.err .node{color:var(--red);border-color:var(--red)}
+.stage h3{margin:0;font:600 13.5px var(--display);letter-spacing:.06em}
+.stage p{margin:2px 0 0;color:var(--mute);font:400 11px/1.5 var(--mono);overflow-wrap:anywhere}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));transition:width .5s}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.log{font:400 11px/1.7 var(--mono);color:var(--mute);max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(3,6,14,.75);margin-top:12px}
+.log b{color:var(--cyan);font-weight:500}.log .e{color:var(--red)}.log .g{color:var(--lime)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.stat{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:rgba(8,13,28,.55)}
+.stat b{display:block;font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.stat span{font:400 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.out-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{border:1px solid var(--line);border-radius:13px;padding:8px;background:rgba(8,13,28,.6);min-width:0;cursor:pointer;transition:.25s;text-align:left;width:100%;position:relative}
+.tile:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:translateY(-3px) perspective(600px) rotateX(2deg)}
+.tile.wide{grid-column:1/-1}
+.tile .pv{display:grid;place-items:center;border-radius:9px;background:repeating-conic-gradient(rgba(255,255,255,.035) 0 25%,transparent 0 50%) 0 0/14px 14px;min-height:96px;overflow:hidden}
+.tile img{max-width:100%;max-height:210px;display:block}
+.tile .cap{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;font:400 10px var(--mono);color:var(--dim);letter-spacing:.06em}
+.tile.slot{cursor:default}.tile.slot:hover{border-color:var(--line);box-shadow:none;transform:none}
+.tile.slot .pv{min-height:112px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 8px,transparent 8px 16px);color:var(--mute);font:400 11px/1.5 var(--mono);text-align:center;padding:12px}
+.scrim{position:fixed;inset:0;z-index:60;background:rgba(2,4,10,.78);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}
+.scrim.on{display:grid;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal{background:var(--panel-solid);border:1px solid var(--line2);border-radius:18px;padding:22px;max-width:460px;width:100%;box-shadow:0 30px 90px rgba(0,0,0,.6),var(--glow)}
+.modal h3{margin:0 0 8px;font:700 17px var(--display);letter-spacing:.04em}
+.modal p{margin:0 0 18px;color:var(--dim);font-size:13.5px;line-height:1.6}
+.modal .row{justify-content:flex-end}
+.lb{max-width:min(1100px,96vw);width:100%;padding:16px}
+.lb .stage-img{display:grid;place-items:center;border-radius:12px;background:repeating-conic-gradient(rgba(255,255,255,.04) 0 25%,transparent 0 50%) 0 0/16px 16px;max-height:72vh;overflow:auto}
+.lb img{max-width:100%;max-height:70vh;display:block}
+.lb .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.lb .nm{font:600 13px var(--mono);letter-spacing:.08em}
+.drawer{position:fixed;z-index:50;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--panel-solid);border-left:1px solid var(--line2);padding:22px max(18px,env(safe-area-inset-right,0px)) 30px 22px;overflow:auto;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.drawer.open{transform:none}
+.dscrim{position:fixed;inset:0;z-index:49;background:rgba(2,4,10,.6);opacity:0;pointer-events:none;transition:.3s}
+.dscrim.on{opacity:1;pointer-events:auto}
+label{display:block;font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:14px 0 6px}
+input[type=text],input[type=password],select,textarea{width:100%;background:rgba(3,6,14,.85);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 13px var(--mono)}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:10px 6px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.seg button.on{border-color:var(--cyan);color:var(--cyan);background:rgba(51,230,255,.08);box-shadow:var(--glow)}
+.rules{display:grid;gap:8px;margin-top:8px}
+.rule{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--dim)} .rule input{margin-top:3px;accent-color:#33e6ff}
+.note{font:400 11px/1.6 var(--mono);color:var(--mute);margin-top:8px}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);opacity:0;z-index:80;padding:11px 18px;border-radius:12px;border:1px solid var(--line2);background:var(--panel-solid);font:500 12px var(--mono);transition:.3s;max-width:92vw;box-shadow:var(--glow)}
+#toast.on{transform:translate(-50%,0);opacity:1}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(120,170,255,.25);border-radius:8px}
+/* official logo on a light plate (the logo has dark lettering, so it is never placed straight on the dark page) */
+.logoplate{position:relative;background:#fff;border-radius:14px;padding:7px 14px;display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 8px 34px rgba(51,230,255,.30)}
+.logoplate img{height:50px;width:auto;display:block}
+.logoplate::after{content:"";position:absolute;inset:-5px;border-radius:19px;border:1px solid transparent;border-top-color:var(--cyan);border-right-color:var(--violet);animation:spin 6s linear infinite;pointer-events:none}
+@media(max-width:520px){.logoplate img{height:40px}}
+/* ===== v2.1 polish: depth, light and motion ===== */
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes ang{to{--ang:360deg}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes ripple{0%{transform:scale(.55);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes floorMove{to{background-position:0 70px,0 70px,0 70px}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.floor{position:fixed;left:-25%;right:-25%;bottom:-8%;height:46%;z-index:0;pointer-events:none;
+  background:linear-gradient(transparent,rgba(51,230,255,.10)),repeating-linear-gradient(90deg,rgba(80,170,255,.20) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(80,170,255,.20) 0 1px,transparent 1px 72px);
+  transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);animation:floorMove 7s linear infinite;opacity:.85}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(51,230,255,.13),rgba(143,123,255,.07) 40%,transparent 68%);will-change:transform;transition:opacity .4s}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+h1{background-size:200% 100%;background-image:linear-gradient(90deg,#fff 0%,#9fe6ff 25%,#c9bcff 50%,#fff 75%,#9fe6ff 100%);animation:shimmer 7s linear infinite}
+h1 small{animation:none}
+.ticker{overflow:hidden;border-block:1px solid var(--line);margin:0 0 14px;background:linear-gradient(90deg,rgba(51,230,255,.05),rgba(143,123,255,.06),rgba(255,86,214,.05));border-radius:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .tk{display:flex;gap:42px;white-space:nowrap;width:max-content;padding:7px 0;font:500 10px var(--mono);letter-spacing:.26em;color:var(--mute);text-transform:uppercase;animation:marq 38s linear infinite}
+.ticker .tk b{color:var(--cyan);font-weight:600}
+.panel{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;border-color:rgba(130,190,255,.10)}
+.col-vault{animation-delay:.05s}.col-deck{animation-delay:.18s}.col-out{animation-delay:.3s}
+.panel::before{inset:-1px;left:-1px;top:-1px;width:auto;height:auto;border:0;border-radius:18px;padding:1px;opacity:1;
+  background:conic-gradient(from var(--ang),transparent 0 50%,var(--cyan) 66%,var(--violet) 80%,var(--pink) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ang 8s linear infinite}
+.panel::after{left:14%;right:14%;top:0;bottom:auto;width:auto;height:1px;border:0;border-radius:0;opacity:.8;background:linear-gradient(90deg,transparent,rgba(170,235,255,.9),transparent)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s;pointer-events:none}
+.btn:hover::before{transform:translateX(130%)}
+.btn.primary{position:relative}
+.btn.primary::after{content:"";position:absolute;inset:-2px;border-radius:13px;background:inherit;filter:blur(14px);opacity:.45;z-index:-1}
+.drop::before{content:"";position:absolute;left:50%;top:34%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1px solid rgba(51,230,255,.55);animation:ripple 3s ease-out infinite;pointer-events:none}
+.drop svg{animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+.vitem{backdrop-filter:blur(4px)}
+.vitem.sel::before{content:"";position:absolute;left:-1px;top:14%;bottom:14%;width:3px;border-radius:3px;background:linear-gradient(var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+.tile{--mx:50%;--my:50%;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.tile:not(.slot)::after{content:"";position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.20),transparent 55%)}
+.tile:not(.slot):hover::after{opacity:1}
+.tile:hover{transform:translateY(-3px) perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.orb::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(51,230,255,.18),transparent 66%);animation:pulse 3.2s ease-in-out infinite}
+.orb.busy::before{background:radial-gradient(circle,rgba(255,86,214,.30),transparent 66%);animation-duration:1.2s}
+.stat b{background:linear-gradient(180deg,#fff,#8fdcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fstep{transition:.25s}.fstep:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:var(--glow)}
+.pill{box-shadow:inset 0 0 18px rgba(51,230,255,.06)}
+
+/* ===== v3: holo-HUD upgrade ===== */
+:root{--cyan:#2cf0ff;--violet:#9a6bff;--pink:#ff3fd0;--gold:#ffd36b}
+body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px)}
+.aurora{background:radial-gradient(40% 36% at 12% 8%,rgba(44,240,255,.24),transparent 70%),radial-gradient(36% 40% at 92% 16%,rgba(154,107,255,.28),transparent 70%),radial-gradient(42% 38% at 55% 108%,rgba(255,63,208,.18),transparent 70%)}
+.hero{position:relative;margin:4px 0 18px;padding:26px 28px;border-radius:22px;overflow:hidden;border:1px solid rgba(130,190,255,.16);
+  background:linear-gradient(120deg,rgba(44,240,255,.07),rgba(154,107,255,.09) 55%,rgba(255,63,208,.07)),rgba(8,12,26,.55);backdrop-filter:blur(14px);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero::before{content:"";position:absolute;inset:0;background:conic-gradient(from var(--ang),transparent 0 70%,rgba(44,240,255,.35) 80%,rgba(255,63,208,.35) 90%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;border-radius:22px;animation:ang 6s linear infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;right:-8%;top:-60%;width:46%;height:220%;background:radial-gradient(closest-side,rgba(154,107,255,.28),transparent);filter:blur(10px);pointer-events:none}
+.hero .eyebrow{font:500 11px var(--mono);letter-spacing:.34em;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.hero .eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.hero h2{margin:10px 0 8px;font:700 clamp(26px,4.2vw,50px)/1.05 var(--display);letter-spacing:-.01em;position:relative}
+.hero h2 .holo{background:linear-gradient(100deg,#2cf0ff,#9a6bff 30%,#ff3fd0 55%,#ffd36b 78%,#2cf0ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite;filter:drop-shadow(0 0 18px rgba(154,107,255,.45))}
+.hero p{margin:0;color:var(--dim);font-size:14px;max-width:640px;position:relative}
+.hero .hud{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative}
+.hero .hud span{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line2);border-radius:9px;background:rgba(4,8,18,.6);color:var(--fg);display:inline-flex;gap:8px;align-items:center}
+.hero .hud span i{font-style:normal;color:var(--gold)}
+.hero .hud .clk{margin-left:auto;color:var(--cyan);font-variant-numeric:tabular-nums;box-shadow:0 0 22px rgba(44,240,255,.15)}
+.hero .sweep{position:absolute;top:0;bottom:0;width:120px;left:-160px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.10),transparent);transform:skewX(-18deg);animation:sweep 6.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,55%{left:-160px}100%{left:120%}}
+.panel{box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 60px rgba(120,80,255,.07),inset 0 1px 0 rgba(255,255,255,.06);transform-style:preserve-3d}
+.panel .ph h2 i{text-shadow:0 0 12px var(--cyan)}
+.drop{background:radial-gradient(120% 120% at 50% 0%,rgba(44,240,255,.10),transparent 60%),rgba(7,12,26,.6);border-image:none;border-color:rgba(44,240,255,.55);box-shadow:inset 0 0 40px rgba(44,240,255,.06),0 0 30px rgba(44,240,255,.10)}
+.drop b{font-size:17px;background:linear-gradient(90deg,#fff,#9fe9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.drop:hover{box-shadow:inset 0 0 60px rgba(44,240,255,.16),0 0 46px rgba(44,240,255,.28);transform:translateY(-2px);transition:.25s}
+.btn.primary{background:linear-gradient(110deg,#2cf0ff,#9a6bff 55%,#ff3fd0,#ffd36b);background-size:220% 100%;animation:shimmer 5s linear infinite;box-shadow:0 10px 44px rgba(154,107,255,.45)}
+.orb svg{filter:drop-shadow(0 0 14px rgba(44,240,255,.35))}
+.orb .num b{font-size:38px;filter:drop-shadow(0 0 12px rgba(44,240,255,.5))}
+.stage.run{background:linear-gradient(90deg,rgba(44,240,255,.10),transparent 70%),rgba(8,13,28,.55);box-shadow:0 0 30px rgba(44,240,255,.12),inset 0 0 24px rgba(44,240,255,.06)}
+.stage.ok{border-color:rgba(125,255,178,.30)}
+.tile{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tile:not(.slot):hover{box-shadow:0 18px 50px rgba(44,240,255,.25),0 0 0 1px var(--cyan)}
+.logoplate{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 8px 44px rgba(44,240,255,.45),0 0 90px rgba(154,107,255,.25)}
+.vitem:hover{background:linear-gradient(90deg,rgba(44,240,255,.08),transparent),rgba(8,13,28,.6)}
+.mouse-spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:71;background:var(--cyan);box-shadow:0 0 12px var(--cyan),0 0 24px var(--violet);animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+#boot{position:fixed;inset:0;z-index:200;background:#02040a;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#boot.done{opacity:0;visibility:hidden}
+#boot .bx{text-align:center}
+#boot .logoplate{margin:0 auto 22px;width:max-content;animation:rise .8s both}
+#boot .bt{font:500 11px var(--mono);letter-spacing:.4em;color:var(--cyan);text-transform:uppercase;min-height:16px}
+#boot .bb{width:260px;height:2px;background:var(--line);margin:16px auto 0;border-radius:2px;overflow:hidden}
+#boot .bb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));box-shadow:0 0 14px var(--cyan);animation:boot 1.5s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes boot{to{width:100%}}
+@media(max-width:700px){.hero{padding:20px 18px}.hero .hud .clk{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.floor,#glow,#fx{display:none}}
+.sizepick{margin:16px 0 4px;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;background:rgba(8,13,28,.55)}
+.sp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sp-h b{font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.sp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.spc{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;cursor:pointer;font:500 12px var(--mono);color:var(--dim);transition:.2s;user-select:none}
+.spc input{accent-color:#2cf0ff;width:15px;height:15px;margin:0}
+.spc small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.spc.on{border-color:var(--cyan);color:var(--fg);background:rgba(44,240,255,.08);box-shadow:0 0 18px rgba(44,240,255,.12)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.tabs button{border:1px solid var(--line);background:rgba(8,13,28,.55);border-radius:14px;padding:12px 14px;text-align:left;transition:.2s}
+.tabs button b{display:block;font:700 14px var(--display);letter-spacing:.06em;text-transform:uppercase}
+.tabs button small{display:block;font:400 10.5px var(--mono);color:var(--mute);margin-top:3px}
+.tabs button.on{border-color:var(--cyan);background:linear-gradient(120deg,rgba(44,240,255,.14),rgba(154,107,255,.12));box-shadow:0 0 24px rgba(44,240,255,.18)}
+body[data-tab="classic"] #sizePick,body[data-tab="classic"] #expSize{display:none}
+@media(max-width:560px){.tabs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="boot"><div class="bx"><div class="logoplate"><img src="logo.png" alt="Univest" width="117" height="50"></div><div class="bt" id="bootT">Initialising studio</div><div class="bb"><i></i></div></div></div>
+<canvas id="net"></canvas><div class="aurora"></div><div class="floor"></div><div id="glow"></div><div class="vignette"></div><canvas id="fx"></canvas>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logoplate"><img src="logo.png" alt="Univest, where money moves together" width="117" height="50"></div>
+      <h1>Studio<small>STORE SCREENSHOT ENGINE · v2</small></h1>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill"><span class="dot" id="engDot"></span><span id="engLabel">Engine</span></span>
+    <button class="btn ghost" id="openSettings">Settings</button>
+    <button class="btn primary" id="runAll" disabled>Run all designs</button>
+  </header>
+
+  <section class="hero" aria-label="Welcome"><div class="sweep"></div>
+    <div class="eyebrow">Univest · store screenshot engine</div>
+    <h2>Drop one design.<br><span class="holo">Get all six App Store sizes.</span></h2>
+    <p>Three portrait and three landscape sizes, pixel exact, checked by the QA gate and packed in one ZIP. No editing, no waiting around.</p>
+    <div class="hud"><span><i>◆</i> 6 sizes</span><span><i>◆</i> exact pixels</span><span><i>◆</i> auto QA</span><span><i>◆</i> history vault</span><span class="clk" id="hudClk">--:--:--</span></div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div class="tk">
+    <span><b>◆</b> six exact sizes per design</span><span><b>◆</b> qa gate on every file</span><span><b>◆</b> history vault saved on this device</span><span><b>◆</b> chatgpt draws the wide layout</span><span><b>◆</b> one click zip export</span><span><b>◆</b> no podium · equal margins · nothing cropped</span>
+    <span><b>◆</b> six exact sizes per design</span><span><b>◆</b> qa gate on every file</span><span><b>◆</b> history vault saved on this device</span><span><b>◆</b> chatgpt draws the wide layout</span><span><b>◆</b> one click zip export</span><span><b>◆</b> no podium · equal margins · nothing cropped</span>
+  </div></div>
+
+  <div class="flow">
+    <div class="fstep"><b>1</b><span><em>Upload</em>Drop one or many ads</span></div>
+    <div class="fstep"><b>2</b><span><em>3 vertical</em>Instant, in your browser</span></div>
+    <div class="fstep"><b>3</b><span><em>3 horizontal</em>Drawn by ChatGPT</span></div>
+    <div class="fstep"><b>4</b><span><em>Save &amp; export</em>History vault + ZIP</span></div>
+  </div>
+  <div class="alert" id="engineAlert" role="status"></div>
+
+  <div class="grid">
+    <section class="panel col-vault" aria-label="History vault">
+      <div class="ph"><h2><i>▣</i> Vault · History</h2><span class="chip" id="vCount">0 saved</span></div>
+      <input class="search" id="vsearch" type="text" placeholder="Search designs" autocomplete="off" aria-label="Search history">
+      <div class="vlist" id="vlist"></div>
+      <div class="vbar">
+        <button class="btn sm ghost" id="selAll">Select all</button>
+        <button class="btn sm" id="expSel" disabled>ZIP selected</button>
+        <button class="btn sm primary" id="expSize" disabled style="width:100%">ZIP all by size</button>
+        <button class="btn sm danger" id="delSel" disabled>Delete selected</button>
+      </div>
+      <div class="vfoot"><span id="vStore">History saved in this browser</span><button class="btn sm danger" id="delAll" style="padding:4px 8px">Clear all</button></div>
+    </section>
+
+    <section class="panel col-deck" aria-label="Command deck">
+      <div class="ph"><h2><i>◈</i> Command deck</h2><span class="chip" id="selChip">No design</span></div>
+      <div class="tabs" id="tabs" role="tablist"><button role="tab" data-tab="classic"><b>Classic</b><small>each design → all 6 sizes</small></button><button role="tab" data-tab="size"><b>By size</b><small>pick sizes → all designs in one ZIP</small></button></div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop designs here or press Enter to browse">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <b>Drop designs here</b><span>PNG · JPG · WEBP · up to 20 designs at once · or click to browse</span>
+        <input id="file" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="sizepick" id="sizePick"><div class="sp-h"><b>Sizes to make</b><span><button class="btn sm ghost" id="spAll">All</button> <button class="btn sm ghost" id="spPort">Tall only</button> <button class="btn sm ghost" id="spLand">Wide only</button></span></div><div class="sp-g" id="spGrid"></div><p class="note" id="spNote"></p><button class="btn primary" id="runSize" style="width:100%;margin-top:10px" disabled>Run selected designs &amp; download ZIP</button><p class="note" id="rsNote"></p></div>
+      <div class="core">
+        <div class="orb" id="orb">
+          <svg viewBox="0 0 150 150"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33e6ff"/><stop offset=".6" stop-color="#8f7bff"/><stop offset="1" stop-color="#ff56d6"/></linearGradient></defs>
+            <circle class="trk" cx="75" cy="75" r="60" fill="none" stroke-width="8"/>
+            <circle class="spin" cx="75" cy="75" r="70" fill="none" stroke-width="2"/>
+            <circle class="val" id="orbVal" cx="75" cy="75" r="60" fill="none" stroke-width="8" stroke-dasharray="377" stroke-dashoffset="377"/></svg>
+          <div class="num"><b id="orbNum">0</b><span id="orbLbl">standby</span></div>
+        </div>
+        <div><div class="cname" id="cName">No design selected</div><div class="cmeta" id="cMeta">Drop a design or pick one from the vault.</div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" id="runSel" disabled>Run this design</button>
+            <button class="btn ghost" id="copyPrompt" disabled>Copy prompt</button>
+            <button class="btn ghost" id="manualDrop" disabled>Add landscape</button>
+            <input id="manualFile" type="file" accept="image/*" hidden>
+          </div></div>
+      </div>
+      <div id="pipe"></div>
+      <div class="log" id="log" aria-live="polite"><b>›</b> System ready. Drop a design to begin.</div>
+    </section>
+
+    <section class="panel col-out" aria-label="Output pack">
+      <div class="ph"><h2><i>◇</i> Output pack</h2><span class="chip" id="packChip">0 / 6</span></div>
+      <div class="stats">
+        <div class="stat"><b id="sDesigns">0</b><span>Designs</span></div>
+        <div class="stat"><b id="sFiles">0</b><span>Files</span></div>
+        <div class="stat"><b id="sPass">0</b><span>QA pass</span></div>
+      </div>
+      <div id="out"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="zipOne" disabled>Download this design (ZIP)</button>
+        <button class="btn danger" id="delOne" disabled>Delete</button>
+      </div>
+      <p class="note">Click any size to enlarge it, then save that single file.</p>
+    </section>
+  </div>
+</div>
+
+<div class="scrim" id="mConfirm" role="dialog" aria-modal="true"><div class="modal"><h3 id="mcT">Are you sure?</h3><p id="mcM"></p><div class="row"><button class="btn ghost" id="mcNo">Cancel</button><button class="btn danger" id="mcYes">Delete</button></div></div></div>
+<div class="scrim" id="mLb" role="dialog" aria-modal="true"><div class="modal lb"><div class="stage-img"><img id="lbImg" alt=""></div>
+  <div class="bar2"><span class="nm" id="lbName"></span><div class="row"><button class="btn sm ghost" id="lbPrev">‹ Prev</button><button class="btn sm ghost" id="lbNext">Next ›</button><button class="btn sm primary" id="lbSave">Save PNG</button><button class="btn sm ghost" id="lbClose">Close</button></div></div></div></div>
+
+<div class="dscrim" id="dscrim"></div>
+<aside class="drawer" id="drawer" aria-label="Settings">
+  <div class="ph"><h2 style="font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:0">Engine settings</h2><button class="btn ghost sm" id="closeSettings">Close</button></div>
+  <label>Landscape engine</label>
+  <div class="seg" id="modeSeg"><button data-m="bridge">ChatGPT helper</button><button data-m="api">API key</button><button data-m="proxy">Team proxy</button><button data-m="manual">Manual</button></div>
+  <div id="bridgeBox">
+    <p class="note" style="color:var(--dim);font-size:12px;line-height:1.7">Uses your own ChatGPT login. No API key and no extra money. You need Chrome, the free add-on, and to be logged in at chatgpt.com.</p>
+    <div class="alert" id="bridgeState" style="margin:10px 0"></div>
+    <p class="note" style="font-size:12px;line-height:1.8">Install once:<br>1. <a href="helper/Univest_ChatGPT_Helper.zip">Download the helper</a> and unzip it.<br>2. In Chrome open <b>chrome://extensions</b>, switch on <b>Developer mode</b>.<br>3. <b>Load unpacked</b> and pick the unzipped folder.<br>4. Reload this page.<br>ChatGPT works in a hidden tab. You stay on this page and the results appear here.</p>
+  </div>
+  <div id="apiBox" hidden><label for="apiKey">OpenAI API key</label><input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"><p class="note">Stays in this browser and goes straight to OpenAI.</p></div>
+  <div id="proxyBox" hidden><label for="proxyUrl">Proxy URL</label><input id="proxyUrl" type="text" placeholder="https://studio-proxy.yourteam.workers.dev"><label for="proxyPass">Team passcode</label><input id="proxyPass" type="password" autocomplete="off"></div>
+  <div id="manualBox" hidden><p class="note">Manual: copy the prompt, paste it into ChatGPT with your design attached, then press “Add landscape” and pick the result.</p></div>
+  <div id="apiOpts" hidden><label for="model">Image model</label><input id="model" type="text"><label for="quality">Quality</label><select id="quality"><option>high</option><option>xhigh</option><option>max</option><option>medium</option><option>auto</option></select><label for="gsize">Generate at (WxH)</label><input id="gsize" type="text"></div>
+  <label>Design rules (added to every prompt)</label><div class="rules" id="rules"></div>
+  <label for="extra">Extra instructions (optional)</label><textarea id="extra" placeholder="Anything special for this batch."></textarea>
+  <label for="promptPreview">Prompt preview</label><textarea id="promptPreview" readonly></textarea>
+</aside>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ============ CONFIG ============ */
+const PORT=[[1179,2556],[1206,2622],[886,1920]];
+const LAND=[[2556,1179],[2622,1206],[1920,886]];
+const ALL=[...PORT.map(s=>["portrait",...s]),...LAND.map(s=>["landscape",...s])];
+const skey=(w,h)=>w+"x"+h;
+const on=(w,h)=>state.tab==="classic"||!state.sizes||state.sizes.has(skey(w,h));
+const onPort=()=>PORT.filter(([w,h])=>on(w,h)),onLand=()=>LAND.filter(([w,h])=>on(w,h));
+const needN=()=>ALL.filter(([g,w,h])=>on(w,h)).length;
+const RULES=[
+ ["noPodium","No podium, platform, stone slab or disc under the hero. It floats on a clean background.",true],
+ ["margins","Equal empty space on all four sides, balanced layout, the whole width used, no big empty gaps.",true],
+ ["noCrop","Nothing cropped or cut at any edge. The whole phone / hero is fully visible.",true],
+ ["cardsApart","Floating cards must never touch the phone edge: either a clear gap or clearly layered on purpose.",true],
+ ["oneLine","Any small disclaimer goes on ONE single line at the bottom, centered.",true],
+ ["clean","No dark patches, blurry smudges, stray lines or dots, no extra objects.",true],
+ ["sharp","Text must be sharp and exactly the same words, fonts and colours as the original.",true]
+];
+const $=s=>document.querySelector(s);
+const SKEY="ustudio-sizes";
+const state={tab:(()=>{try{return localStorage.getItem("ustudio-tab")==="size"?"size":"classic"}catch{return "classic"}})(),sizes:(()=>{try{const a=JSON.parse(localStorage.getItem(SKEY)||"null");if(Array.isArray(a)&&a.length)return new Set(a)}catch{}return null})(),items:[],sel:null,checked:new Set(),q:"",persist:true,cfg:{mode:"bridge",model:"gpt-image-2.6-sunburst",quality:"high",gsize:"2160x992",rules:{},extra:"",key:"",proxy:"",pass:""}};
+
+/* ============ UTIL ============ */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),3600)}
+function log(m,c=""){const l=$("#log");const d=document.createElement("div");d.innerHTML='<b>›</b> <span class="'+c+'"></span>';d.querySelector("span").textContent=m;l.appendChild(d);l.scrollTop=l.scrollHeight}
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function mk(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function canvasBlob(c){return new Promise(r=>c.toBlob(r,"image/png"))}
+function clean(n){return n.replace(/\.[^.]+$/,"").replace(/[^a-z0-9]+/gi,"_").replace(/^_+|_+$/g,"")||"design"}
+function when(ts){const d=new Date(ts);const p=n=>String(n).padStart(2,"0");return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function dl(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
+
+/* ============ HISTORY STORE (IndexedDB) ============ */
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open("univest-studio",1);r.onupgradeneeded=()=>r.result.createObjectStore("designs",{keyPath:"id"});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function dbAll(){const d=await db();return new Promise((res,rej)=>{const q=d.transaction("designs").objectStore("designs").getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function dbPut(rec){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("designs","readwrite");t.objectStore("designs").put(rec);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function dbDel(id){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("designs","readwrite");t.objectStore("designs").delete(id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+async function persist(it){
+  if(!state.persist)return;
+  try{await dbPut({id:it.id,name:it.name,created:it.created,thumb:it.thumb,srcBlob:it.srcBlob,hasLand:it.hasLand,exported:!!it.exported,qa:it.qa||[],notes:it.notes||[],
+    outs:it.outs.map(o=>({w:o.w,h:o.h,group:o.group,blob:o.blob,pass:o.pass,meta:o.meta}))})}
+  catch(e){state.persist=false;renderVault();toast("History can't be saved in this browser mode.")}
+}
+async function loadHistory(){
+  try{const recs=await dbAll();
+    for(const r of recs){if(state.items.find(i=>i.id===r.id))continue;
+      state.items.push({id:r.id,name:r.name,created:r.created,thumb:r.thumb,srcBlob:r.srcBlob,img:null,stages:{},hasLand:r.hasLand,exported:r.exported,qa:r.qa,notes:r.notes,
+      outs:(r.outs||[]).map(o=>({...o,url:URL.createObjectURL(o.blob)}))});
+      const it=state.items[state.items.length-1];
+      if(it.outs.length){const ok=(m)=>({st:"ok",msg:m,pct:100});
+        it.stages={ingest:ok("Saved design loaded from your vault"),portrait:ok("3 vertical sizes ready"),
+          land:it.hasLand?ok("3 horizontal sizes ready"):{st:"idle",msg:"Horizontal not made yet",pct:0},
+          qa:it.qa&&it.qa.length?{st:"err",msg:it.qa.join(" · "),pct:100}:ok(`${it.outs.length} files · every size exact`),
+          pack:ok(it.hasLand?"Full set saved in your vault":"Vertical set saved · horizontal pending")}}}
+    state.items.sort((a,b)=>b.created-a.created);
+    if(!state.sel&&state.items[0])state.sel=state.items[0].id;
+  }catch(e){state.persist=false}
+}
+async function ensureImg(it){if(it.img)return it.img;it.img=await loadImg(URL.createObjectURL(it.srcBlob));return it.img}
+
+/* ============ IMAGE ENGINE ============ */
+function sharpen(c,amount=.9,thr=2){
+  const w=c.width,h=c.height,ctx=c.getContext("2d");
+  const b=mk(w,h),bx=b.getContext("2d");bx.filter="blur(1.4px)";bx.drawImage(c,0,0);
+  const o=ctx.getImageData(0,0,w,h),bl=bx.getImageData(0,0,w,h),a=o.data,z=bl.data;
+  for(let i=0;i<a.length;i+=4){for(let k=0;k<3;k++){const d=a[i+k]-z[i+k];if(d>thr||d<-thr){const v=a[i+k]+amount*d;a[i+k]=v<0?0:v>255?255:v}}}
+  ctx.putImageData(o,0,0);return c;
+}
+function edgeFill(ctx,img,sx,sy,sw,sh,dx,dy,dw,dh,blurPx){
+  const t=mk(dw,dh),tx=t.getContext("2d");tx.drawImage(img,sx,sy,sw,sh,0,0,dw,dh);
+  const u=mk(dw,dh),ux=u.getContext("2d");ux.filter=`blur(${blurPx}px)`;ux.drawImage(t,0,0);ctx.drawImage(u,dx,dy);
+}
+function fitPortrait(img,W,H,topShare=.34){
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const c=mk(W,H),ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";
+  const s=W/iw,nh=ih*s,drift=Math.abs(nh-H)/H;
+  if(drift<.012){ctx.drawImage(img,0,0,W,H);return {c,mode:"direct",drift}}
+  if(nh<H){const pad=H-nh,top=Math.round(pad*topShare),bot=Math.round(pad-top),y=top;
+    ctx.drawImage(img,0,y,W,Math.round(nh));
+    if(top>0)edgeFill(ctx,img,0,0,iw,3,0,0,W,top+6,22);
+    if(bot>0)edgeFill(ctx,img,0,ih-3,iw,3,0,y+Math.round(nh)-6,W,bot+6,22);
+    ctx.drawImage(img,0,0,iw,ih,0,y,W,Math.round(nh));return {c,mode:"extend-vertical",drift,pad:Math.round(pad)}}
+  const s2=H/ih,nw=iw*s2,pad=W-nw,l=Math.round(pad/2);
+  ctx.drawImage(img,l,0,Math.round(nw),H);
+  edgeFill(ctx,img,0,0,3,ih,0,0,l+6,H,22);edgeFill(ctx,img,iw-3,0,3,ih,l+Math.round(nw)-6,0,W-l-Math.round(nw)+6,H,22);
+  ctx.drawImage(img,0,0,iw,ih,l,0,Math.round(nw),H);return {c,mode:"extend-horizontal",drift,pad:Math.round(pad)}
+}
+function fitLandscape(img,W,H){
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const c=mk(W,H),ctx=c.getContext("2d");ctx.imageSmoothingQuality="high";
+  const s=H/ih,nw=iw*s,drift=Math.abs(nw-W)/W;
+  if(nw>=W){const cut=(nw-W)/2;ctx.drawImage(img,cut/s,0,W/s,ih,0,0,W,H);return {c,mode:drift<.012?"direct":"trim",drift}}
+  const l=Math.round((W-nw)/2),n=Math.round(nw);
+  ctx.drawImage(img,l,0,n,H);
+  edgeFill(ctx,img,0,0,3,ih,0,0,l+6,H,22);edgeFill(ctx,img,iw-3,0,3,ih,l+n-6,0,W-l-n+6,H,22);
+  ctx.drawImage(img,0,0,iw,ih,l,0,n,H);return {c,mode:"fill-sides",drift}
+}
+
+/* ============ PROMPT ============ */
+function buildPrompt(){
+  const on=k=>state.cfg.rules[k];const r=RULES.filter(x=>on(x[0])).map(x=>x[1]).join(" ");
+  let p="Recreate the attached portrait ad as a LANDSCAPE ad in an ultra-wide format (aspect ratio about 2.17 to 1, like 2556 x 1179 pixels). Keep the exact same visual style, background mood, fonts, colours, wording and spelling, and keep the same phone design and screen content. Read all the text in the design and keep every word exactly. LAYOUT: put the headline and sub-text block on the LEFT, large and aligned to the left margin, in the same order and styling as the original. Put the ENTIRE hero object (phone, trophy, mascot or product) on the RIGHT side, fully visible, with all its floating cards and callouts kept and clearly arranged around it. "+(r?"STRICT RULES: "+r:"");
+  if(state.cfg.extra.trim())p+=" EXTRA: "+state.cfg.extra.trim();return p;
+}
+
+/* ============ BRIDGE (Chrome add-on) ============ */
+const bridge={ok:false,pending:new Map()};
+window.addEventListener("message",e=>{
+  if(e.source!==window||!e.data||e.data.source!=="ubridge")return;const m=e.data;
+  if(m.type==="pong"){bridge.ok=true;renderSettings();refreshAll()}
+  if(m.type==="progress"){const p=bridge.pending.get(m.id);if(p)p.onProgress(m.text)}
+  if(m.type==="result"){const p=bridge.pending.get(m.id);if(p){bridge.pending.delete(m.id);m.ok?p.resolve(m):p.reject(new Error(m.error||"The helper reported an error."))}}
+});
+function pingBridge(){window.postMessage({source:"ustudio",type:"ping"},"*")}
+function askBridge(prompt,image,onProgress){return new Promise((resolve,reject)=>{const id="j"+Date.now();bridge.pending.set(id,{resolve,reject,onProgress});
+  window.postMessage({source:"ustudio",type:"gen",id,prompt,image},"*");
+  setTimeout(()=>{if(bridge.pending.has(id)){bridge.pending.delete(id);reject(new Error("ChatGPT took too long. Try again."))}},9*60*1000)})}
+
+/* ============ PIPELINE ============ */
+const STAGES=[["ingest","Ingest","Read the design and measure it",10],["portrait","Portrait engine","3 exact vertical sizes, local",30],["land","Landscape engine","ChatGPT draws the wide layout",40],["qa","QA gate","Exact pixels and sanity checks",10],["pack","Pack & save","Stored in your vault",10]];
+function setStage(it,key,st,msg,pct){it.stages[key]={st,msg:msg||it.stages[key]?.msg||"",pct:pct??it.stages[key]?.pct??0};if(state.sel===it.id)renderDeck()}
+function addOut(it,group,w,h,canvas,meta){
+  it.outs=it.outs.filter(o=>{if(o.w===w&&o.h===h){try{URL.revokeObjectURL(o.url)}catch{}return false}return true});
+  return canvasBlob(canvas).then(b=>{const o={w,h,group,blob:b,url:URL.createObjectURL(b),meta,pass:canvas.width===w&&canvas.height===h};
+    it.outs.push(o);it.outs.sort((a,b)=>(a.group==="portrait"?0:1)-(b.group==="portrait"?0:1)||b.w-a.w);refreshAll()})
+}
+async function runPortrait(it){
+  const P=onPort();if(!P.length){setStage(it,"portrait","ok","Skipped (no tall size ticked)",100);return}
+  setStage(it,"portrait","run",`Building ${P.length} exact size${P.length>1?"s":""}…`,8);const jobs=[];const img=await ensureImg(it);
+  for(let i=0;i<P.length;i++){const [W,H]=P[i];const r=fitPortrait(img,W,H);sharpen(r.c);
+    jobs.push(addOut(it,"portrait",W,H,r.c,{mode:r.mode,drift:r.drift}));setStage(it,"portrait","run",`${W}×${H} · ${r.mode}`,Math.round((i+1)/P.length*100));await sleep(50)}
+  await Promise.all(jobs);
+  const ext=it.outs.find(o=>o.group==="portrait"&&o.meta?.mode?.startsWith("extend"));
+  setStage(it,"portrait","ok",ext?`${P.length} vertical size${P.length>1?"s":""} ready · background extended to fit`:`${P.length} vertical size${P.length>1?"s":""} ready`,100);log(`${it.name}: vertical sizes done.`,"g");
+}
+async function finishLandscape(it,img){
+  const jobs=[];for(const [W,H] of onLand()){const r=fitLandscape(img,W,H);sharpen(r.c);jobs.push(addOut(it,"landscape",W,H,r.c,{mode:r.mode,drift:r.drift}))}
+  await Promise.all(jobs);setStage(it,"land","ok",`${onLand().length} horizontal size${onLand().length>1?"s":""} ready`,100);it.hasLand=true;
+}
+async function genLandscape(it){
+  const c=state.cfg;
+  if(!onLand().length){setStage(it,"land","ok","Skipped (no wide size ticked), ChatGPT not needed",100);return false}
+  if(it.hasLand&&onLand().every(([w,h])=>it.outs.some(o=>o.w===w&&o.h===h))){setStage(it,"land","ok","Wide sizes already made",100);return true}
+  if(c.mode==="manual"){setStage(it,"land","idle","Manual mode: press “Add landscape”",0);return false}
+  const prompt=buildPrompt();const img0=await ensureImg(it);
+  const src=mk(img0.naturalWidth,img0.naturalHeight);src.getContext("2d").drawImage(img0,0,0);
+  if(c.mode==="bridge"){
+    if(!bridge.ok){pingBridge();await sleep(600)}
+    if(!bridge.ok)throw new Error("Install the ChatGPT helper first (Settings > ChatGPT helper), then reload.");
+    setStage(it,"land","run","ChatGPT is working in a hidden tab. You can stay here…",12);let pct=12;
+    const r=await askBridge(prompt,src.toDataURL("image/png"),t=>{pct=Math.min(88,pct+2);setStage(it,"land","run",t,pct)});
+    const img=await loadImg(r.image);setStage(it,"land","run","Resizing to the 3 exact sizes…",92);await finishLandscape(it,img);
+    log(`${it.name}: horizontal made by ChatGPT (${img.naturalWidth}×${img.naturalHeight}).`,"g");return true;
+  }
+  const blob=await canvasBlob(src);const fd=new FormData();
+  fd.append("model",c.model);fd.append("prompt",prompt);fd.append("size",c.gsize);fd.append("quality",c.quality);fd.append("n","1");fd.append("image",new File([blob],"design.png",{type:"image/png"}));
+  let url,headers={};
+  if(c.mode==="api"){if(!c.key)throw new Error("Add your OpenAI API key in Settings.");url="https://api.openai.com/v1/images/edits";headers.Authorization="Bearer "+c.key}
+  else{if(!c.proxy)throw new Error("Add the proxy URL in Settings.");url=c.proxy.replace(/\/$/,"")+"/edits";headers["X-Studio-Passcode"]=c.pass}
+  setStage(it,"land","run","Asking the image service…",15);const t0=performance.now();
+  const tick=setInterval(()=>{const s=(performance.now()-t0)/1000;setStage(it,"land","run",`Generating… ${s.toFixed(0)}s`,Math.min(88,15+s*1.1))},1000);
+  let res;try{res=await fetch(url,{method:"POST",headers,body:fd})}finally{clearInterval(tick)}
+  if(!res.ok){let m=res.status+"";try{const j=await res.json();m=j.error?.message||m}catch{}throw new Error("Image service said: "+m)}
+  const j=await res.json();const b64=j.data?.[0]?.b64_json;if(!b64)throw new Error("No image came back.");
+  const img=await loadImg("data:image/png;base64,"+b64);setStage(it,"land","run","Resizing to the 3 exact sizes…",92);await finishLandscape(it,img);return true;
+}
+function runQA(it){
+  setStage(it,"qa","run","Checking pixels…",30);
+  const issues=[],notes=[];const need=ALL.filter(([g,w,h])=>on(w,h)&&(g==="portrait"||it.hasLand)).length;
+  if(it.outs.length<need)issues.push("missing sizes");
+  it.outs.filter(o=>on(o.w,o.h)).forEach(o=>{if(!o.pass)issues.push(`${o.w}×${o.h} wrong size`);
+    if(o.meta?.mode?.startsWith("extend"))notes.push("background extended");else if(o.group==="landscape"&&o.meta?.mode==="fill-sides")notes.push("sides filled");
+    else if(o.group==="landscape"&&o.meta?.mode==="trim"&&o.meta.drift>.03)issues.push(`${o.w}×${o.h} trimmed ${(o.meta.drift*100).toFixed(1)}%`)});
+  it.qa=issues;it.notes=[...new Set(notes)];
+  if(issues.length)setStage(it,"qa","err",issues.join(" · "),100);else setStage(it,"qa","ok",`${it.outs.length} files · every size exact${it.notes.length?" · "+it.notes.join(", "):""}`,100);
+  setStage(it,"pack",it.outs.length?"ok":"idle",!onLand().length||it.hasLand?"Saved to your vault":"Vertical set saved · horizontal pending",it.outs.length?100:0);
+}
+async function runItem(it){
+  state.sel=it.id;refreshAll();
+  try{
+    const img=await ensureImg(it);setStage(it,"ingest","ok",`${img.naturalWidth}×${img.naturalHeight} · ratio ${(img.naturalWidth/img.naturalHeight).toFixed(3)}`,100);
+    await runPortrait(it);
+    try{await genLandscape(it)}catch(e){setStage(it,"land","err",e.message,100);log(`${it.name}: ${e.message}`,"e");toast(e.message)}
+    runQA(it);await persist(it);
+    if(it.outs.length>=needN()&&needN()>0&&!(it.qa&&it.qa.length)){const o=$("#orb").getBoundingClientRect();burst(o.left+o.width/2,o.top+o.height/2);toast("All ticked sizes ready and checked.")}
+  }catch(e){log(e.message,"e");toast("Something failed: "+e.message)}
+  refreshAll();
+}
+
+/* ============ RENDER ============ */
+function sel(){return state.items.find(i=>i.id===state.sel)}
+function renderVault(){
+  const q=state.q.trim().toLowerCase();const list=state.items.filter(i=>!q||i.name.toLowerCase().includes(q));
+  $("#vCount").textContent=state.items.length+" saved";
+  $("#vlist").innerHTML=list.length?list.map(it=>`<div class="vitem ${it.id===state.sel?"sel":""}" data-id="${it.id}" tabindex="0" role="button" aria-label="Open ${esc(it.name)}">
+      <input type="checkbox" data-chk="${it.id}" ${state.checked.has(it.id)?"checked":""} aria-label="Select ${esc(it.name)}">
+      <img src="${it.thumb}" alt=""><div style="min-width:0"><div class="t">${esc(it.name)}</div><div class="m">${when(it.created)}${it.exported?" · exported":""}</div></div>
+      <div class="r"><span class="chip ${it.outs.length>=6?"ok":it.outs.length?"warn":""}">${it.outs.length}/6</span><button class="icon" data-del="${it.id}" aria-label="Delete ${esc(it.name)}" title="Delete">${TRASH}</button></div></div>`).join("")
+    :`<div class="empty">${state.items.length?"No design matches your search.":"Your vault is empty.<br>Every design you create is saved here with its six sizes."}</div>`;
+  const n=state.checked.size;$("#expSel").disabled=!n;{const k=state.items.filter(i=>i.outs.length).length;$("#expSize").disabled=!k;$("#expSize").textContent=n?`ZIP selected (${n}) by size`:`ZIP all ${k} designs by size`}$("#delSel").disabled=!n;$("#expSel").textContent=n?`ZIP selected (${n})`:"ZIP selected";$("#delSel").textContent=n?`Delete selected (${n})`:"Delete selected";
+  $("#delAll").disabled=!state.items.length;
+  $("#vStore").textContent=state.persist?"History is saved in this browser":"History not saved (private mode)";
+}
+function progressOf(it){let p=0;for(const [k,,,wt] of STAGES){const g=it.stages[k];if(g){p+=g.st==="ok"?wt:g.st==="run"?wt*(g.pct||0)/100:0}}
+  if(!Object.keys(it.stages).length&&it.outs.length)p=Math.round(it.outs.length/6*100);
+  if(it.outs.length>=6&&!it.stages.qa)p=100;return Math.min(100,Math.round(p))}
+function renderDeck(){
+  const it=sel();const box=$("#pipe");
+  $("#selChip").textContent=it?it.name:"No design";
+  const p=it?progressOf(it):0;const busy=!!it&&Object.values(it.stages).some(s=>s.st==="run");
+  $("#orbVal").style.strokeDashoffset=String(377*(1-p/100));countTo($("#orbNum"),p);$("#orbLbl").textContent=busy?"working":p>=100?"complete":it?"ready":"standby";
+  $("#orb").classList.toggle("busy",busy);
+  $("#cName").textContent=it?it.name:"No design selected";
+  $("#cMeta").textContent=it?`${it.outs.length}/6 sizes · saved ${when(it.created)}`:"Drop a design or pick one from the vault.";
+  if(!it){box.innerHTML="";return}
+  box.innerHTML=STAGES.map((s,i)=>{const g=it.stages[s[0]]||{st:"idle",msg:s[2],pct:0};
+    return `<div class="stage ${g.st}"><div class="node">${g.st==="ok"?"✓":g.st==="err"?"!":String(i+1).padStart(2,"0")}</div><div><h3>${s[1]}</h3><p>${esc(g.msg||s[2])}</p><div class="bar"><i style="width:${g.pct||0}%"></i></div></div><span class="chip ${g.st==="ok"?"ok":g.st==="run"?"run":g.st==="err"?"err":""}">${g.st==="idle"?"wait":g.st}</span></div>`}).join("");
+}
+function renderOut(){
+  const it=sel();const box=$("#out");$("#packChip").textContent=(it?it.outs.length:0)+" / 6";
+  if(!it){box.innerHTML='<div class="empty">Pick a design from the vault or drop a new one.<br>All six sizes show up here.</div>';return}
+  const busy=it.stages.land&&it.stages.land.st==="run";
+  box.innerHTML='<div class="out-grid">'+ALL.map(([g,w,h])=>{const o=it.outs.find(x=>x.w===w&&x.h===h);
+    if(o)return `<button class="tile ${w>h?"wide":""}" data-open="${w}x${h}" aria-label="Enlarge ${w} by ${h}"><div class="pv"><img src="${o.url}" alt="${w}×${h}"></div><div class="cap"><span>${w}×${h}</span><span class="chip ${o.pass?"ok":"err"}">${o.pass?"exact":"off"}</span></div></button>`;
+    if(!on(w,h))return `<div class="tile slot ${w>h?"wide":""}"><div class="pv">Not ticked, skipped</div><div class="cap"><span>${w}×${h}</span><span class="chip">off</span></div></div>`;
+    const why=g==="portrait"?"Press “Run this design”":busy?"ChatGPT is drawing the wide version…":state.cfg.mode==="manual"?"Add a landscape by hand, or connect the helper.":bridge.ok||state.cfg.mode!=="bridge"?"Waiting to be made":"Install the helper to make this";
+    return `<div class="tile slot ${w>h?"wide":""}"><div class="pv">${why}</div><div class="cap"><span>${w}×${h}</span><span class="chip ${busy?"run":""}">${busy?"drawing":"waiting"}</span></div></div>`}).join("")+"</div>";
+}
+function renderStats(){
+  const files=state.items.reduce((a,i)=>a+i.outs.length,0),pass=state.items.reduce((a,i)=>a+i.outs.filter(o=>o.pass).length,0);
+  countTo($("#sDesigns"),state.items.length);countTo($("#sFiles"),files);countTo($("#sPass"),pass);
+  const it=sel();$("#runAll").disabled=!state.items.length;$("#runSel").disabled=!it;$("#copyPrompt").disabled=!it;$("#manualDrop").disabled=!it;
+  $("#zipOne").disabled=!(it&&it.outs.length);$("#delOne").disabled=!it;
+}
+function renderAlert(){
+  const a=$("#engineAlert"),m=state.cfg.mode;
+  if(m==="manual"){a.className="alert warn";a.innerHTML='<span>Horizontal sizes are not automatic in Manual mode. Connect the ChatGPT helper to get all six sizes on their own.</span><button class="btn sm" id="alertBtn">Connect now</button>'}
+  else if(m==="bridge"&&!bridge.ok){a.className="alert warn";a.innerHTML='<span>The ChatGPT helper is not detected. Install the free Chrome add-on (1 minute) to get all six sizes automatically with your own ChatGPT login.</span><button class="btn sm" id="alertBtn">Get the helper</button>'}
+  else if(m==="bridge"){a.className="alert good";a.innerHTML='<span>ChatGPT helper connected. Drop designs and all six sizes are made on their own. Stay logged in at chatgpt.com.</span>'}
+  else{a.className="alert good";a.innerHTML='<span>AI engine connected. Every design produces all six sizes on its own.</span>'}
+  const b=$("#alertBtn");if(b)b.onclick=()=>$("#openSettings").click();
+}
+function renderTabs(){
+  document.body.dataset.tab=state.tab;
+  document.querySelectorAll("#tabs button").forEach(b=>{const o=b.dataset.tab===state.tab;b.classList.toggle("on",o);b.setAttribute("aria-selected",o)});
+  const k=state.checked.size||state.items.length,b=$("#runSize");if(b){b.disabled=!state.items.length;b.textContent=`Run ${state.checked.size?state.checked.size+" selected":"all "+state.items.length} design${k===1?"":"s"} & download ZIP`}
+  const r=$("#rsNote");if(r)r.textContent=needN()===0?"Tick at least one size above.":"Makes only the ticked sizes for every design, then downloads one ZIP: one folder per size."
+}
+function renderSizes(){renderTabs();
+  const g=$("#spGrid");if(!g)return;
+  g.innerHTML=ALL.map(([gr,w,h],i)=>`<label class="spc ${on(w,h)?"on":""}"><input type="checkbox" data-sz="${w}x${h}" ${on(w,h)?"checked":""}><span>${w}×${h}<small>${i+1} · ${gr==="portrait"?"tall":"wide"}</small></span></label>`).join("");
+  const n=needN();$("#spNote").textContent=n===6?"All 6 sizes will be made. Untick any size you do not need.":n===0?"Tick at least one size.":`Only ${n} size${n>1?"s":""} will be made and exported.`+(onLand().length?"":" ChatGPT is not needed, so this is instant.");
+}
+function setSizes(set){state.sizes=set&&set.size===6?null:set;try{localStorage.setItem(SKEY,JSON.stringify(state.sizes?[...state.sizes]:[]))}catch{}refreshAll()}
+function refreshAll(){renderSizes();renderVault();renderDeck();renderOut();renderStats();renderAlert()}
+
+/* ============ DIALOGS ============ */
+function ask(title,msg,yes="Delete",danger=true){return new Promise(res=>{
+  $("#mcT").textContent=title;$("#mcM").textContent=msg;const y=$("#mcYes"),n=$("#mcNo");y.textContent=yes;y.className="btn "+(danger?"danger":"primary");
+  const m=$("#mConfirm");m.classList.add("on");const done=v=>{m.classList.remove("on");y.onclick=n.onclick=null;res(v)};y.onclick=()=>done(true);n.onclick=()=>done(false);y.focus()})}
+let lb={items:[],i:0};
+function openLb(key){const it=sel();if(!it)return;lb.items=ALL.map(([g,w,h])=>it.outs.find(o=>o.w===w&&o.h===h)).filter(Boolean);lb.i=Math.max(0,lb.items.findIndex(o=>`${o.w}x${o.h}`===key));showLb();$("#mLb").classList.add("on")}
+function showLb(){const o=lb.items[lb.i];if(!o)return;$("#lbImg").src=o.url;$("#lbName").textContent=`${o.w}×${o.h} · ${lb.i+1}/${lb.items.length}`}
+function closeLb(){$("#mLb").classList.remove("on")}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#dscrim").classList.remove("on")}
+
+/* ============ ACTIONS ============ */
+const MAX_DROP=20;
+async function addFiles(files){
+  files=[...files].filter(f=>f.type.startsWith("image/"));
+  if(files.length>MAX_DROP){toast(`Limit is ${MAX_DROP} designs at a time. The first ${MAX_DROP} were added.`);files=files.slice(0,MAX_DROP)}
+  for(const f of files){
+    const url=URL.createObjectURL(f);const img=await loadImg(url);
+    const th=mk(96,128),tx=th.getContext("2d");const s=Math.max(96/img.naturalWidth,128/img.naturalHeight);tx.drawImage(img,0,0,img.naturalWidth*s,img.naturalHeight*s);
+    const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:clean(f.name),created:Date.now(),thumb:th.toDataURL("image/jpeg",.8),srcBlob:f,img,outs:[],stages:{},hasLand:false,exported:false,qa:[],notes:[]};
+    state.items.unshift(it);state.sel=it.id;log(`Loaded ${f.name} (${img.naturalWidth}×${img.naturalHeight}).`);
+    setStage(it,"ingest","ok",`${img.naturalWidth}×${img.naturalHeight}`,100);await persist(it);
+  }
+  refreshAll();
+}
+async function exportZip(list,label,bySize){
+  const list0=list;
+  list=[...list].sort((a,b)=>a.created-b.created).map(it=>({...it,outs:it.outs.filter(o=>on(o.w,o.h))}));
+  const z=new JSZip();const lines=["Univest Studio export",bySize?"Layout: one folder per size, every design inside":"Layout: one folder per design",""];
+  if(bySize){
+    const sizes=ALL.map(([g,w,h])=>`${w}x${h}`).filter(sz=>list.some(it=>it.outs.some(o=>`${o.w}x${o.h}`===sz)));
+    sizes.forEach((sz,si)=>{const[w,h]=sz.split("x").map(Number);const fol=`${si+1}_${sz}_${w<h?"portrait":"landscape"}`;let c=0;
+      list.forEach((it,k)=>{const o=it.outs.find(x=>x.w===w&&x.h===h);if(o){z.file(`${fol}/Image_${k+1}_${it.name}_${sz}.png`,o.blob);c++}});
+      lines.push(`${fol}: ${c} of ${list.length} designs`)});
+    lines.push("");list.forEach((it,k)=>lines.push(`Image_${k+1} = ${it.name}: ${it.outs.length} sizes · QA ${it.qa&&it.qa.length?"issues: "+it.qa.join("; "):"clean"}`));
+  }else{
+    list.forEach((it,k)=>{const n=`Image_${k+1}_${it.name}`;it.outs.forEach(o=>z.file(`${n}/image${k+1}_${o.w}x${o.h}.png`,o.blob));
+      lines.push(`${n}: ${it.outs.length} files · QA ${it.qa&&it.qa.length?"issues: "+it.qa.join("; "):"clean"}`)});
+  }
+  z.file("_qa_report.txt",lines.join("\n"));toast("Packing ZIP…");
+  const b=await z.generateAsync({type:"blob"});dl(b,label||"Univest_Studio_Pack.zip");
+  list0.forEach(i=>{i.exported=true;persist(i)});refreshAll();toast("ZIP saved to your downloads.");
+  const rm=await ask("ZIP saved. Remove from history?",`You can delete ${list.length>1?"these "+list.length+" designs":"this design"} from the vault now to keep it tidy. Your downloaded ZIP is not affected.`,"Delete from history",true);
+  if(rm)await removeItems(list.map(i=>i.id));
+}
+async function removeItems(ids){
+  for(const id of ids){const it=state.items.find(i=>i.id===id);if(!it)continue;it.outs.forEach(o=>{try{URL.revokeObjectURL(o.url)}catch{}});
+    try{if(state.persist)await dbDel(id)}catch{}state.items=state.items.filter(i=>i.id!==id);state.checked.delete(id)}
+  if(!state.items.find(i=>i.id===state.sel))state.sel=state.items[0]?.id||null;refreshAll();toast(ids.length>1?`${ids.length} designs deleted.`:"Design deleted.");
+}
+function saveCfg(){try{localStorage.setItem("ustudio",JSON.stringify({...state.cfg,key:undefined,pass:undefined}))}catch{}}
+function loadCfg(){
+  const D=window.STUDIO_DEFAULTS||{};
+  if(D.mode)state.cfg.mode=D.mode;if(D.proxyUrl)state.cfg.proxy=D.proxyUrl;if(D.passcode)state.cfg.pass=D.passcode;if(D.model)state.cfg.model=D.model;if(D.size)state.cfg.gsize=D.size;if(D.quality)state.cfg.quality=D.quality;
+  try{const s=JSON.parse(localStorage.getItem("ustudio")||"{}");if(!D.locked)Object.assign(state.cfg,s);else{state.cfg.extra=s.extra||"";state.cfg.rules=s.rules||{}}}catch{}
+  RULES.forEach(r=>{if(state.cfg.rules[r[0]]===undefined)state.cfg.rules[r[0]]=r[2]})}
+function renderSettings(){
+  const m=state.cfg.mode;document.querySelectorAll("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  $("#bridgeBox").hidden=m!=="bridge";$("#apiBox").hidden=m!=="api";$("#proxyBox").hidden=m!=="proxy";$("#manualBox").hidden=m!=="manual";$("#apiOpts").hidden=m==="manual"||m==="bridge";
+  const bs=$("#bridgeState");bs.className="alert "+(bridge.ok?"good":"warn");bs.textContent=bridge.ok?"Helper detected. Ready.":"Helper not detected yet. Install it with the steps below, then reload this page.";
+  $("#model").value=state.cfg.model;$("#quality").value=state.cfg.quality;$("#gsize").value=state.cfg.gsize;$("#extra").value=state.cfg.extra;$("#proxyUrl").value=state.cfg.proxy||"";
+  const live=m==="manual"?false:m==="bridge"?bridge.ok:true;$("#engDot").classList.toggle("off",!live);
+  $("#engLabel").textContent=m==="bridge"?(bridge.ok?"ChatGPT helper · connected":"ChatGPT helper · not installed"):m==="api"?"AI engine · your key":m==="proxy"?"AI engine · team proxy":"Manual landscape";
+  $("#promptPreview").value=buildPrompt();
+}
+$("#rules").innerHTML=RULES.map(r=>`<label class="rule" style="text-transform:none;letter-spacing:0;font:400 13px var(--body);margin:0"><input type="checkbox" data-r="${r[0]}"> <span>${r[1]}</span></label>`).join("");
+
+/* ============ EVENTS ============ */
+function bind(){
+  const drop=$("#drop"),file=$("#file");
+  drop.onclick=()=>file.click();drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}};
+  file.onchange=()=>{addFiles([...file.files]);file.value=""};
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+  drop.addEventListener("drop",e=>addFiles([...e.dataTransfer.files]));
+  window.addEventListener("dragover",e=>e.preventDefault());window.addEventListener("drop",e=>{e.preventDefault();if(!e.target.closest("#drop"))addFiles([...e.dataTransfer.files])});
+  $("#runSel").onclick=()=>{const it=sel();if(it)runItem(it)};
+  $("#runAll").onclick=async()=>{const todo=[...state.items].reverse().filter(i=>!ALL.every(([g,w,h])=>!on(w,h)||i.outs.some(o=>o.w===w&&o.h===h)));for(const it of todo)await runItem(it);toast(todo.length?"All designs processed.":"Everything is already complete.")};
+  $("#vsearch").oninput=e=>{state.q=e.target.value;renderVault()};
+  $("#vlist").addEventListener("click",async e=>{
+    const del=e.target.closest("[data-del]");if(del){e.stopPropagation();const it=state.items.find(i=>i.id===del.dataset.del);
+      if(it&&await ask("Delete this design?",`“${it.name}” and its ${it.outs.length} saved sizes will be removed from your history. This cannot be undone.`))removeItems([it.id]);return}
+    const chk=e.target.closest("[data-chk]");if(chk){e.stopPropagation();chk.checked?state.checked.add(chk.dataset.chk):state.checked.delete(chk.dataset.chk);renderVault();return}
+    const row=e.target.closest(".vitem");if(row){state.sel=row.dataset.id;refreshAll()}});
+  $("#vlist").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("vitem")){e.preventDefault();state.sel=e.target.dataset.id;refreshAll()}});
+  $("#selAll").onclick=()=>{state.checked.size===state.items.length?state.checked.clear():state.items.forEach(i=>state.checked.add(i.id));renderVault()};
+  $("#spGrid").onchange=e=>{const k=e.target.dataset.sz;if(!k)return;const cur=new Set(state.sizes||ALL.map(([g,w,h])=>skey(w,h)));e.target.checked?cur.add(k):cur.delete(k);setSizes(cur)};
+  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;try{localStorage.setItem("ustudio-tab",state.tab)}catch{}refreshAll()});
+  $("#runSize").onclick=async()=>{
+    if(needN()===0){toast("Tick at least one size first.");return}
+    const c=state.items.filter(i=>state.checked.has(i.id)),list=(c.length?c:state.items).slice().sort((a,b)=>a.created-b.created);
+    if(!list.length)return;
+    const btn=$("#runSize");btn.disabled=true;
+    for(let i=0;i<list.length;i++){const it=list[i];toast(`Design ${i+1} of ${list.length}: ${it.name}`);
+      if(!ALL.every(([g,w,h])=>!on(w,h)||it.outs.some(o=>o.w===w&&o.h===h)))await runItem(it)}
+    btn.disabled=false;
+    await exportZip(list,"Univest_By_Size.zip",true)};
+  $("#spAll").onclick=()=>setSizes(new Set(ALL.map(([g,w,h])=>skey(w,h))));
+  $("#spPort").onclick=()=>setSizes(new Set(PORT.map(([w,h])=>skey(w,h))));
+  $("#spLand").onclick=()=>setSizes(new Set(LAND.map(([w,h])=>skey(w,h))));
+  $("#expSize").onclick=()=>{const c=state.items.filter(i=>state.checked.has(i.id)&&i.outs.length),l=c.length?c:state.items.filter(i=>i.outs.length);if(l.length)exportZip(l,"Univest_All_Designs_By_Size.zip",true)};
+  $("#expSel").onclick=()=>{const l=state.items.filter(i=>state.checked.has(i.id)&&i.outs.length);if(l.length)exportZip(l,"Univest_Studio_Selected.zip")};
+  $("#delSel").onclick=async()=>{const ids=[...state.checked];if(ids.length&&await ask("Delete selected designs?",`${ids.length} design${ids.length>1?"s":""} and all their saved sizes will be removed. This cannot be undone.`))removeItems(ids)};
+  $("#delAll").onclick=async()=>{if(state.items.length&&await ask("Clear the whole vault?",`All ${state.items.length} saved designs and their sizes will be deleted. This cannot be undone.`,"Clear everything"))removeItems(state.items.map(i=>i.id))};
+  $("#zipOne").onclick=()=>{const it=sel();if(it&&it.outs.length)exportZip([it],`Univest_${it.name}.zip`)};
+  $("#delOne").onclick=async()=>{const it=sel();if(it&&await ask("Delete this design?",`“${it.name}” and its saved sizes will be removed. This cannot be undone.`))removeItems([it.id])};
+  $("#out").addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openLb(t.dataset.open)});
+  $("#lbClose").onclick=closeLb;$("#mLb").addEventListener("click",e=>{if(e.target.id==="mLb")closeLb()});
+  $("#lbPrev").onclick=()=>{lb.i=(lb.i-1+lb.items.length)%lb.items.length;showLb()};$("#lbNext").onclick=()=>{lb.i=(lb.i+1)%lb.items.length;showLb()};
+  $("#lbSave").onclick=()=>{const o=lb.items[lb.i],it=sel();if(o&&it)dl(o.blob,`${it.name}_${o.w}x${o.h}.png`)};
+  document.addEventListener("keydown",e=>{if($("#mLb").classList.contains("on")){if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")$("#lbPrev").click();if(e.key==="ArrowRight")$("#lbNext").click()}
+    if(e.key==="Escape"&&$("#mConfirm").classList.contains("on"))$("#mcNo").click();if(e.key==="Escape")closeDrawer();
+    if((e.metaKey||e.ctrlKey)&&e.key==="Enter"&&!$("#runSel").disabled)$("#runSel").click()});
+  $("#copyPrompt").onclick=async()=>{const p=buildPrompt();try{await navigator.clipboard.writeText(p);toast("Prompt copied. Paste it into ChatGPT with your design attached.")}catch{$("#openSettings").click();toast("Copy blocked. Select the prompt in Settings.")}};
+  $("#manualDrop").onclick=()=>$("#manualFile").click();
+  $("#manualFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";const it=sel();if(!f||!it)return;
+    const img=await loadImg(URL.createObjectURL(f));setStage(it,"land","run","Resizing your landscape…",60);await finishLandscape(it,img);log(`${it.name}: landscape added (${img.naturalWidth}×${img.naturalHeight}).`,"g");runQA(it);await persist(it);refreshAll()};
+  $("#openSettings").onclick=()=>{renderSettings();$("#drawer").classList.add("open");$("#dscrim").classList.add("on")};
+  $("#closeSettings").onclick=closeDrawer;$("#dscrim").onclick=closeDrawer;
+  document.querySelectorAll("#modeSeg button").forEach(b=>b.onclick=()=>{state.cfg.mode=b.dataset.m;saveCfg();renderSettings();refreshAll()});
+  const upd=()=>{state.cfg.model=$("#model").value.trim();state.cfg.quality=$("#quality").value;state.cfg.gsize=$("#gsize").value.trim();state.cfg.extra=$("#extra").value;state.cfg.proxy=$("#proxyUrl").value.trim();state.cfg.pass=$("#proxyPass").value;state.cfg.key=$("#apiKey").value.trim();saveCfg();$("#promptPreview").value=buildPrompt()};
+  ["model","quality","gsize","extra","proxyUrl","proxyPass","apiKey"].forEach(i=>$("#"+i).addEventListener("input",upd));
+  document.querySelectorAll("#rules input").forEach(c=>{c.checked=!!state.cfg.rules[c.dataset.r];c.onchange=()=>{state.cfg.rules[c.dataset.r]=c.checked;saveCfg();$("#promptPreview").value=buildPrompt()}});
+}
+/* ambient network */
+(function(){const c=$("#net"),x=c.getContext("2d");let w,h,pts=[];const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.min(70,Math.round(w*h/26000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}rs();addEventListener("resize",rs);
+  function f(){x.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+    for(let i=0;i<pts.length;i++){const a=pts[i];x.fillStyle="rgba(90,220,255,.55)";x.beginPath();x.arc(a.x,a.y,1.3,0,7);x.fill();
+      for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.strokeStyle=`rgba(110,170,255,${.14*(1-d/130)})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+    if(!reduce)requestAnimationFrame(f)}f()})();
+/* count-up numbers */
+function countTo(el,to){const from=parseInt(el.dataset.v||el.textContent||"0",10)||0;el.dataset.v=to;if(from===to){el.textContent=to;return}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=to;return}
+  const t0=performance.now(),d=650;cancelAnimationFrame(el._r);(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)el._r=requestAnimationFrame(f)})(t0)}
+/* light that follows the cursor */
+(function(){const g=$("#glow");let tx=innerWidth/2,ty=innerHeight/3,x=tx,y=ty;addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+  (function f(){x+=(tx-x)*.08;y+=(ty-y)*.08;g.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(f)})()})();
+/* tilt + shine on output tiles */
+document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".tile:not(.slot)");if(!t)return;const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  t.style.setProperty("--mx",px*100+"%");t.style.setProperty("--my",py*100+"%");t.style.setProperty("--ry",((px-.5)*8).toFixed(2)+"deg");t.style.setProperty("--rx",((.5-py)*6).toFixed(2)+"deg")},{passive:true});
+/* neon burst when a design finishes */
+const fx={c:null,x:null,p:[],on:false};
+function burst(cx,cy){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!fx.c){fx.c=$("#fx");fx.x=fx.c.getContext("2d")}
+  fx.c.width=innerWidth;fx.c.height=innerHeight;const cols=["#33e6ff","#8f7bff","#ff56d6","#7dffb2","#ffffff"];
+  for(let i=0;i<110;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*7;fx.p.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,l:1,c:cols[i%cols.length],r:1.5+Math.random()*2.5})}
+  if(!fx.on){fx.on=true;(function f(){fx.x.clearRect(0,0,fx.c.width,fx.c.height);fx.p=fx.p.filter(p=>p.l>0);
+    for(const p of fx.p){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.vx*=.985;p.l-=.016;fx.x.globalAlpha=Math.max(0,p.l);fx.x.fillStyle=p.c;fx.x.shadowColor=p.c;fx.x.shadowBlur=12;fx.x.beginPath();fx.x.arc(p.x,p.y,p.r,0,7);fx.x.fill()}
+    if(fx.p.length)requestAnimationFrame(f);else{fx.on=false;fx.x.clearRect(0,0,fx.c.width,fx.c.height)}})()}}
+/* boot */
+(async function(){loadCfg();bind();renderSettings();refreshAll();pingBridge();setTimeout(pingBridge,1500);setTimeout(()=>{pingBridge();renderSettings()},4000);
+  await loadHistory();refreshAll();if(state.items.length)log(`${state.items.length} saved design${state.items.length>1?"s":""} loaded from your vault.`);})();
+window.__studio={state,fitPortrait,fitLandscape,addFiles,runItem,sharpen,removeItems,persist,loadHistory};
+</script>
+<script>
+(function(){
+ var T=["Initialising studio","Loading size engine","Arming QA gate","Ready"],i=0,el=document.getElementById("bootT"),b=document.getElementById("boot");
+ var iv=setInterval(function(){i++;if(i<T.length&&el)el.textContent=T[i];},380);
+ setTimeout(function(){clearInterval(iv);if(b)b.classList.add("done");},1650);
+ setTimeout(function(){if(b)b.remove();},2500);
+ var c=document.getElementById("hudClk");
+ function tick(){if(c)c.textContent=new Date().toLocaleTimeString([], {hour12:false})+" · LIVE";}
+ tick();setInterval(tick,1000);
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ var last=0;
+ addEventListener("pointermove",function(e){var n=Date.now();if(n-last<45)return;last=n;
+  var d=document.createElement("i");d.className="mouse-spark";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";
+  d.style.setProperty("--dx",(Math.random()*40-20)+"px");d.style.setProperty("--dy",(Math.random()*40-5)+"px");
+  document.body.appendChild(d);setTimeout(function(){d.remove()},800);},{passive:true});
+ document.querySelectorAll(".btn.primary,.btn").forEach(function(x){
+  x.addEventListener("pointermove",function(e){var r=x.getBoundingClientRect();x.style.transform="translate("+((e.clientX-r.left-r.width/2)*.12)+"px,"+((e.clientY-r.top-r.height/2)*.18-1)+"px)";});
+  x.addEventListener("pointerleave",function(){x.style.transform="";});});
+})();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="55664bee-668c-4d5b-aff8-cff3ed1b4ca2" data-app-host="app.netlify.com" data-account-tier="free"></script>
