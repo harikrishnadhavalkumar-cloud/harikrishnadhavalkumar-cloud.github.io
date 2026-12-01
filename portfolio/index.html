@@ -1,0 +1,386 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Harikrishna Vaghela Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Manrope:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: pearl-light studio sheet. Sticky pill nav, hero, then one row per project: words on the left, an illustrative preview panel on the right. */
+:root{
+  --bg:#F5F3FF; --bg2:#EEF6FF; --card:#FFFFFF; --ink:#16142E; --muted:#5F5C7C; --line:#E2DEF4;
+  --indigo:#5B54FF; --violet:#8A5CFF; --pink:#FF4FA3; --orange:#FF8A3D; --mint:#12B886; --soft:#F0EDFF;
+  --shadow:0 1px 2px rgba(60,40,140,.06),0 12px 32px rgba(60,40,140,.08);
+  --f-display:'Unbounded','Manrope',system-ui,sans-serif; --f-body:'Manrope',system-ui,-apple-system,sans-serif; --f-mono:'DM Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0E1D; --bg2:#101728; --card:#181632; --ink:#EFEDFF; --muted:#A7A4C4; --line:#2B2850; --soft:#201D42;
+  --indigo:#8C86FF; --violet:#A98BFF; --pink:#FF6FB4; --orange:#FFA062; --mint:#35D3A3;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0E1D; --bg2:#101728; --card:#181632; --ink:#EFEDFF; --muted:#A7A4C4; --line:#2B2850; --soft:#201D42;
+  --indigo:#8C86FF; --violet:#A98BFF; --pink:#FF6FB4; --orange:#FFA062; --mint:#35D3A3;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);background-image:radial-gradient(900px 500px at 8% -5%,color-mix(in srgb,var(--violet) 18%,transparent),transparent),radial-gradient(800px 500px at 100% 0,color-mix(in srgb,var(--pink) 14%,transparent),transparent),radial-gradient(900px 600px at 50% 110%,color-mix(in srgb,var(--mint) 12%,transparent),transparent);background-attachment:fixed;color:var(--ink);font:400 16px/1.6 var(--f-body)}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--indigo)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:12px}
+.nav .pill{display:flex;gap:4px;overflow-x:auto;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:var(--shadow);scrollbar-width:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font:500 13px var(--f-body);padding:8px 14px;border-radius:999px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft);color:var(--ink);outline:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.hero{padding-block:48px 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.04;margin-block:10px 18px}
+.hero h1 span{background:linear-gradient(100deg,var(--indigo),var(--pink) 55%,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.fact b{display:block;font:600 26px var(--f-display);line-height:1.1}
+.fact small{display:block;color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+.note{margin-block:6px 0;font:400 12.5px var(--f-mono);color:var(--muted);background:var(--soft);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+section{padding-block:40px}
+.sechead{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.sechead h2{font-size:clamp(22px,3.4vw,32px)}
+.sechead p{color:var(--muted);max-width:68ch}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:var(--shadow);margin-bottom:22px}
+.proj.flip .txt{order:2}
+.txt{min-width:0;display:flex;flex-direction:column;gap:12px}
+.tag{font:500 11.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.proj h3{font-size:22px;line-height:1.2}
+.txt p{color:var(--muted)}
+.txt ul{margin:0;padding-left:18px;color:var(--muted);display:grid;gap:6px}
+.txt li::marker{color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{font:500 12px var(--f-mono);padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.prev{min-width:0;background:linear-gradient(160deg,var(--soft),color-mix(in srgb,var(--bg2) 70%,var(--card)));border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.prev .cap{font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prev .cap i{font-style:normal;color:var(--pink)}
+.prev svg{width:100%;height:auto;display:block}
+.scroll{overflow-x:auto}
+.row{display:grid;grid-template-columns:1.4fr .7fr .7fr;gap:8px;align-items:center;font:500 12.5px var(--f-mono);padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);min-width:0}
+.row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st{justify-self:start;font:500 11px var(--f-mono);padding:3px 9px;border-radius:999px;color:#fff}
+.st.up{background:var(--mint)} .st.hold{background:var(--orange)} .st.cut{background:var(--pink)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--pink))}
+.fl{display:grid;gap:8px}
+.fl .l{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;font:500 12px var(--f-mono)}
+.fmt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end}
+.fmt div{border-radius:12px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--indigo) 22%,var(--card)),color-mix(in srgb,var(--pink) 20%,var(--card)));display:flex;align-items:flex-end;padding:8px;font:500 11px var(--f-mono);color:var(--ink)}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center;min-width:0}
+.msg span:first-child{min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p,.card li{color:var(--muted)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.step b{display:block;font:600 14px var(--f-display);margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+.tl{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.job .when{font:500 12px var(--f-mono);color:var(--muted)}
+.job b{font-weight:700}
+footer{padding-block:36px 56px;color:var(--muted);font-size:14px}
+.cta{display:inline-block;margin-top:14px;background:linear-gradient(100deg,var(--indigo),var(--violet));color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.links a{font:600 13px var(--f-body);text-decoration:none;padding:9px 16px;border-radius:999px;background:linear-gradient(100deg,var(--indigo),var(--violet));color:#fff}.links a.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+@media (max-width:860px){
+  .hero,.proj,.grid2{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .txt{order:0}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:minmax(0,1fr);gap:4px}
+  .proj{padding:20px}
+}
+@media (max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}.fl .l{grid-template-columns:80px 1fr 40px}}
+@media (prefers-reduced-motion:no-preference){.proj{transition:transform .25s}.proj:hover{transform:translateY(-2px)}}
+</style></head><body>
+
+<div class="wrap nav"><nav class="pill" aria-label="Sections">
+  <a href="#pltv">pLTV</a><a href="#ads">Campaigns</a><a href="#pipeline">Pipelines</a><a href="#seo">SEO, ASO, GEO</a><a href="#studio">Design studio</a><a href="#tools">More tools</a><a href="#how">How I work</a><a href="#about">Experience</a>
+</nav></div>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">Marketing Analyst · Business Analytics · Melbourne</div>
+    <h1>I build the <span>automation</span> that performance marketing runs on.</h1>
+    <p class="lead">Two years running Meta and Google campaigns, then building the systems around them: a lifetime-value model that tells the ad platforms who is worth paying for, live spend pipelines, reporting, SEO and creative tools. This page previews each one.</p>
+    <p class="note">Dashboard previews open in new pages and use sample data. Previews below are illustrative. All real company data, user numbers and revenue have been removed.</p>
+  </div>
+  <div class="facts" aria-label="Highlights">
+    <div class="fact"><b>40→45%</b><small>ROAS lift on managed Meta and Google campaigns</small></div>
+    <div class="fact"><b>5 min</b><small>lifetime-value scoring cycle for new users</small></div>
+    <div class="fact"><b>15–30 min</b><small>live ad-spend pipeline refresh into a CMO dashboard</small></div>
+    <div class="fact"><b>10+</b><small>automation tools built and running</small></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="pltv">
+  <div class="sechead"><div class="eyebrow">Flagship project</div><h2>pLTV: predicting which new users will pay</h2>
+  <p>An ad platform only learns from the signals you send it. Most apps send "signup", which treats every signup alike. I built a model that predicts how much a new user will be worth, then sends the ad platform a simple good or not-good signal.</p></div>
+
+  <article class="proj">
+    <div class="txt">
+      <span class="tag">In short</span>
+      <h3>From a signup to a "good customer" flag in minutes</h3><div class="links"><a href="pltv.html" target="_blank" rel="noopener">Open pLTV dashboard preview ↗</a></div>
+      <ul>
+        <li>A decision tree groups users by phone, channel, campaign type, ad set, other apps, age and region. Each group gets an expected value from its past behaviour.</li>
+        <li>A second, machine-learning layer scores each user on their first actions, such as pay-page visits and trade-idea views.</li>
+        <li>Each user gets a 0 or 1 flag: is their expected value at or above the average for similar users? Flags go to Meta as a conversion event so bidding finds more of them.</li>
+        <li>Separate programs for signups, trials and subscriptions, plus a version that sends only the increase in value, so nothing is double counted.</li>
+      </ul>
+      <p>Tested the honest way: rebuilt from past data only, scored forward in time, compared against the old method across 15 separate ten-day periods. In back-tests the top quarter of users held roughly nine in ten rupees of revenue by end of day, up from eight in ten with the earlier method.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Gradient boosting</span><span class="chip">Meta CAPI</span><span class="chip">Google Sheets</span></div>
+    </div>
+    <div class="prev" role="img" aria-label="Illustrative decision tree ending in good or not-good flags">
+      <div class="cap">Decision tree preview <i>sample</i></div>
+      <svg viewBox="0 0 520 330" font-family="DM Mono, monospace" font-size="11">
+        <g stroke="var(--line)" stroke-width="1.6" fill="none">
+          <path d="M260 40 L130 100M260 40 L390 100M130 130 L70 190M130 130 L190 190M390 130 L330 190M390 130 L450 190M70 220 L40 280M70 220 L100 280M190 220 L160 280M190 220 L220 280M330 220 L300 280M330 220 L360 280M450 220 L420 280M450 220 L480 280"/>
+        </g>
+        <g>
+          <rect x="195" y="14" width="130" height="30" rx="15" fill="var(--indigo)"/><text x="260" y="33" text-anchor="middle" fill="#fff">New signup</text>
+          <rect x="70" y="100" width="120" height="30" rx="15" fill="var(--card)" stroke="var(--indigo)"/><text x="130" y="119" text-anchor="middle" fill="var(--ink)">Phone: Android</text>
+          <rect x="330" y="100" width="120" height="30" rx="15" fill="var(--card)" stroke="var(--indigo)"/><text x="390" y="119" text-anchor="middle" fill="var(--ink)">Phone: iPhone</text>
+          <rect x="20" y="190" width="100" height="30" rx="15" fill="var(--card)" stroke="var(--violet)"/><text x="70" y="209" text-anchor="middle" fill="var(--ink)">Channel A</text>
+          <rect x="140" y="190" width="100" height="30" rx="15" fill="var(--card)" stroke="var(--violet)"/><text x="190" y="209" text-anchor="middle" fill="var(--ink)">Channel B</text>
+          <rect x="280" y="190" width="100" height="30" rx="15" fill="var(--card)" stroke="var(--violet)"/><text x="330" y="209" text-anchor="middle" fill="var(--ink)">Campaign X</text>
+          <rect x="400" y="190" width="100" height="30" rx="15" fill="var(--card)" stroke="var(--violet)"/><text x="450" y="209" text-anchor="middle" fill="var(--ink)">Campaign Y</text>
+          <g text-anchor="middle" font-size="10.5" fill="#fff">
+            <rect x="12" y="280" width="56" height="26" rx="13" fill="var(--mint)"/><text x="40" y="297">flag 1</text>
+            <rect x="72" y="280" width="56" height="26" rx="13" fill="var(--pink)"/><text x="100" y="297">flag 0</text>
+            <rect x="132" y="280" width="56" height="26" rx="13" fill="var(--pink)"/><text x="160" y="297">flag 0</text>
+            <rect x="192" y="280" width="56" height="26" rx="13" fill="var(--mint)"/><text x="220" y="297">flag 1</text>
+            <rect x="272" y="280" width="56" height="26" rx="13" fill="var(--mint)"/><text x="300" y="297">flag 1</text>
+            <rect x="332" y="280" width="56" height="26" rx="13" fill="var(--mint)"/><text x="360" y="297">flag 1</text>
+            <rect x="392" y="280" width="56" height="26" rx="13" fill="var(--pink)"/><text x="420" y="297">flag 0</text>
+            <rect x="452" y="280" width="56" height="26" rx="13" fill="var(--mint)"/><text x="480" y="297">flag 1</text>
+          </g>
+        </g>
+      </svg>
+      <div class="cap"><span>Labels and flags are placeholders</span><i>real tree removed</i></div>
+    </div>
+  </article>
+
+  <div class="steps">
+    <div class="step"><b>1 · Learn</b><p>Group past users by what they share. Measure what each group paid by day 6, 30 and beyond.</p></div>
+    <div class="step"><b>2 · Score</b><p>Every few minutes, score new users with the tree and the early-behaviour model.</p></div>
+    <div class="step"><b>3 · Signal</b><p>Send Meta a clean 0 or 1 event. Good users train the bidding.</p></div>
+    <div class="step"><b>4 · Check</b><p>Forward tests and daily sheet checks keep the model honest. Wrong guesses get found early.</p></div>
+  </div>
+</section>
+
+<section id="ads">
+  <div class="sechead"><div class="eyebrow">Campaign work</div><h2>Campaign optimisation, bids and budget</h2>
+  <p>Day to day I run Meta and Google Ads for Android and iOS, and use AppsFlyer for attribution, including iOS campaigns where SKAN limits what is visible.</p></div>
+
+  <article class="proj">
+    <div class="txt">
+      <span class="tag">How I optimise</span>
+      <h3>One daily board decides where the next rupee goes</h3><div class="links"><a href="spend.html" target="_blank" rel="noopener">Open CMO spend dashboard ↗</a><a href="ios.html" class="alt" target="_blank" rel="noopener">Open iOS dashboard ↗</a></div>
+      <ul>
+        <li>Judge campaigns on matured results, not on the last few noisy days. Recent, mid and mature windows are read separately.</li>
+        <li>Set a target return per campaign type, then move budget up, hold or cut against it. Bid strategy ladders show which step each campaign sits on.</li>
+        <li>Feed the pLTV flag into Meta so optimisation chases paying users, not cheap signups.</li>
+        <li>Retarget by funnel stage: signed up, started trial, paid.</li>
+      </ul>
+      <p>Result: ROAS moved from 40% to 45% across managed campaigns, with senior management trusting me on higher-spend decisions.</p>
+      <div class="chips"><span class="chip">Meta Ads</span><span class="chip">Google Ads</span><span class="chip">AppsFlyer</span><span class="chip">SKAN</span><span class="chip">Bid strategy</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Daily optimisation board <i>sample</i></div>
+      <div class="row"><span>Campaign A · Android</span><span>ROAS 1.3x</span><span class="st up">Scale</span></div>
+      <div class="row"><span>Campaign B · Android</span><span>ROAS 0.9x</span><span class="st hold">Hold</span></div>
+      <div class="row"><span>Campaign C · iOS</span><span>ROAS 0.5x</span><span class="st cut">Cut</span></div>
+      <div class="row"><span>Campaign D · iOS</span><span>ROAS 1.1x</span><span class="st up">Scale</span></div>
+      <div class="row"><span>Retargeting · all</span><span>ROAS 1.0x</span><span class="st hold">Hold</span></div>
+      <div class="cap"><span>Names and figures are placeholders</span></div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <span class="tag">Automation</span>
+      <h3>Google and Meta campaign automation</h3><div class="links"><a href="spend.html" target="_blank" rel="noopener">Spend dashboard ↗</a><a href="ios.html" class="alt" target="_blank" rel="noopener">iOS dashboard ↗</a></div>
+      <ul>
+        <li>Spend, installs, signups, trials and revenue pulled into Google Sheets trackers that refresh themselves, replacing manual reporting.</li>
+        <li>Weekly performance tracker and spend tracker automated with Google Apps Script.</li>
+        <li>An iOS dashboard that mirrors the Android one, with iOS-only benchmarks, goals and bid strategy tabs.</li>
+        <li>A comment-moderation system for paid posts on Meta and YouTube that screens comments and protects the brand.</li>
+      </ul>
+      <div class="chips"><span class="chip">Apps Script</span><span class="chip">BigQuery</span><span class="chip">Metabase</span><span class="chip">Claude</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Comment moderation preview <i>sample</i></div>
+      <div class="msg"><span>"Great returns, loving the app"</span><span class="st up">Keep</span></div>
+      <div class="msg"><span>"Join my free tips group, link in bio"</span><span class="st cut">Hide</span></div>
+      <div class="msg"><span>"How do I update my KYC?"</span><span class="st hold">Reply</span></div>
+      <div class="msg"><span>"Guaranteed profit, message me"</span><span class="st cut">Hide</span></div>
+      <div class="cap"><span>Comments are made up</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="pipeline">
+  <div class="sechead"><div class="eyebrow">Data engineering for marketing</div><h2>Live pipelines and dashboards</h2>
+  <p>Working with databases holding millions of rows, using SQL, BigQuery and Sheets to turn raw events into something a CMO reads each morning.</p></div>
+  <article class="proj">
+    <div class="txt">
+      <span class="tag">Ad-spend pipeline</span>
+      <h3>Database to BigQuery to Sheets, every 15 to 30 minutes</h3><div class="links"><a href="spend.html" target="_blank" rel="noopener">Spend dashboard ↗</a><a href="web.html" class="alt" target="_blank" rel="noopener">Web users funnel tracker ↗</a></div>
+      <ul>
+        <li>Rebuilt the CMO dashboard from the ground up. No one copies numbers by hand any more.</li>
+        <li>SQL with joins, aggregations and window functions over millions of rows, with checks against the source so numbers tie.</li>
+        <li>Big queries split into chunks to stay within tool limits, with row counts checked so nothing is silently cut off.</li>
+        <li>Web-user funnel tracker: finds website signups, tags their landing page, and follows them from signup to payment.</li>
+      </ul>
+      <div class="chips"><span class="chip">SQL</span><span class="chip">BigQuery</span><span class="chip">Google Sheets</span><span class="chip">Excel</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Pipeline preview <i>sample</i></div>
+      <svg viewBox="0 0 520 120" font-family="DM Mono, monospace" font-size="12">
+        <g fill="var(--card)" stroke="var(--indigo)" stroke-width="1.6">
+          <rect x="6" y="38" width="100" height="44" rx="12"/><rect x="146" y="38" width="100" height="44" rx="12"/><rect x="286" y="38" width="100" height="44" rx="12"/><rect x="414" y="38" width="100" height="44" rx="12"/>
+        </g>
+        <g fill="var(--ink)" text-anchor="middle"><text x="56" y="64">Database</text><text x="196" y="64">BigQuery</text><text x="336" y="64">Sheets</text><text x="464" y="64">CMO view</text></g>
+        <g stroke="var(--pink)" stroke-width="2" fill="none"><path d="M106 60h38M246 60h38M386 60h26"/><path d="M138 54l8 6-8 6M278 54l8 6-8 6M406 54l8 6-8 6"/></g>
+        <text x="260" y="108" text-anchor="middle" fill="var(--muted)">refreshes every 15 to 30 minutes</text>
+      </svg>
+      <div class="cap">Funnel preview <i>sample</i></div>
+      <div class="fl">
+        <div class="l"><span>Signups</span><div class="bar"><i style="width:100%"></i></div><span>100%</span></div>
+        <div class="l"><span>Trials</span><div class="bar"><i style="width:38%"></i></div><span>38%</span></div>
+        <div class="l"><span>Paid D6</span><div class="bar"><i style="width:17%"></i></div><span>17%</span></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section id="seo">
+  <div class="sechead"><div class="eyebrow">Organic growth</div><h2>SEO, ASO and GEO tools</h2>
+  <p>Search, app-store and AI-answer visibility, measured from real sources and tracked every day by tools I built.</p></div>
+
+  <article class="proj">
+    <div class="txt">
+      <span class="tag">ASO and GEO Tracker</span>
+      <h3>One tracker for app-store words and AI answers</h3><div class="links"><a href="seo.html" target="_blank" rel="noopener">Open ASO and GEO tracker preview ↗</a></div>
+      <ul>
+        <li>ASO side: store rank for target phrases, missing words, rival alerts, and a test board for listing changes. Read-only by design, so nothing goes live without a person checking.</li>
+        <li>GEO side: a bank of 100 customer questions asked of AI assistants every day to see whether the brand is named, and which pages need fixes.</li>
+        <li>Eight data sources compared, and every claim says what was actually checked.</li>
+        <li>Google Search Console tracker that refreshes four times a day and flags words with high rank but low clicks.</li>
+      </ul>
+      <div class="chips"><span class="chip">Search Console</span><span class="chip">Play Console</span><span class="chip">Keyword Planner</span><span class="chip">Python</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Tracker preview <i>sample</i></div>
+      <svg viewBox="0 0 520 190" font-family="DM Mono, monospace" font-size="11">
+        <g stroke="var(--line)"><path d="M30 20h470M30 70h470M30 120h470M30 170h470"/></g>
+        <path d="M30 150 C90 140 130 120 180 110 S270 90 320 70 S430 40 500 30" fill="none" stroke="var(--indigo)" stroke-width="3"/>
+        <path d="M30 160 C90 158 140 150 190 146 S280 130 330 124 S440 100 500 96" fill="none" stroke="var(--pink)" stroke-width="3" stroke-dasharray="6 5"/>
+        <circle cx="500" cy="30" r="5" fill="var(--indigo)"/><circle cx="500" cy="96" r="5" fill="var(--pink)"/>
+        <text x="30" y="188" fill="var(--muted)">week 1</text><text x="470" y="188" fill="var(--muted)">week 12</text>
+      </svg>
+      <div class="cap"><span style="color:var(--indigo)">— store rank</span><span style="color:var(--pink)">- - AI mentions</span><i>placeholder trend</i></div>
+    </div>
+  </article>
+
+  <article class="proj flip">
+    <div class="txt">
+      <span class="tag">Heading Guard</span>
+      <h3>Blog headline checker and fixer</h3><div class="links"><a href="https://harikrishnadhavalkumar-cloud.github.io/heading-guard-seo/" target="_blank" rel="noopener">Open Heading Guard (live page) ↗</a></div>
+      <ul>
+        <li>Scans the blog daily and flags headlines over 60 characters, then drafts shorter ones that keep the key fact.</li>
+        <li>Rule built in: read the whole article first, then write the heading. No heading is drafted without a summary.</li>
+        <li>A Start button gates every change, and anything uncertain goes to a person for review.</li>
+      </ul>
+      <div class="chips"><span class="chip">WordPress</span><span class="chip">Rank Math</span><span class="chip">Python</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Headline fix preview <i>sample</i></div>
+      <div class="msg"><span>Before: "Complete Guide to Understanding How Monthly Investment Plans Can Grow Your Savings Over Time in 2027"</span><span class="st cut">98</span></div>
+      <div class="msg"><span>After: "How Monthly Investment Plans Grow Your Savings in 2027"</span><span class="st up">56</span></div>
+      <div class="cap"><span>Example headline, not a real post</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="studio">
+  <div class="sechead"><div class="eyebrow">Creative</div><h2>Design studio and creative automation</h2>
+  <p>Ads live or die on creative. I built a workflow to produce, resize and test them quickly.</p></div>
+  <article class="proj">
+    <div class="txt">
+      <span class="tag">Creative studio</span>
+      <h3>From one idea to every ad format</h3><div class="links"><a href="https://univest-studio.netlify.app/" target="_blank" rel="noopener">Open Univest Studio (live tool) ↗</a></div>
+      <ul>
+        <li>Static and video ads produced and resized for each placement, then tested against performance data to keep what wins.</li>
+        <li>Winner flow: pick the best performers, pull the files, and publish them to the right channel with a checklist.</li>
+        <li>Univest Studio: drop one ad design and get all six App Store screenshot sizes, pixel exact, with an automatic quality check and a one-click ZIP.</li>
+      </ul>
+      <div class="chips"><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">Figma</span><span class="chip">ChatGPT</span><span class="chip">Claude</span></div>
+    </div>
+    <div class="prev">
+      <div class="cap">Format set preview <i>sample</i></div>
+      <div class="fmt">
+        <div style="aspect-ratio:1/1">1:1 feed</div>
+        <div style="aspect-ratio:9/16">9:16 reel</div>
+        <div style="aspect-ratio:16/9">16:9 video</div>
+      </div>
+      <div class="cap"><span>Placeholder frames</span></div>
+    </div>
+  </article>
+</section>
+
+<section id="tools">
+  <div class="sechead"><div class="eyebrow">Everyday automation</div><h2>More tools I built and use</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Meridian, a meeting notes recorder</h3><div class="links"><a href="https://harikrishnadhavalkumar-cloud.github.io/meridian/" target="_blank" rel="noopener">Open Meridian (live page) ↗</a></div>
+      <p>Records a browser meeting and writes minutes of meeting. Hindi and English speech is turned into English text, then split into three parts: the overall summary, what I said, and what others said. It runs free and on my own laptop, so recordings never leave it.</p>
+      <div class="msg" style="margin-top:12px"><span>Summary · Actions · Decisions</span><span class="st up">Notes ready</span></div>
+    </div>
+    <div class="card">
+      <h3>How I use automation</h3>
+      <ul>
+        <li>If I do a task twice, I script it.</li>
+        <li>Every automated number is checked against its source before anyone relies on it.</li>
+        <li>Tools start read-only. A person approves before anything changes in a live account.</li>
+        <li>I use Claude as a build partner for code, pipelines and analysis, and review what it writes.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sechead"><div class="eyebrow">Working style</div><h2>CRM and lifecycle campaigns</h2>
+  <p>I treat the signup to trial to subscriber journey as the CRM backbone, and run campaigns end to end around it.</p></div>
+  <div class="steps">
+    <div class="step"><b>Segment</b><p>Audiences by funnel stage, device, channel and predicted value.</p></div>
+    <div class="step"><b>Set up</b><p>Promotion, creative, timing and tracking built before launch.</p></div>
+    <div class="step"><b>Deploy</b><p>Launch on Meta and Google with the right event signals attached.</p></div>
+    <div class="step"><b>Learn</b><p>Report results in plain words, then change the next campaign.</p></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sechead"><div class="eyebrow">Background</div><h2>Experience and education</h2></div>
+  <div class="card">
+    <div class="tl">
+      <div class="job" style="border-top:0;padding-top:0"><div class="when">Current</div><div><b>Marketing Analyst, Univest</b><p>Meta and Google campaigns, pLTV, reporting pipelines and automation.</p></div></div>
+      <div class="job"><div class="when">2026</div><div><b>Marketing Assistant, Moksha Marketing Consultancy</b><p>B2B digital marketing, SEO audits, content and KPI reporting (remote).</p></div></div>
+      <div class="job"><div class="when">2024–25</div><div><b>Digital Marketing Intern, Potenz Technology</b><p>Keyword research, technical SEO audits and Analytics reporting.</p></div></div>
+      <div class="job"><div class="when">2020–26</div><div><b>Customer-facing leadership, Melbourne</b><p>Manager at McDonald's, shift leader at Guzman y Gomez and cafe manager at Calvino Coffee. Five years of daily customer conversations and teams of up to 20.</p></div></div>
+      <div class="job"><div class="when">2020–25</div><div><b>Deakin University, Melbourne</b><p>Master of Business Analytics and Bachelor of Commerce (Management Information Systems). Capstones with Coles Group and World Vision Australia.</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <h2 style="font-size:22px">Available to start immediately</h2>
+  <p>Melbourne, willing to relocate. Temporary Graduate visa (subclass 485) with full work rights.</p>
+  <p class="eyebrow" style="margin-top:12px">harikrishnavaghela08@gmail.com</p>
+</footer>
+</body></html>
