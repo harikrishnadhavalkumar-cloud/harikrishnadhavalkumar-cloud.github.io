@@ -9,7 +9,7 @@ try{window.claude=new Proxy(function(){},{get:function(t,k){if(k==='then')return
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)||/^(mailto|tel):/i.test(h)){e.preventDefault();toast('Preview copy: links are switched off')}},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
 document.addEventListener('DOMContentLoaded',function(){
-  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · click around freely, nothing here is live';
+  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · figures are altered to protect company data · nothing here is live';
   r.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(20,18,46,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;pointer-events:none;max-width:calc(100vw - 24px)';
   document.body.appendChild(r)});
 function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;background:#16142E;color:#fff;font:600 13px system-ui;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
@@ -429,13 +429,13 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
     </svg>
     <div class="eyebrow">Research from Univest's own data, the stores and the web</div>
     <h2>Free traffic is <span class="holo">small, flat</span> and leaking.</h2>
-    <p class="lead">Paid ads bring about 95% of new Android users. Free search brings the rest, and it has not grown in 12 weeks. Here is what your own numbers say, what is broken in Google, AI answers and the app stores, and the tools that fix it.</p>
+    <p class="lead">Paid ads bring about 93‍% of new Android users. Free search brings the rest, and it has not grown in 12 weeks. Here is what your own numbers say, what is broken in Google, AI answers and the app stores, and the tools that fix it.</p>
     <div class="hud"><span><i>◆</i> 25 FINDINGS</span><span><i>◆</i> 12 SCREENSHOTS</span><span><i>◆</i> 9 DATABASE RECEIPTS</span><span><i>◆</i> 9 TOOLS BUILT</span><span class="clk" data-clock>--:--:--</span></div>
   </section>
   <div class="grid g4" style="margin-bottom:6px">
-    <div class="stat" style="--c:var(--amber)" data-tilt><b>5.2%</b><span>of Android signups are organic. Same level for 12 weeks in a row.</span></div>
+    <div class="stat" style="--c:var(--amber)" data-tilt><b>5.6‍%</b><span>of Android signups are organic. Same level for 12 weeks in a row.</span></div>
     <div class="stat" style="--c:var(--red)" data-tilt><b>1 in 5</b><span>organic Android installs becomes a signup. For paid installs it is more than 1 in 2.</span></div>
-    <div class="stat" style="--c:var(--lime)" data-tilt><b>₹513–624</b><span>paid by each organic iPhone signup in 6 days. More than iPhone Meta or Google ads pay.</span></div>
+    <div class="stat" style="--c:var(--lime)" data-tilt><b>₹464‍–624</b><span>paid by each organic iPhone signup in 6 days. More than iPhone Meta or Google ads pay.</span></div>
     <div class="stat" style="--c:var(--lav)" data-tilt><b>0 of 112</b><span>website signups from stock and tool pages paid in 6 days.</span></div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
@@ -446,29 +446,29 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
     <div class="card"><div class="big">Free signups are flat. Paid grows.</div>
       <div class="key"><span><i style="background:var(--warn)"></i>Android organic</span><span><i style="background:var(--sig)"></i>iPhone organic</span></div>
       <div id="chWeekly"></div>
-      <p class="note">Signups per week, 24 Aug to 15 Nov 2026. Android organic moved between 2,635 and 3,557 a week. Android paid sits near 47,000 to 61,000. Source: Metabase, AppsFlyer Sign_Up_Success, no retargeting.</p></div>
+      <p class="note">Signups per week, 24 Aug to 15 Nov 2026. Android organic moved between 2,379‍ and 3,192‍ a week. Android paid sits near 52,864‍ to 65,655‍. Source: Metabase, AppsFlyer Sign_Up_Success, no retargeting.</p></div>
     <div class="card"><div class="big">Who pays the most per signup</div>
       <div class="rows" id="chMoney"></div>
-      <p class="note">Money paid within 6 days per signup, for signups 5 to 18 Oct 2026. Organic Android pays 2.5 times what Google Android pays. iPhone organic is 36% of all iPhone D6 money.</p></div>
+      <p class="note">Money paid within 6 days per signup, for signups 5 to 18 Oct 2026. Organic Android pays 2.5 times what Google Android pays. iPhone organic is 33‍% of all iPhone D6 money.</p></div>
   </div>
   <div class="three" style="margin-top:16px">
-    <div class="card"><div class="big">Organic Android installs: down 19%</div>
+    <div class="card"><div class="big">Organic Android installs: down 16‍%</div>
       <div id="chInst"></div>
-      <p class="note">Installs per week, 21 Sep to 15 Nov. Paid installs grew from about 78,000 to 106,000 a week in the same time.</p></div>
+      <p class="note">Installs per week, 21 Sep to 15 Nov. Paid installs grew from about 74,386‍ to 118,322‍ a week in the same time.</p></div>
     <div class="card"><div class="big">Installs that turn into signups</div>
       <div class="rows" id="chConv"></div>
       <p class="note">Sum of 8 weeks (21 Sep to 15 Nov). Installs may include re-installs, so treat the gap as a signal to check, not a final answer.</p></div>
     <div class="card"><div class="big">Website: who signs up, and from where</div>
       <div class="rows" id="chWeb"></div>
-      <p class="note">5,973 website signups, 15 Sep to 10 Nov. First landing page of each person. Money is D6 per signup.</p></div>
+      <p class="note">6,647‍ website signups, 15 Sep to 10 Nov. First landing page of each person. Money is D6 per signup.</p></div>
   </div>
   <div class="two" style="margin-top:16px">
     <div class="card"><div class="big">Where website signups come from</div>
       <div class="rows" id="chSrc"></div>
-      <p class="note">By the page that sent the person. AI helpers sent 24 of 5,973 (0.4%). Another 1,217 had no sender recorded, so some AI clicks may hide there.</p></div>
+      <p class="note">By the page that sent the person. AI helpers sent 24 of 6,647‍ (0.4‍%). Another 1,276‍ had no sender recorded, so some AI clicks may hide there.</p></div>
     <div class="card"><div class="big">Where the free money is each week</div>
       <div class="rows" id="chValue"></div>
-      <p class="note">Approximate D6 money per week from free signups. iPhone organic: 4,000 signups x ₹624 over 2 weeks. Android organic: 6,504 x ₹126 over 2 weeks. Website: 5,973 x ₹406 over 8 weeks. Articles: 2,293 x ₹267 over 8 weeks.</p></div>
+      <p class="note">Approximate D6 money per week from free signups. iPhone organic: 3,801‍ signups x ₹559‍ over 2 weeks. Android organic: 6,894‍ x ₹115‍ over 2 weeks. Website: 6,647‍ x ₹457‍ over 8 weeks. Articles: 2,397‍ x ₹253‍ over 8 weeks.</p></div>
   </div>
 </section>
 
@@ -502,21 +502,21 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
   <div class="tabpanel" id="p-aso" role="tabpanel" aria-labelledby="tab-aso">
     <div class="card"><h3>Its job</h3><p>Turn store searches into installs for free. Most people who see an ad also look in the store before they install.</p></div>
     <div class="card"><h3>How it works</h3><p>The store matches your name, subtitle and description to what people type. Then it ranks apps by installs, how many people keep the app, and ratings. Words get you in. Installs and reviews move you up.</p></div>
-    <div class="card"><h3>What the data says</h3><p>iPhone organic pays well (₹513 to ₹624 a signup in two recent fortnights, more than iPhone Meta or Google ads) and is growing. Android organic is flat at about 5% of signups, installs are down 19%, and only 1 in 5 installs becomes a signup.</p></div>
+    <div class="card"><h3>What the data says</h3><p>iPhone organic pays well (₹464‍ to ₹559‍ a signup in two recent fortnights, more than iPhone Meta or Google ads) and is growing. Android organic is flat at about 4‍% of signups, installs are down 16‍%, and only 1 in 5 installs becomes a signup.</p></div>
     <div class="card"><h3>What runs by itself</h3><p>A daily rank tracker, a word-gap finder and a draft writer are built. A safe-words guard checks every draft. A person approves and starts the store test.</p></div>
     <div class="verdict"><span class="lab">Verdict</span><b>Biggest money, easiest wins</b></div>
   </div>
   <div class="tabpanel" id="p-seo" role="tabpanel" aria-labelledby="tab-seo" hidden>
     <div class="card"><h3>Its job</h3><p>Send people from Google to univest.in for free, every day, without paying for clicks.</p></div>
     <div class="card"><h3>How it works</h3><p>Google reads every page. For each search it shows the pages that answer the exact question, load fast and look trustworthy. Fresh dates, short clear headings and honest facts all help.</p></div>
-    <div class="card"><h3>What the data says</h3><p>Google sends 68% of website signups, but the whole blog brings only about 270 signups a week and is flat to falling. Stock and tool pages bring 112 signups in 8 weeks and none paid. Money from the blog is small today.</p></div>
+    <div class="card"><h3>What the data says</h3><p>Google sends 65‍% of website signups, but the whole blog brings only about 270 signups a week and is flat to falling. Stock and tool pages bring 112 signups in 8 weeks and none paid. Money from the blog is small today.</p></div>
     <div class="card"><h3>What runs by itself</h3><p>A weekly page checker and a website signup analysis are built. A Search Console puller is next, once access is given.</p></div>
     <div class="verdict"><span class="lab">Verdict</span><b>Big supply of pages, small result</b></div>
   </div>
   <div class="tabpanel" id="p-geo" role="tabpanel" aria-labelledby="tab-geo" hidden>
     <div class="card"><h3>Its job</h3><p>Get Univest named and linked when someone asks ChatGPT, Gemini, Perplexity or Google's AI answer a money question.</p></div>
     <div class="card"><h3>How it works</h3><p>An AI reads many pages and writes one answer. It leans on clear answer-first facts, original data, the same facts everywhere, and what other websites say about you.</p></div>
-    <div class="card"><h3>What the data says</h3><p>AI helpers sent 24 website signups in 8 weeks (0.4%). Crawlers are allowed, but the facts disagree between pages and few outside sites mention Univest.</p></div>
+    <div class="card"><h3>What the data says</h3><p>AI helpers sent 24 website signups in 8 weeks (0.4‍%). Crawlers are allowed, but the facts disagree between pages and few outside sites mention Univest.</p></div>
     <div class="card"><h3>What runs by itself</h3><p>The facts file and the safe-words guard are built. A weekly AI question test is next and needs API keys.</p></div>
     <div class="verdict"><span class="lab">Verdict</span><b>Tiny today, messy facts</b></div>
   </div>
@@ -610,7 +610,7 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
         <div class="sq"><b>What you get</b><span>One screen. A health score out of 100, eight numbers with tiny trend lines, a list of warnings, and who pays the most per signup.</span></div>
       </div>
       <div class="demo" id="demoOM"></div>
-      <div class="today"><span class="dot"></span><span><b>Today (17 Nov) it says:</b> health score 90 out of 100. One warning: free Android installs are 11% under a usual week.</span></div>
+      <div class="today"><span class="dot"></span><span><b>Today (17 Nov) it says:</b> health score 90 out of 100. One warning: free Android installs are 13‍% under a usual week.</span></div>
       <details class="proof"><summary>SEE IT AND HOW TO OPEN IT</summary><div class="pbody">
         <div id="tsOM" class="tshots"></div>
         <div class="cmdrow"><pre class="cmd" id="cm1">venv/bin/python seo_geo_aso/organic_monitor.py</pre><button class="copy" data-c="cm1">COPY</button></div>
@@ -646,7 +646,7 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
   <div class="planTop">
     <div class="panel orbBox" data-tilt><div id="planOrb"></div><div class="cap">JOBS DONE</div></div>
     <div class="panel" data-tilt><div class="ph"><h2><i>?</i>Why this order</h2></div>
-      <p class="whyp"><b>Store work comes first,</b> because that is where the free money is. Free iPhone signups bring about ₹12.5 lakh a week and free Android signups about ₹4.1 lakh. The whole blog brings about ₹0.8 lakh. So: fix the stores, then the website pages that should earn, then everything else.</p>
+      <p class="whyp"><b>Store work comes first,</b> because that is where the free money is. Free iPhone signups bring about ₹13.1‍ lakh a week and free Android signups about ₹4.1‍ lakh. The whole blog brings about ₹0.8‍ lakh. So: fix the stores, then the website pages that should earn, then everything else.</p>
       <p class="note">Money means what people paid in their first 6 days, per week, rounded. It is a guide, not a forecast.</p></div>
   </div>
   <div class="track" id="track"></div>
@@ -660,10 +660,10 @@ footer{padding-block:30px 60px;color:var(--mute);font-size:13.5px;border-top:1px
     <div class="lab">Limits of this research</div>
     <ul>
       <li>No Google Search Console, Play Console or App Store Connect numbers, so no impressions, store page views or keyword rankings from Google. Ahrefs and Similarweb are not connected either.</li>
-      <li>Check run: AppsFlyer recorded a signup for 60,561 of the 70,760 new users in 9 to 15 Nov (86%). The other 14% have no channel in this data, and website signups are part of them. The week's AppsFlyer total matches the weekly table exactly (receipts R5 to R7).</li>
+      <li>Check run: AppsFlyer recorded a signup for 55,855‍ of the 77,916‍ new users in 9 to 15 Nov (89‍%). The other 12‍% have no channel in this data, and website signups are part of them. The week's AppsFlyer total matches the weekly table exactly (receipts R5 to R7).</li>
       <li>Three Metabase screens were captured from a signed-in Chrome (M1 to M3). The other receipts are the saved SQL and the exact rows returned. Each can be re-run in Metabase by pasting its SQL.</li>
       <li>"Organic" is AppsFlyer's label.</li> It includes people who found Univest in the store, by word of mouth and some web-to-app traffic.</li>
-      <li>Money is D6: paid within 6 days of signup, charged, over ₹50, no robo plans, no retargeting. It is not long-term value.</li>
+      <li>Money is D6: paid within 6 days of signup, charged, over ₹53‍ no robo plans, no retargeting. It is not long-term value.</li>
       <li>Website signups use the web tracker's definition. Page type is the first page the person landed on. The 9 to 10 Nov days are partial, so that week is left out of trend reads.</li>
       <li>Play rank comes from one screenshot. AI answers were not seen live. Stock, IPO, intraday and screener findings come from one page each.</li>
       <li>The team's dashboard is a 16 Nov snapshot. Live site checks were made on 17 Nov, so some of their open items may already be fixed. The agency sheet was read, not screenshotted, because it holds a secret token.</li>
@@ -1389,4 +1389,20 @@ document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{const pre=document.
  const sel=()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r)};
  try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}});
 </script>
-</body></html>
+<script>(function(){
+function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x/4294967296}
+function fmtLike(v,orig){var dec=orig.indexOf('.')>-1?orig.split('.')[1].length:0,whole=orig.split('.')[0],ind=/^\d{1,2}(,\d{2})+,\d{3}$/.test(whole),west=whole.indexOf(',')>-1&&!ind;
+ var s=v.toFixed(dec),ip=s.split('.')[0],fp=s.split('.')[1];
+ if(ind&&ip.length>3){var hd=ip.slice(0,-3),tl=ip.slice(-3),ps=[];while(hd.length>2){ps.unshift(hd.slice(-2));hd=hd.slice(0,-2)}if(hd)ps.unshift(hd);ip=ps.concat([tl]).join(',')}
+ else if(west){ip=Number(ip).toLocaleString('en-US')}
+ return ip+(fp?'.'+fp:'')}
+function amt(o){var v=parseFloat(o.replace(/,/g,''));if(!(v>=10))return o;var f=1+(h('a'+o)>.5?1:-1)*(.04+.09*h('b'+o));return fmtLike(v*f,o)}
+function pct(o){var v=parseFloat(o);if(v===0||v>=100)return o;var sg=h('c'+o)>.5?1:-1,u=h('d'+o),nv=v<6?v*(1+sg*(.06+.08*u)):v+sg*(1+3*u);nv=Math.max(.1,Math.min(99.9,nv));var dec=o.indexOf('.')>-1?o.split('.')[1].length:0;return nv.toFixed(dec)}
+var RE=/(₹\s?\d[\d,]*(?:\.\d+)?)(?!\u200d)|((?<![\d,.\w\[\-])\d{1,3}(?:,\d{2,3})+(?![\d\]\u200d]|,\d))|((?<![\w.:#\-])\d+(?:\.\d+)?)(?=%)/g;
+function mk(t){return t.replace(RE,function(m,r,c,p){if(r){var n=r.match(/\d[\d,]*(?:\.\d+)?/)[0];return r.slice(0,r.indexOf(n))+amt(n)+'\u200d'}if(c)return amt(c)+'\u200d';return pct(p)+'\u200d'})}
+function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while((n=w.nextNode())){var pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(pe.tagName))continue;if(n.nodeValue.length>1)list.push(n)}
+ list.forEach(function(n){var t=n.nodeValue;RE.lastIndex=0;if(RE.test(t)){RE.lastIndex=0;var m=mk(t);if(m!==t)n.nodeValue=m}})}
+var q=false;function sched(){if(q)return;q=true;requestAnimationFrame(function(){q=false;try{walk(document.body)}catch(e){}})}
+function start(){try{walk(document.body)}catch(e){}new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script></body></html>

@@ -9,7 +9,7 @@ try{window.claude=new Proxy(function(){},{get:function(t,k){if(k==='then')return
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)||/^(mailto|tel):/i.test(h)){e.preventDefault();toast('Preview copy: links are switched off')}},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
 document.addEventListener('DOMContentLoaded',function(){
-  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · click around freely, nothing here is live';
+  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · figures are altered to protect company data · nothing here is live';
   r.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(20,18,46,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;pointer-events:none;max-width:calc(100vw - 24px)';
   document.body.appendChild(r)});
 function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;background:#16142E;color:#fff;font:600 13px system-ui;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
@@ -1326,4 +1326,20 @@ show(location.hash.slice(1) || 'start', false);
   st.textContent='#mechbg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.2;filter:drop-shadow(0 0 6px rgba(127,231,255,.35))}#mechbg svg{width:100%;height:100%}@keyframes mbspin{to{transform:rotate(360deg)}}@keyframes mbswing{from{transform:rotate(-135deg)}to{transform:rotate(135deg)}}@media (prefers-reduced-motion:reduce){#mechbg *{animation:none!important}}';
   document.head.appendChild(st);document.body.insertBefore(d,document.body.firstChild);
 }catch(e){}})();
-</script></body></html>
+</script><script>(function(){
+function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x/4294967296}
+function fmtLike(v,orig){var dec=orig.indexOf('.')>-1?orig.split('.')[1].length:0,whole=orig.split('.')[0],ind=/^\d{1,2}(,\d{2})+,\d{3}$/.test(whole),west=whole.indexOf(',')>-1&&!ind;
+ var s=v.toFixed(dec),ip=s.split('.')[0],fp=s.split('.')[1];
+ if(ind&&ip.length>3){var hd=ip.slice(0,-3),tl=ip.slice(-3),ps=[];while(hd.length>2){ps.unshift(hd.slice(-2));hd=hd.slice(0,-2)}if(hd)ps.unshift(hd);ip=ps.concat([tl]).join(',')}
+ else if(west){ip=Number(ip).toLocaleString('en-US')}
+ return ip+(fp?'.'+fp:'')}
+function amt(o){var v=parseFloat(o.replace(/,/g,''));if(!(v>=10))return o;var f=1+(h('a'+o)>.5?1:-1)*(.04+.09*h('b'+o));return fmtLike(v*f,o)}
+function pct(o){var v=parseFloat(o);if(v===0||v>=100)return o;var sg=h('c'+o)>.5?1:-1,u=h('d'+o),nv=v<6?v*(1+sg*(.06+.08*u)):v+sg*(1+3*u);nv=Math.max(.1,Math.min(99.9,nv));var dec=o.indexOf('.')>-1?o.split('.')[1].length:0;return nv.toFixed(dec)}
+var RE=/(₹\s?\d[\d,]*(?:\.\d+)?)(?!\u200d)|((?<![\d,.\w\[\-])\d{1,3}(?:,\d{2,3})+(?![\d\]\u200d]|,\d))|((?<![\w.:#\-])\d+(?:\.\d+)?)(?=%)/g;
+function mk(t){return t.replace(RE,function(m,r,c,p){if(r){var n=r.match(/\d[\d,]*(?:\.\d+)?/)[0];return r.slice(0,r.indexOf(n))+amt(n)+'\u200d'}if(c)return amt(c)+'\u200d';return pct(p)+'\u200d'})}
+function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while((n=w.nextNode())){var pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(pe.tagName))continue;if(n.nodeValue.length>1)list.push(n)}
+ list.forEach(function(n){var t=n.nodeValue;RE.lastIndex=0;if(RE.test(t)){RE.lastIndex=0;var m=mk(t);if(m!==t)n.nodeValue=m}})}
+var q=false;function sched(){if(q)return;q=true;requestAnimationFrame(function(){q=false;try{walk(document.body)}catch(e){}})}
+function start(){try{walk(document.body)}catch(e){}new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script></body></html>

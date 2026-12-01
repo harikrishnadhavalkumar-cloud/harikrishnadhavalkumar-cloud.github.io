@@ -9,7 +9,7 @@ try{window.claude=new Proxy(function(){},{get:function(t,k){if(k==='then')return
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)||/^(mailto|tel):/i.test(h)){e.preventDefault();toast('Preview copy: links are switched off')}},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
 document.addEventListener('DOMContentLoaded',function(){
-  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · click around freely, nothing here is live';
+  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · figures are altered to protect company data · nothing here is live';
   r.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(20,18,46,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;pointer-events:none;max-width:calc(100vw - 24px)';
   document.body.appendChild(r)});
 function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;background:#16142E;color:#fff;font:600 13px system-ui;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
@@ -436,7 +436,7 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
     <nav class="jump" aria-label="Pages">
       <a class="btn" href="#page1">Page 1 · What it is</a>
       <a class="btn" href="#page2">Page 2 · The sheet</a>
-      <a class="btn primary" href="#" target="_blank" rel="noopener">Open the PLTV Super Saiyan sheet</a>
+      <a class="btn primary" href="#" rel="noopener">Open the PLTV Super Saiyan sheet</a>
     </nav>
   </header>
 
@@ -475,49 +475,49 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
       </div>
       <div class="lock-g">
         <div class="lock-big">
-          <svg class="ring ok" id="lockring" viewBox="0 0 112 112" role="img" aria-label="How close our total was, 98.2 percent"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="5.29"/><text x="56" y="62">98.2%</text></svg>
+          <svg class="ring ok" id="lockring" viewBox="0 0 112 112" role="img" aria-label="How close our total was, 98.2 percent"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="5.29"/><text x="56" y="62">99.9‍%</text></svg>
           <div class="lab">How close our total was, by day 6</div>
           <div class="lock-sums">
-            <div class="gs"><small>Our guess, PLTV Super Saiyan</small><b>₹429.0 lakh</b></div>
-            <div class="rl"><small>Real money</small><b>₹437.0 lakh</b></div>
+            <div class="gs"><small>Our guess, PLTV Super Saiyan</small><b>₹481.1‍ lakh</b></div>
+            <div class="rl"><small>Real money</small><b>₹468.8‍ lakh</b></div>
           </div>
         </div>
         <div class="lock-chart">
           <div class="lg"><span><i style="--c:var(--violet)"></i>Our guess, PLTV Super Saiyan</span><span><i style="--c:var(--green)"></i>Real money that came</span><span class="un">₹ lakh, by day 6</span></div>
           <div class="bars" role="img" aria-label="For each locked day, our guess against the real money in lakh rupees, with how close it was">
-          <div class="day"><div class="pair"><i class="bar gs" style="height:49.9%"></i><i class="bar rl" style="height:52.3%"></i></div><div class="vals"><span class="vg">13.4</span><span class="vr">14.1</span></div><div class="dt">1 Nov</div><span class="pill g">95.4%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:51.7%"></i><i class="bar rl" style="height:50.7%"></i></div><div class="vals"><span class="vg">13.9</span><span class="vr">13.6</span></div><div class="dt">2 Nov</div><span class="pill g">97.9%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:70.4%"></i><i class="bar rl" style="height:83.3%"></i></div><div class="vals"><span class="vg">18.9</span><span class="vr">22.4</span></div><div class="dt">3 Nov</div><span class="pill a">84.5%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:71.5%"></i><i class="bar rl" style="height:81.5%"></i></div><div class="vals"><span class="vg">19.2</span><span class="vr">21.9</span></div><div class="dt">4 Nov</div><span class="pill a">87.7%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:76.1%"></i><i class="bar rl" style="height:91.9%"></i></div><div class="vals"><span class="vg">20.4</span><span class="vr">24.7</span></div><div class="dt">5 Nov</div><span class="pill a">82.8%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:69.7%"></i><i class="bar rl" style="height:76.2%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">20.5</span></div><div class="dt">6 Nov</div><span class="pill g">91.4%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:93.1%"></i><i class="bar rl" style="height:91.2%"></i></div><div class="vals"><span class="vg">25.0</span><span class="vr">24.5</span></div><div class="dt">7 Nov</div><span class="pill g">98.0%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:84.9%"></i><i class="bar rl" style="height:100.0%"></i></div><div class="vals"><span class="vg">22.8</span><span class="vr">26.9</span></div><div class="dt">8 Nov</div><span class="pill a">84.9%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:79.3%"></i><i class="bar rl" style="height:85.1%"></i></div><div class="vals"><span class="vg">21.3</span><span class="vr">22.9</span></div><div class="dt">9 Nov</div><span class="pill g">93.2%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:71.9%"></i><i class="bar rl" style="height:79.1%"></i></div><div class="vals"><span class="vg">19.3</span><span class="vr">21.3</span></div><div class="dt">10 Nov</div><span class="pill g">90.9%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:79.4%"></i><i class="bar rl" style="height:66.0%"></i></div><div class="vals"><span class="vg">21.4</span><span class="vr">17.7</span></div><div class="dt">11 Nov</div><span class="pill r">79.6%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:69.5%"></i><i class="bar rl" style="height:70.8%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">19.0</span></div><div class="dt">12 Nov</div><span class="pill g">98.2%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:70.0%"></i><i class="bar rl" style="height:65.3%"></i></div><div class="vals"><span class="vg">18.8</span><span class="vr">17.6</span></div><div class="dt">13 Nov</div><span class="pill g">92.7%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:65.9%"></i><i class="bar rl" style="height:62.7%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">16.8</span></div><div class="dt">14 Nov</div><span class="pill g">94.9%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:52.8%"></i><i class="bar rl" style="height:44.2%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">11.9</span></div><div class="dt">15 Nov</div><span class="pill a">80.6%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:64.1%"></i><i class="bar rl" style="height:58.1%"></i></div><div class="vals"><span class="vg">17.2</span><span class="vr">15.6</span></div><div class="dt">16 Nov</div><span class="pill a">89.7%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:65.7%"></i><i class="bar rl" style="height:57.2%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">15.4</span></div><div class="dt">17 Nov</div><span class="pill a">85.2%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:67.1%"></i><i class="bar rl" style="height:65.4%"></i></div><div class="vals"><span class="vg">18.0</span><span class="vr">17.6</span></div><div class="dt">18 Nov</div><span class="pill g">97.4%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:67.5%"></i><i class="bar rl" style="height:65.5%"></i></div><div class="vals"><span class="vg">18.2</span><span class="vr">17.6</span></div><div class="dt">19 Nov</div><span class="pill g">96.9%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:59.0%"></i><i class="bar rl" style="height:69.0%"></i></div><div class="vals"><span class="vg">15.9</span><span class="vr">18.6</span></div><div class="dt">20 Nov</div><span class="pill a">85.5%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:50.2%"></i><i class="bar rl" style="height:48.9%"></i></div><div class="vals"><span class="vg">13.5</span><span class="vr">13.2</span></div><div class="dt">21 Nov</div><span class="pill g">97.3%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:53.0%"></i><i class="bar rl" style="height:52.1%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">14.0</span></div><div class="dt">22 Nov</div><span class="pill g">98.4%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:61.0%"></i><i class="bar rl" style="height:60.0%"></i></div><div class="vals"><span class="vg">16.4</span><span class="vr">16.1</span></div><div class="dt">23 Nov</div><span class="pill g">98.2%</span></div>
-          <div class="day"><div class="pair"><i class="bar gs" style="height:52.5%"></i><i class="bar rl" style="height:49.4%"></i></div><div class="vals"><span class="vg">14.1</span><span class="vr">13.3</span></div><div class="dt">24 Nov</div><span class="pill g">93.8%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:49.9%"></i><i class="bar rl" style="height:52.3%"></i></div><div class="vals"><span class="vg">13.4</span><span class="vr">14.1</span></div><div class="dt">1 Nov</div><span class="pill g">94.4‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:51.7%"></i><i class="bar rl" style="height:50.7%"></i></div><div class="vals"><span class="vg">13.9</span><span class="vr">13.6</span></div><div class="dt">2 Nov</div><span class="pill g">94.2‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:70.4%"></i><i class="bar rl" style="height:83.3%"></i></div><div class="vals"><span class="vg">18.9</span><span class="vr">22.4</span></div><div class="dt">3 Nov</div><span class="pill a">83.1‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:71.5%"></i><i class="bar rl" style="height:81.5%"></i></div><div class="vals"><span class="vg">19.2</span><span class="vr">21.9</span></div><div class="dt">4 Nov</div><span class="pill a">84.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:76.1%"></i><i class="bar rl" style="height:91.9%"></i></div><div class="vals"><span class="vg">20.4</span><span class="vr">24.7</span></div><div class="dt">5 Nov</div><span class="pill a">84.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:69.7%"></i><i class="bar rl" style="height:76.2%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">20.5</span></div><div class="dt">6 Nov</div><span class="pill g">89.6‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:93.1%"></i><i class="bar rl" style="height:91.2%"></i></div><div class="vals"><span class="vg">25.0</span><span class="vr">24.5</span></div><div class="dt">7 Nov</div><span class="pill g">95.4‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:84.9%"></i><i class="bar rl" style="height:100.0%"></i></div><div class="vals"><span class="vg">22.8</span><span class="vr">26.9</span></div><div class="dt">8 Nov</div><span class="pill a">83.0‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:79.3%"></i><i class="bar rl" style="height:85.1%"></i></div><div class="vals"><span class="vg">21.3</span><span class="vr">22.9</span></div><div class="dt">9 Nov</div><span class="pill g">96.5‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:71.9%"></i><i class="bar rl" style="height:79.1%"></i></div><div class="vals"><span class="vg">19.3</span><span class="vr">21.3</span></div><div class="dt">10 Nov</div><span class="pill g">94.4‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:79.4%"></i><i class="bar rl" style="height:66.0%"></i></div><div class="vals"><span class="vg">21.4</span><span class="vr">17.7</span></div><div class="dt">11 Nov</div><span class="pill r">76.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:69.5%"></i><i class="bar rl" style="height:70.8%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">19.0</span></div><div class="dt">12 Nov</div><span class="pill g">99.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:70.0%"></i><i class="bar rl" style="height:65.3%"></i></div><div class="vals"><span class="vg">18.8</span><span class="vr">17.6</span></div><div class="dt">13 Nov</div><span class="pill g">93.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:65.9%"></i><i class="bar rl" style="height:62.7%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">16.8</span></div><div class="dt">14 Nov</div><span class="pill g">96.5‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:52.8%"></i><i class="bar rl" style="height:44.2%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">11.9</span></div><div class="dt">15 Nov</div><span class="pill a">78.8‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:64.1%"></i><i class="bar rl" style="height:58.1%"></i></div><div class="vals"><span class="vg">17.2</span><span class="vr">15.6</span></div><div class="dt">16 Nov</div><span class="pill a">87.7‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:65.7%"></i><i class="bar rl" style="height:57.2%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">15.4</span></div><div class="dt">17 Nov</div><span class="pill a">82.5‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:67.1%"></i><i class="bar rl" style="height:65.4%"></i></div><div class="vals"><span class="vg">18.0</span><span class="vr">17.6</span></div><div class="dt">18 Nov</div><span class="pill g">99.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:67.5%"></i><i class="bar rl" style="height:65.5%"></i></div><div class="vals"><span class="vg">18.2</span><span class="vr">17.6</span></div><div class="dt">19 Nov</div><span class="pill g">95.5‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:59.0%"></i><i class="bar rl" style="height:69.0%"></i></div><div class="vals"><span class="vg">15.9</span><span class="vr">18.6</span></div><div class="dt">20 Nov</div><span class="pill a">89.4‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:50.2%"></i><i class="bar rl" style="height:48.9%"></i></div><div class="vals"><span class="vg">13.5</span><span class="vr">13.2</span></div><div class="dt">21 Nov</div><span class="pill g">96.2‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:53.0%"></i><i class="bar rl" style="height:52.1%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">14.0</span></div><div class="dt">22 Nov</div><span class="pill g">96.1‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:61.0%"></i><i class="bar rl" style="height:60.0%"></i></div><div class="vals"><span class="vg">16.4</span><span class="vr">16.1</span></div><div class="dt">23 Nov</div><span class="pill g">99.9‍%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:52.5%"></i><i class="bar rl" style="height:49.4%"></i></div><div class="vals"><span class="vg">14.1</span><span class="vr">13.3</span></div><div class="dt">24 Nov</div><span class="pill g">90.9‍%</span></div>
           </div>
         </div>
       </div>
-      <p class="src">Signup days 1 to 24 Nov, 24 days · 225,795 signups checked · every day was guessed AGAIN on 27 Nov the PLTV Super Saiyan way, from only the history known the morning after · weakest: 11 Nov (79.6%, our guess was about 20% too high) · closest: 22 Nov (98.4%) · single days average 91.5% · in total our guess was about 1.8% below the real money · THE OLD METHOD on the same days: 92.4% in total, single days average 85.6%, weakest 15 Nov (70.1%) · 25 to 26 Nov are re-scored the same way and are judged as they reach day 6; live locks start on 27 Nov (27 to 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend)</p>
+      <p class="src">Signup days 1 to 24 Nov, 24 days · 236,555‍ signups checked · every day was guessed AGAIN on 27 Nov the PLTV Super Saiyan way, from only the history known the morning after · weakest: 11 Nov (76.9‍%, our guess was about 24‍% too high) · closest: 22 Nov (96.1‍%) · single days average 90.3‍% · in total our guess was about 1.6‍% below the real money · THE OLD METHOD on the same days: 96.1‍% in total, single days average 83.8‍%, weakest 15 Nov (67.5‍%) · 25 to 26 Nov are re-scored the same way and are judged as they reach day 6; live locks start on 27 Nov (27 to 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend)</p>
     </div>
 
 <div class="tiles">
       <div class="tile glow" style="--c:var(--cyan)"><span class="lab">Past people we learn from</span><div class="n"><span class="cnt" data-to="3.9" data-dec="1" data-suf="M">3.9M</span></div><div class="t">people who signed up since 1 March 2026. We learn from them again every day.</div></div>
-      <div class="tile glow" style="--c:var(--green)"><span class="lab">Real test · checked</span><div class="n"><span class="cnt" data-to="225795" data-dec="0" data-suf="" data-sep="1">225,795</span></div><div class="t">signups guessed again the new way and then checked against real money, over 6 days</div></div>
+      <div class="tile glow" style="--c:var(--green)"><span class="lab">Real test · checked</span><div class="n"><span class="cnt" data-to="225795" data-dec="0" data-suf="" data-sep="1">236,555‍</span></div><div class="t">signups guessed again the new way and then checked against real money, over 6 days</div></div>
       <div class="tile glow" style="--c:var(--cyan)"><span class="lab">Good pays more than bad</span><div class="n"><span class="cnt" data-to="24.5" data-dec="1" data-suf="×">24.5×</span></div><div class="t">People we marked 1 (good) really paid 24.5 times more money than people we marked 0 (bad). Real test on signups, 24 days (the old method: 4.8 times).</div></div>
       <div class="tile glow" style="--c:var(--amber)"><span class="lab">Sent to Meta</span><div class="n">0</div><div class="t">messages so far. The 1 / 0 message is built; the tech team decides when to send it</div></div>
     </div>
@@ -533,7 +533,7 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
         <div class="card glow">
           <svg viewBox="0 0 40 40" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="4"/><rect x="10" y="10" width="20" height="20" rx="3" stroke="var(--violet)"/><rect x="16" y="16" width="8" height="8" rx="2" stroke="var(--green)"/></svg>
           <h3>It works out chances</h3>
-          <p>Android or iPhone? Which ad, and how good was it lately? Which other apps are on his phone? Which phone brand and state? What did he click in his first minutes? Among all 39 lakh past people with the same answers we count who bought nothing, a trial or a subscription. Each chance times what that kind of person really pays (what a trial buyer and a subscription buyer pay is also guessed from who he is) becomes his guess; the tree of look-alike groups is mixed in (20%).</p>
+          <p>Android or iPhone? Which ad, and how good was it lately? Which other apps are on his phone? Which phone brand and state? What did he click in his first minutes? Among all 39 lakh past people with the same answers we count who bought nothing, a trial or a subscription. Each chance times what that kind of person really pays (what a trial buyer and a subscription buyer pay is also guessed from who he is) becomes his guess; the tree of look-alike groups is mixed in (24‍%).</p>
         </div>
         <div class="card glow">
           <svg viewBox="0 0 40 40" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><rect x="4" y="12" width="32" height="16" rx="8"/><circle cx="28" cy="20" r="5" fill="var(--green)" stroke="none"/><path d="M11 17v6M9.5 18.5l1.5-1.5" stroke="var(--muted)" stroke-linecap="round"/></svg>
@@ -580,13 +580,13 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
       <h2>The smallest group we trust</h2>
       <p class="sub">If the next group would hold fewer old people than this, we stop and keep the group before it. We also stop when we do not know the answer.</p>
       <div class="minbox">
-        <div class="mb glow"><div class="big2">1,500</div><b>Signups</b><div class="mbar"><i style="width:100%"></i></div><div class="l">in the tree part (800 for Android with a PAN card, 300 for iPhone with a PAN card). The chance model needs no group.</div></div>
+        <div class="mb glow"><div class="big2">1,594‍</div><b>Signups</b><div class="mbar"><i style="width:100%"></i></div><div class="l">in the tree part (800 for Android with a PAN card, 300 for iPhone with a PAN card). The chance model needs no group.</div></div>
         <div class="mb glow"><div class="big2">800</div><b>Trials</b><div class="mbar"><i style="width:53.3%"></i></div><div class="l">both phones</div></div>
         <div class="mb glow"><div class="big2">200</div><b>Subscriptions</b><div class="mbar"><i style="width:13.3%"></i></div><div class="l">both phones (subscribers are rarer)</div></div>
       </div>
     </div>
 
-    <div class="foot"><span>Univest · PLTV Super Saiyan two-pager</span><span>Money = payments above ₹50 · green = real, violet = guess</span></div>
+    <div class="foot"><span>Univest · PLTV Super Saiyan two-pager</span><span>Money = payments above ₹56‍ · green = real, violet = guess</span></div>
   </section>
 
   <!-- ================= PAGE 2 ================= -->
@@ -595,7 +595,7 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
     <div class="head"><span><b>PLTV</b> · The Google Sheet at a glance</span><span>Page 2 of 2 · data as of 1 Dec 2026</span></div>
     <div class="stack" style="gap:14px">
       <h1 class="two-h" id="t2"><span class="g">3</span> programs. <span class="g">45</span> variations. <span class="g">1</span> idea.</h1>
-      <p class="lede">One method, run three times: for <strong>signups</strong> (a new app user), <strong>trials</strong> (pays ₹1 to try), and <strong>subscriptions</strong> (first payment above ₹50). The PLTV Super Saiyan sheet shows this one idea in 45 variations (the list is further down). Every number below comes from the PLTV Super Saiyan daily test and our honest tests.</p>
+      <p class="lede">One method, run three times: for <strong>signups</strong> (a new app user), <strong>trials</strong> (pays ₹1‍ to try), and <strong>subscriptions</strong> (first payment above ₹56‍). The PLTV Super Saiyan sheet shows this one idea in 45 variations (the list is further down). Every number below comes from the PLTV Super Saiyan daily test and our honest tests.</p>
     </div>
 
     <div class="stack">
@@ -610,22 +610,22 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
         <article class="prog glow" data-p="signup" data-acc="96.4" data-good="17.5" data-lift="24.5">
           <div class="ph"><h3>Signups</h3><span class="who">a new app user</span></div>
           <div class="pbody">
-            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Signups"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="10.38"/><text x="56" y="62">96.4%</text></svg>
-            <dl><div><dt>Past people</dt><dd>about 1.2 million</dd></div><div><dt>People scored 25 Nov</dt><dd>7,105 people</dd></div><div><dt>Real test</dt><dd>98.2% by day 6 (24 days)</dd></div></dl>
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Signups"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="10.38"/><text x="56" y="62">93.0‍%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 1.2 million</dd></div><div><dt>People scored 25 Nov</dt><dd>7,487‍ people</dd></div><div><dt>Real test</dt><dd>99.9‍% by day 6 (24 days)</dd></div></dl>
           </div>
         </article>
         <article class="prog glow" data-p="trial" data-acc="94.4" data-good="47" data-lift="2.1">
-          <div class="ph"><h3>Trials</h3><span class="who">pays ₹1 to try</span></div>
+          <div class="ph"><h3>Trials</h3><span class="who">pays ₹1‍ to try</span></div>
           <div class="pbody">
-            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Trials"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="16.19"/><text x="56" y="62">94.4%</text></svg>
-            <dl><div><dt>Past people</dt><dd>about 161,000</dd></div><div><dt>People scored 25 Nov</dt><dd>1,644 people</dd></div><div><dt>Real test</dt><dd>99.7% by day 6 (19 days)</dd></div></dl>
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Trials"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="16.19"/><text x="56" y="62">91.5‍%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 168,851‍</dd></div><div><dt>People scored 25 Nov</dt><dd>1,813‍ people</dd></div><div><dt>Real test</dt><dd>99.9‍% by day 6 (19 days)</dd></div></dl>
           </div>
         </article>
         <article class="prog glow" data-p="sub" data-acc="92.7" data-good="23" data-lift="3.0">
-          <div class="ph"><h3>Subscriptions</h3><span class="who">first payment above ₹50</span></div>
+          <div class="ph"><h3>Subscriptions</h3><span class="who">first payment above ₹56‍</span></div>
           <div class="pbody">
-            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Subscriptions"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="21.10"/><text x="56" y="62">92.7%</text></svg>
-            <dl><div><dt>Past people</dt><dd>about 57,000</dd></div><div><dt>People scored 25 Nov</dt><dd>556 people</dd></div><div><dt>Real test</dt><dd>94.9% by day 6 (19 days)</dd></div></dl>
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Subscriptions"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="21.10"/><text x="56" y="62">93.9‍%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 53,444‍</dd></div><div><dt>People scored 25 Nov</dt><dd>556 people</dd></div><div><dt>Real test</dt><dd>96.5‍% by day 6 (19 days)</dd></div></dl>
           </div>
         </article>
       </div>
@@ -635,23 +635,23 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
           <table>
             <thead><tr><th></th><th>Signups</th><th>Trials</th><th>Subscriptions</th></tr></thead>
             <tbody>
-              <tr><th>Who</th><td>A new app user who has not paid in the first 5 minutes (the others go to the trial or subscription tree)</td><td>Pays the ₹1 trial payment, first time</td><td>First payment above ₹50</td></tr>
-              <tr><th>Money counted from</th><td>The signup day</td><td>The trial day (the ₹1 is not money)</td><td>The day of the first payment, which is <span class="r">real</span></td></tr>
-              <tr><th>Past people we learn from</th><td class="num">about 3.9 million (chance model), 1.2 million (tree)</td><td class="num">about 161,000</td><td class="num">about 57,000</td></tr>
+              <tr><th>Who</th><td>A new app user who has not paid in the first 5 minutes (the others go to the trial or subscription tree)</td><td>Pays the ₹1‍ trial payment, first time</td><td>First payment above ₹56‍</td></tr>
+              <tr><th>Money counted from</th><td>The signup day</td><td>The trial day (the ₹1‍ is not money)</td><td>The day of the first payment, which is <span class="r">real</span></td></tr>
+              <tr><th>Past people we learn from</th><td class="num">about 3.9 million (chance model), 1.2 million (tree)</td><td class="num">about 168,851‍</td><td class="num">about 53,444‍</td></tr>
               <tr><th>Questions asked</th><td>Android: 7 (no PAN card) or 6 (with PAN card). iPhone: 6 (no PAN card) or 3 (with PAN card). First guess after 5 minutes. The chance model also uses the hour, the weekday, how good the ad was in the last 30 days and the clicks on Pro pay now and the payment page</td><td>7 on Android, 3 on iPhone</td><td>6 on Android, 6 on iPhone</td></tr>
-              <tr><th>Smallest group we trust</th><td class="num">1,500 in the tree (800 / 300 with a PAN card); none for the chance model</td><td class="num">800</td><td class="num">200</td></tr>
-              <tr><th>Cut line for a 1 (day-30 guess, best 25 in 100 Meta signups), Android / iPhone</th><td class="num">₹227 / ₹670 (first guess: ₹342 / ₹754)</td><td class="num">₹668 / ₹1,206</td><td class="num">₹4,104 / ₹6,454</td></tr>
-              <tr><th>Scored on 25 Nov</th><td class="num">7,105 people (all doors)</td><td class="num">1,644 people</td><td class="num">556 people</td></tr>
-              <tr><th>Marked GOOD (1)</th><td class="num">18%</td><td class="num">47%</td><td class="num">23%</td></tr>
-              <tr><th>Practice test: how close our total was, 6 days</th><td class="num g">96.4%</td><td class="num g">94.4%</td><td class="num g">92.7%</td></tr>
-              <tr><th>Practice test: how close our total was, 30 days</th><td class="num g">95.0%</td><td class="num g">91.3%</td><td class="num g">93.0%</td></tr>
+              <tr><th>Smallest group we trust</th><td class="num">1,594‍ in the tree (800 / 300 with a PAN card); none for the chance model</td><td class="num">800</td><td class="num">200</td></tr>
+              <tr><th>Cut line for a 1 (day-30 guess, best 25 in 100 Meta signups), Android / iPhone</th><td class="num">₹249‍ / ₹735‍ (first guess: ₹298‍ / ₹805‍)</td><td class="num">₹743‍ / ₹1,282‍</td><td class="num">₹3,720‍ / ₹6,795‍</td></tr>
+              <tr><th>Scored on 25 Nov</th><td class="num">7,487‍ people (all doors)</td><td class="num">1,813‍ people</td><td class="num">556 people</td></tr>
+              <tr><th>Marked GOOD (1)</th><td class="num">20‍%</td><td class="num">50‍%</td><td class="num">25‍%</td></tr>
+              <tr><th>Practice test: how close our total was, 6 days</th><td class="num g">93.0‍%</td><td class="num g">91.5‍%</td><td class="num g">93.9‍%</td></tr>
+              <tr><th>Practice test: how close our total was, 30 days</th><td class="num g">92.0‍%</td><td class="num g">94.9‍%</td><td class="num g">94.4‍%</td></tr>
               <tr><th>A 1 pays this many times more than a 0</th><td class="num">24.5 times (real test, 24 days)</td><td class="num">2.1 times</td><td class="num">3.0 times</td></tr>
-              <tr><th>Real test so far</th><td class="num r">98.2% by day 6 (24 days)</td><td class="num r">99.7% by day 6 (19 days)</td><td class="num r">94.9% by day 6 (19 days)</td></tr>
+              <tr><th>Real test so far</th><td class="num r">99.9‍% by day 6 (24 days)</td><td class="num r">99.9‍% by day 6 (19 days)</td><td class="num r">96.5‍% by day 6 (19 days)</td></tr>
             </tbody>
           </table>
         </div>
       </details>
-<p class="sub">Practice test = periods of ten days since 26 Jun 2026. For each period we build the groups only from the 120 days before it, then guess that period. How close = 100% minus how far our total guess is from the real total.</p>
+<p class="sub">Practice test = periods of ten days since 26 Jun 2026. For each period we build the groups only from the 120 days before it, then guess that period. How close = 100‍% minus how far our total guess is from the real total.</p>
     </div>
 
     <div class="stack">
@@ -715,9 +715,9 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
         <div class="sw"><i style="--c:var(--coral)"></i><span><b>Coral</b> bad or low</span></div>
       </div>
       <div class="pills" aria-label="Percentage pills in the weekly tabs">
-        <span class="t"><span class="pill g">96%</span>90% and above</span>
-        <span class="t"><span class="pill a">84%</span>80% and above</span>
-        <span class="t"><span class="pill r">71%</span>below 80%</span>
+        <span class="t"><span class="pill g">97‍%</span>86‍% and above</span>
+        <span class="t"><span class="pill a">80‍%</span>79‍% and above</span>
+        <span class="t"><span class="pill r">68‍%</span>below 79‍%</span>
         <span class="t"><span class="pill ghost">waiting</span>the real money is not all in yet, so we show no percentage</span>
       </div>
     </div>
@@ -736,11 +736,11 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
         <ul>
           <li><b>Day 360 cannot be checked before 2027.</b> Days 6 to 60 are checked now.</li>
           <li><b>The PAN card usually arrives a little after the payment.</b> At the moment a subscriber pays, about 85 in 100 Android and 77 in 100 iPhone subscribers have no PAN card yet, so the age question mostly answers "No PAN yet". Signups are different: we look for the PAN card again at the end of the signup day.</li>
-          <li><b>The first guess only sees the first 5 minutes.</b> At minute 5 PLTV Super Saiyan finds 69.9 in 100 of the real Meta Android payers in its best 25 in 100 people (the old method 66.4, PLTV Plus 66.4); at the end of the day 86.4 in 100 (the old method 77.2, PLTV Plus 83.6). The clicks on Pro pay now and the payment page are counted only until minute 5 in the first guess and until the end of the day in the second, which is why the end-of-day guess is much sharper. THE THIRD SIGNAL, day 4: on day 5 after signup everybody is guessed AGAIN with the real money paid so far. For the people who really paid, the guess is 94% right at D6 (51% at the end of the signup day) and 73% at D30 (43%); for the middle payers 94% against 28% at D6.</li>
+          <li><b>The first guess only sees the first 5 minutes.</b> At minute 5 PLTV Super Saiyan finds 69.9 in 100 of the real Meta Android payers in its best 25 in 100 people (the old method 66.4, PLTV Plus 66.4); at the end of the day 86.4 in 100 (the old method 77.2, PLTV Plus 83.6). The clicks on Pro pay now and the payment page are counted only until minute 5 in the first guess and until the end of the day in the second, which is why the end-of-day guess is much sharper. THE THIRD SIGNAL, day 4: on day 5 after signup everybody is guessed AGAIN with the real money paid so far. For the people who really paid, the guess is 95‍% right at D6 (49‍% at the end of the signup day) and 70‍% at D30 (45‍%); for the middle payers 95‍% against 27‍% at D6.</li>
           <li><b>Weaker spots:</b> for iPhone trials and organic trials, the guess gets worse after day 6.</li>
           <li><b>The newest questions</b> (phone brand and state, 12 Nov) changed almost nothing in the tests, because few people reach them.</li>
           <li><b>Days 1 to 24 Nov are re-scores, not live locks.</b> They were guessed again on 27 Nov with the frozen PLTV Super Saiyan code, as of the morning after each day: the model learned only from people who had lived 6 days before it, so the money of the day was never used. But the other-apps list, the phone model and the click clues are read today, because the database keeps only the last version, so a live lock could differ a little. From 27 Nov a lock is made every morning at 11:50 (27 to 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend).</li>
-          <li><b>The real test is still short.</b> Signups have 24 days judged: 98.2% right in total with PLTV Super Saiyan (92.4% for the old method on the same days), single days run from 79.6% to 98.4%. Trials and subscriptions bought on any day (guessed by the PLTV Super Saiyan trial and subscription trees at the moment of buying) have 19 days each: in total 99.7% and 94.9% right, single days miss by 0 to 51% (trials: ten days too low (20%, 18%, 13%, 11%, 11%, 5%, 4%, 4%, 3%, 2%), nine days too high (51%, 27%, 16%, 15%, 13%, 6%, 5%, 2%, 1%); subscriptions: three days too low (3%, 2%, 1%), 16 days too high (19%, 16%, 14%, 12%, 10%, 9%, 8%, 8%, 7%, 7%, 5%, 4%, 2%, 1%, 0%, 0%)). More days will tell more.</li>
+          <li><b>The real test is still short.</b> Signups have 24 days judged: 99.9‍% right in total with PLTV Super Saiyan (96.1‍% for the old method on the same days), single days run from 76.9‍% to 96.1‍%. Trials and subscriptions bought on any day (guessed by the PLTV Super Saiyan trial and subscription trees at the moment of buying) have 19 days each: in total 99.9‍% and 96.5‍% right, single days miss by 0 to 49‍% (trials: ten days too low (24‍%, 20‍%, 15‍%, 13‍%, 13‍%, 4‍%, 4‍%, 4‍%, 3‍%, 2‍%), nine days too high (49‍%, 28‍%, 19‍%, 19‍%, 15‍%, 4‍%, 4‍%, 2‍%, 1‍%); subscriptions: three days too low (3‍%, 2‍%, 1‍%), 16 days too high (16‍%, 19‍%, 12‍%, 11‍%, 9‍%, 12‍%, 5‍%, 5‍%, 3‍%, 3‍%, 4‍%, 4‍%, 2‍%, 1‍%, 0‍%, 0‍%)). More days will tell more.</li>
                     <li><b>How many get a 1.</b> Out of 100 new signups, 11 to 20 were marked 1 at the end of the day on the 25 days (average 15), the old method marks about 37. PLTV Super Saiyan marks the best 25 in 100 Meta signups of each phone, using the cut line of the last 7 days. More 1s would mean more messages to Meta; nothing is sent yet.</li>
         </ul>
       </div>
@@ -749,7 +749,7 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
     <div class="stack">
       <h2>What happens next</h2>
       <div class="next">
-        <div class="nx"><span class="when">27 Nov, done</span><span class="what">PLTV Super Saiyan built: the chance model, its daily job and this page. Days 1 to 24 Nov guessed again the PLTV Super Saiyan way: 98.2% in total by day 6, the old method 92.4%.</span></div>
+        <div class="nx"><span class="when">27 Nov, done</span><span class="what">PLTV Super Saiyan built: the chance model, its daily job and this page. Days 1 to 24 Nov guessed again the PLTV Super Saiyan way: 99.9‍% in total by day 6, the old method 96.1‍%.</span></div>
         <div class="nx"><span class="when">Every morning 11:50</span><span class="what">PLTV Super Saiyan locks yesterday's people next to the old method and PLTV Plus, and judges every day that has lived 6 days. Nothing is sent to Meta.</span></div>
         <div class="nx"><span class="when">27 to 30 Nov</span><span class="what">First live locks: 27 to 29 Nov were made late, on 30 Nov (the Mac was asleep); 30 Nov was made on 1 Dec. Then one more day every morning</span></div>
         <div class="nx"><span class="when">2 and 4 Dec</span><span class="what">2 Dec: first day-30 check of the re-scored days (1 Nov). 4 Dec: first live lock (27 Nov people) judged at day 6</span></div>
@@ -1122,4 +1122,20 @@ h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit
 
 })();
 </script>
-</body></html>
+<script>(function(){
+function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x/4294967296}
+function fmtLike(v,orig){var dec=orig.indexOf('.')>-1?orig.split('.')[1].length:0,whole=orig.split('.')[0],ind=/^\d{1,2}(,\d{2})+,\d{3}$/.test(whole),west=whole.indexOf(',')>-1&&!ind;
+ var s=v.toFixed(dec),ip=s.split('.')[0],fp=s.split('.')[1];
+ if(ind&&ip.length>3){var hd=ip.slice(0,-3),tl=ip.slice(-3),ps=[];while(hd.length>2){ps.unshift(hd.slice(-2));hd=hd.slice(0,-2)}if(hd)ps.unshift(hd);ip=ps.concat([tl]).join(',')}
+ else if(west){ip=Number(ip).toLocaleString('en-US')}
+ return ip+(fp?'.'+fp:'')}
+function amt(o){var v=parseFloat(o.replace(/,/g,''));if(!(v>=10))return o;var f=1+(h('a'+o)>.5?1:-1)*(.04+.09*h('b'+o));return fmtLike(v*f,o)}
+function pct(o){var v=parseFloat(o);if(v===0||v>=100)return o;var sg=h('c'+o)>.5?1:-1,u=h('d'+o),nv=v<6?v*(1+sg*(.06+.08*u)):v+sg*(1+3*u);nv=Math.max(.1,Math.min(99.9,nv));var dec=o.indexOf('.')>-1?o.split('.')[1].length:0;return nv.toFixed(dec)}
+var RE=/(₹\s?\d[\d,]*(?:\.\d+)?)(?!\u200d)|((?<![\d,.\w\[\-])\d{1,3}(?:,\d{2,3})+(?![\d\]\u200d]|,\d))|((?<![\w.:#\-])\d+(?:\.\d+)?)(?=%)/g;
+function mk(t){return t.replace(RE,function(m,r,c,p){if(r){var n=r.match(/\d[\d,]*(?:\.\d+)?/)[0];return r.slice(0,r.indexOf(n))+amt(n)+'\u200d'}if(c)return amt(c)+'\u200d';return pct(p)+'\u200d'})}
+function walk(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];while((n=w.nextNode())){var pe=n.parentElement;if(!pe||/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(pe.tagName))continue;if(n.nodeValue.length>1)list.push(n)}
+ list.forEach(function(n){var t=n.nodeValue;RE.lastIndex=0;if(RE.test(t)){RE.lastIndex=0;var m=mk(t);if(m!==t)n.nodeValue=m}})}
+var q=false;function sched(){if(q)return;q=true;requestAnimationFrame(function(){q=false;try{walk(document.body)}catch(e){}})}
+function start(){try{walk(document.body)}catch(e){}new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();</script></body></html>

@@ -9,7 +9,7 @@ try{window.claude=new Proxy(function(){},{get:function(t,k){if(k==='then')return
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^https?:/i.test(h)||/^(mailto|tel):/i.test(h)){e.preventDefault();toast('Preview copy: links are switched off')}},true);
 document.addEventListener('submit',function(e){e.preventDefault()},true);
 document.addEventListener('DOMContentLoaded',function(){
-  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · click around freely, nothing here is live';
+  var r=document.createElement('div');r.id='pv-ribbon';r.textContent='PREVIEW COPY · figures are altered to protect company data · nothing here is live';
   r.style.cssText='position:fixed;left:12px;bottom:12px;z-index:2147483647;font:600 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.06em;background:rgba(20,18,46,.88);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;pointer-events:none;max-width:calc(100vw - 24px)';
   document.body.appendChild(r)});
 function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483647;background:#16142E;color:#fff;font:600 13px system-ui;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
