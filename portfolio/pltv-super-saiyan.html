@@ -1,0 +1,1109 @@
+<title>PLTV Super Saiyan Two-Pager</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+/* Concept: a holo-deck. Two glass sheets float in deep space and glow with the Google Sheet's own neon (green = real money, violet = a guess, amber = a PLTV number, coral = bad). Page 1 opens on a turning cloud of people, orbited by the days we look ahead. One look on purpose: dark neon only. */
+:root{
+  --bg:#060919; --panel:#0D1330; --panel2:#111943; --line:#222C5E; --line2:#34428A;
+  --fg:#EAF0FF; --muted:#8F9BCB;
+  --cyan:#22E4FF; --violet:#A47BFF; --green:#2DFFA4; --amber:#FFC93D; --coral:#FF5577;
+  --f-display:'Orbitron','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Exo 2',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'Roboto Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+b,strong{font-weight:700}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* ambient space */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(900px 520px at 10% -6%,rgba(34,228,255,.14),transparent 62%),
+  radial-gradient(820px 540px at 100% 8%,rgba(164,123,255,.15),transparent 62%),
+  radial-gradient(760px 520px at 50% 112%,rgba(45,255,164,.08),transparent 62%),var(--bg)}
+.bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,140,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 78%);mask-image:radial-gradient(ellipse at 50% 28%,#000,transparent 78%)}
+.deck{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-block:16px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:26px;overflow-x:clip}
+
+/* hud */
+.hud{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(9,14,36,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font:500 11.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.brand b{font-family:var(--f-display);font-weight:900;font-size:15px;letter-spacing:.12em;color:var(--fg)}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 13px var(--f-body);color:var(--fg);background:rgba(17,25,67,.7);border:1px solid var(--line2);border-radius:999px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,box-shadow .15s,background .15s}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 18px -4px var(--cyan)}
+.btn.primary{color:#03121C;border-color:transparent;background:linear-gradient(100deg,var(--cyan),var(--green));box-shadow:0 0 22px -6px var(--cyan)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,255,164,.65)}70%{box-shadow:0 0 0 9px rgba(45,255,164,0)}100%{box-shadow:0 0 0 0 rgba(45,255,164,0)}}
+
+/* sheets */
+.sheet{position:relative;border:1px solid transparent;border-radius:24px;padding:clamp(18px,3.6vw,40px);display:flex;flex-direction:column;gap:32px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(15,21,52,.97),rgba(9,14,36,.97)) padding-box,linear-gradient(140deg,var(--cyan),rgba(164,123,255,.55) 38%,rgba(34,48,110,.35) 68%,var(--green)) border-box;
+  box-shadow:0 44px 90px -44px rgba(0,0,0,.9),0 0 70px -34px rgba(34,228,255,.45)}
+.sheet::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);pointer-events:none}
+.sheet>*{position:relative}
+.corner{position:absolute!important;width:28px;height:28px;border:2px solid var(--cyan);opacity:.75;pointer-events:none;filter:drop-shadow(0 0 6px var(--cyan))}
+.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.corner.br{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font:500 11.5px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.head b{color:var(--cyan);font-weight:600}
+h2{font-family:var(--f-display);font-weight:500;font-size:clamp(14px,1.8vw,17px);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cyan);flex:none;box-shadow:0 0 16px var(--cyan),0 0 4px var(--cyan);transform:rotate(45deg)}
+.sub{color:var(--muted);font-size:14px;max-width:72ch}
+.stack{display:flex;flex-direction:column;gap:12px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero-l{display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font:500 11.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,228,255,.35);background:rgba(34,228,255,.08);padding:6px 13px;border-radius:999px}
+h1 .giant{display:block;font-family:var(--f-display);font-weight:900;font-size:clamp(58px,11vw,108px);line-height:.95;letter-spacing:.03em;background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(34,228,255,.38))}
+h1 .tag1{display:block;margin-top:12px;font:600 clamp(19px,2.5vw,27px)/1.25 var(--f-body);color:var(--fg)}
+.lede{font-size:clamp(15px,1.5vw,16.5px);color:var(--muted);max-width:60ch}
+.lede strong{color:var(--fg)}
+.holo{position:relative;margin:0;border-radius:20px;border:1px solid var(--line2);background:radial-gradient(62% 62% at 50% 46%,rgba(164,123,255,.18),transparent 72%),rgba(5,8,22,.7);overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:inset 0 0 50px rgba(34,228,255,.06),0 0 40px -18px var(--violet)}
+.holo::after{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;background:linear-gradient(180deg,transparent,rgba(34,228,255,.13),transparent);animation:sweep 6.5s linear infinite;pointer-events:none}
+@keyframes sweep{to{top:100%}}
+.cvw{position:relative;aspect-ratio:16/12;width:100%}
+.cvw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.holo figcaption{display:flex;flex-direction:column;gap:8px;padding:13px 15px 15px;border-top:1px solid var(--line);font:400 13.5px/1.45 var(--f-body);color:var(--muted);background:rgba(5,8,22,.62)}
+.holo figcaption span{display:flex;align-items:flex-start;gap:11px}
+.holo figcaption em{font-style:normal}
+.holo figcaption b{color:var(--fg)}
+.holo figcaption i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 9px var(--c);display:block;flex:none;margin-top:5px}
+.holo figcaption i.ring{background:transparent;border:1.5px dashed var(--cyan);box-shadow:none}
+.cvw .tip{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:8px;font:500 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);background:rgba(5,8,22,.72);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cvw .tip i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.flow3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}
+.flow3 .st{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--f-body);background:rgba(17,25,67,.8);border:1px solid var(--line2);border-radius:12px;padding:7px 12px}
+.flow3 .st i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 9px var(--c);flex:none}
+.flow3 .ar{color:var(--cyan);font:600 16px var(--f-mono)}
+
+/* forward test: guess locked first, real money later */
+.lock{border:1px solid var(--line2);border-radius:22px;padding:clamp(16px,2.6vw,28px);background:linear-gradient(180deg,rgba(17,25,67,.85),rgba(11,16,42,.92));display:flex;flex-direction:column;gap:20px;box-shadow:0 0 56px -30px var(--green)}
+.lock-h{display:flex;flex-direction:column;gap:7px}
+.lock-k{font:500 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:9px}
+.lock-t{font:700 clamp(19px,2.6vw,26px)/1.25 var(--f-body)}
+.lock-g{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center}
+.lock-big{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px;text-align:center}
+.lock-big .ring{width:128px;height:128px}
+.lock-big .lab{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);max-width:22ch}
+.lock-sums{display:grid;grid-template-columns:auto auto;gap:8px;width:auto}
+.lock-sums div{background:rgba(12,18,46,.9);border:1px solid var(--line);border-radius:12px;padding:9px 11px;text-align:left}
+.lock-sums small{display:block;font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lock-sums b{display:block;font:700 16px var(--f-mono);margin-top:2px}
+.lock-sums .gs b{color:var(--violet)} .lock-sums .rl b{color:var(--green)}
+.lock-chart{display:flex;flex-direction:column;gap:12px;min-width:0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg i{width:12px;height:12px;border-radius:3px;background:var(--c);box-shadow:0 0 9px var(--c);display:inline-block}
+.lg .un{margin-left:auto;font:400 11.5px var(--f-mono)}
+.bars{display:grid;grid-template-columns:repeat(24,minmax(36px,1fr));gap:6px;overflow-x:auto;padding:0 4px 4px}.day .rb{font:600 9.5px var(--f-mono);color:var(--amber);letter-spacing:.05em;text-transform:uppercase;margin-top:-2px}
+@media(max-width:560px){.bars{gap:5px}.vals{gap:4px;font-size:10.5px}.day .pill{font-size:10.5px;padding:2px 6px}.pair{gap:3px}}
+.day{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:0}
+.pair{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:6px;border-bottom:1px solid var(--line2)}
+.bar{display:block;flex:1;max-width:46px;border-radius:7px 7px 0 0;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.bar.gs{background:linear-gradient(180deg,var(--violet),rgba(164,123,255,.22));box-shadow:0 0 18px -4px var(--violet)}
+.bar.rl{background:linear-gradient(180deg,var(--green),rgba(45,255,164,.22));box-shadow:0 0 18px -4px var(--green)}
+@keyframes grow{from{transform:scaleY(.03)}to{transform:scaleY(1)}}
+.vals{display:flex;flex-direction:column;align-items:center;gap:0;font:600 11.5px/1.25 var(--f-mono);font-variant-numeric:tabular-nums}
+.vals .vg{color:var(--violet)} .vals .vr{color:var(--green)}
+.day .dt{font:500 10.5px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.day .pill{font-size:10px;padding:2px 4px}
+.lock .src{font:400 11.5px var(--f-mono);color:var(--muted);border-top:1px dashed var(--line2);padding-top:12px}
+
+/* tiles, cards */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.glow{position:relative}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(34,228,255,.16),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none}
+.glow:hover::before{opacity:1}
+.tile{--c:var(--cyan);background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.tile .lab{font:500 10.5px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.tile .n{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,3.2vw,36px);line-height:1;color:var(--c);text-shadow:0 0 22px color-mix(in srgb,var(--c) 55%,transparent)}
+.tile .t{font-size:13px;color:var(--muted);line-height:1.45}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.card svg{width:44px;height:44px;filter:drop-shadow(0 0 7px rgba(34,228,255,.55))}
+.card h3{font:700 12.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.card p{font-size:14px;color:var(--muted)}
+
+/* walker */
+.walker{background:linear-gradient(180deg,rgba(14,20,52,.95),rgba(9,14,36,.95));border:1px solid var(--line2);border-radius:20px;padding:clamp(14px,2.4vw,24px);display:flex;flex-direction:column;gap:16px;box-shadow:0 0 60px -34px var(--violet)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px var(--f-body);color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 15px;cursor:pointer;transition:border-color .15s,box-shadow .15s,color .15s}
+.seg button:hover{color:var(--fg);border-color:var(--cyan)}
+.seg button[aria-selected="true"]{color:#03121C;border-color:transparent;background:linear-gradient(100deg,var(--cyan),var(--green));box-shadow:0 0 18px -4px var(--cyan)}
+.person{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.person .who{font-size:13.5px;color:var(--muted);flex:1 1 100%}
+.chip{font:400 12px var(--f-mono);background:rgba(34,228,255,.08);border:1px solid rgba(34,228,255,.3);border-radius:8px;padding:3px 9px}
+.steps{display:flex;flex-direction:column;gap:5px}
+.row{position:relative;overflow:hidden;display:grid;grid-template-columns:30px minmax(0,1.15fr) minmax(0,1.6fr) 78px;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid transparent;transition:opacity .3s,background .3s}
+.row.dim{opacity:.18}
+.row.now{background:rgba(34,228,255,.09);border-color:rgba(34,228,255,.5);box-shadow:0 0 22px -8px var(--cyan)}
+.row.now::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-60px;background:linear-gradient(90deg,transparent,rgba(34,228,255,.22),transparent);animation:scan 1.3s linear infinite}
+@keyframes scan{to{left:100%}}
+.row .ix{font:400 12px var(--f-mono);color:var(--muted);text-align:center}
+.row .q{font:500 11.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.row .a{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
+.row .box{display:flex;flex-direction:column;gap:4px;min-width:0}
+.row .track{height:8px;background:rgba(34,44,94,.7);border-radius:6px;overflow:hidden;display:flex;justify-content:center}
+.row .fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:6px;transition:width .5s;box-shadow:0 0 10px rgba(164,123,255,.7)}
+.row .n{font:400 11.5px var(--f-mono);color:var(--muted)}
+.row .m{font:600 14px var(--f-mono);text-align:right;color:var(--violet);font-variant-numeric:tabular-nums}
+.row.stop{border:1px dashed var(--amber);background:rgba(255,201,61,.08)}
+.row.stop .m,.row.skip .m{color:var(--amber);font-size:11px}
+.row.skip{opacity:.5}
+.row.skip .a{font-weight:500}
+.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 16px}
+.legend i{font-style:normal;color:var(--violet);font-family:var(--f-mono)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl .hint{font-size:12.5px;color:var(--muted)}
+.out{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.money{display:flex;flex-direction:column;gap:10px;min-width:0;transition:opacity .4s}
+.mrow{display:flex;flex-wrap:wrap;gap:8px}
+.mc{background:rgba(12,18,46,.9);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:76px}
+.mc .d{font:500 10.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.mc .v{font:600 15px var(--f-mono);color:var(--violet)}
+.mc.real{border-color:rgba(45,255,164,.55);background:rgba(45,255,164,.1)}
+.mc.real .v{color:var(--green)}
+.mc.real .d::after{content:" · real";color:var(--green)}
+.mc:not(.real) .d::after{content:" · guess";color:var(--violet)}
+.curve{width:100%;height:auto;display:block;overflow:visible}
+.curve .gl{stroke:var(--line);stroke-width:1}
+.curve .ar{fill:url(#cg)}
+.curve .ln{fill:none;stroke:var(--violet);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--violet))}
+.curve .lt{stroke:var(--amber);stroke-width:1.5;stroke-dasharray:5 5}
+.curve .lt-l{fill:var(--amber);font:500 10px var(--f-mono)}
+.curve .pt{fill:var(--violet);stroke:var(--bg);stroke-width:2}
+.curve .pt.good{fill:var(--green);filter:drop-shadow(0 0 6px var(--green))}
+.curve .pt.bad{fill:var(--coral);filter:drop-shadow(0 0 6px var(--coral))}
+.curve .dl{fill:var(--muted);font:400 10px var(--f-mono);text-anchor:middle}
+.curve .vl{fill:var(--fg);font:600 10.5px var(--f-mono)}
+.verdict{border-radius:16px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:7px;justify-content:center;transition:box-shadow .4s}
+.verdict.good{background:rgba(45,255,164,.09);border-color:rgba(45,255,164,.6);box-shadow:0 0 44px -12px rgba(45,255,164,.55),inset 0 0 34px rgba(45,255,164,.07)}
+.verdict.bad{background:rgba(255,85,119,.09);border-color:rgba(255,85,119,.6);box-shadow:0 0 44px -12px rgba(255,85,119,.55),inset 0 0 34px rgba(255,85,119,.07)}
+.verdict.wait{background:rgba(12,18,46,.7);border-style:dashed;border-color:var(--line2)}
+.verdict .k{font:500 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.verdict .big1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,3.4vw,36px);line-height:1}
+.verdict.good .big1{color:var(--green);text-shadow:0 0 22px rgba(45,255,164,.6)}
+.verdict.bad .big1{color:var(--coral);text-shadow:0 0 22px rgba(255,85,119,.6)}
+.verdict .why{font-size:13.5px}
+
+
+/* ---- 16 Nov: the clickable decision trees (same steps as the PLTV Decision Tree tabs) ---- */
+.walker .pn{font-size:13px;color:var(--fg);background:rgba(255,201,61,.07);border:1px solid rgba(255,201,61,.4);border-radius:10px;padding:10px 13px}
+.walker .pn b{color:var(--amber)}
+.xs{gap:8px}
+.xst{display:grid;grid-template-columns:34px minmax(0,1fr) 112px;gap:6px 12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(12,18,46,.6)}
+.xst.start{border-color:rgba(34,228,255,.45);background:rgba(34,228,255,.07)}
+.xst.stop{border:1px dashed var(--amber);background:rgba(255,201,61,.07)}
+.xst .ix{font:600 15px var(--f-mono);color:var(--cyan);text-align:center;padding-top:2px}
+.xst.stop .ix{color:var(--amber)}
+.xst .mn{display:flex;flex-direction:column;gap:8px;min-width:0}
+.xst .q{font:700 13.5px var(--f-body);color:var(--fg)}
+.xst .wn{font-size:12.5px;color:var(--muted)}
+.xst .opts{display:flex;flex-wrap:wrap;gap:6px}
+.xst .opts button{font:500 12.5px var(--f-body);color:var(--fg);background:rgba(34,228,255,.06);border:1px solid rgba(34,228,255,.3);border-radius:8px;padding:5px 10px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;text-align:left;overflow-wrap:anywhere}
+.xst .opts button:hover{border-color:var(--cyan)}
+.xst .opts button small{font:400 11px var(--f-mono);color:var(--muted);white-space:nowrap}
+.xst .opts button[aria-pressed="true"]{background:linear-gradient(100deg,var(--cyan),var(--green));color:#03121C;border-color:transparent;box-shadow:0 0 16px -4px var(--cyan)}
+.xst .opts button[aria-pressed="true"] small{color:#03121C}
+.xst .opts button.more{border-style:dashed;color:var(--muted);background:transparent}
+.xst .why{font-size:12.5px;color:var(--muted)}
+.xst .after{display:grid;grid-template-columns:minmax(80px,1fr) auto;gap:4px 12px;align-items:center;font:400 11.5px var(--f-mono);color:var(--muted)}
+.xst .track{height:8px;background:rgba(34,44,94,.7);border-radius:6px;overflow:hidden}
+.xst .fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:6px;box-shadow:0 0 10px rgba(164,123,255,.7)}
+.xst .im{display:flex;flex-direction:column;gap:3px;align-items:flex-end;text-align:right}
+.xst .im small{font:500 10px var(--f-mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.xst .im b{font:700 14px var(--f-mono);color:var(--violet)}
+.xst .im .ib{width:80px;height:6px;background:rgba(34,44,94,.7);border-radius:6px;overflow:hidden}
+.xst .im .ib i{display:block;height:100%;background:var(--violet)}
+.xr{--vc:var(--cyan);position:relative;overflow:hidden;border-radius:22px;padding:clamp(16px,2.6vw,26px);border:1px solid color-mix(in srgb,var(--vc) 55%,transparent);background:radial-gradient(70% 100% at 0% 0%,color-mix(in srgb,var(--vc) 13%,transparent),transparent 70%),linear-gradient(180deg,rgba(14,20,52,.97),rgba(9,14,36,.97));display:flex;flex-direction:column;gap:18px;box-shadow:0 0 60px -26px var(--vc)}
+.xr::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--vc),transparent)}
+.xr.good{--vc:var(--green)} .xr.bad{--vc:var(--coral)} .xr.mid{--vc:var(--amber)}
+.xr .k{font:500 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--vc)}
+.xr .path{font-size:13.5px;color:var(--fg);overflow-wrap:anywhere;line-height:1.7}
+.xr .path em{font-style:normal;color:var(--muted)}
+.xr .path span{font-weight:600}
+.xr .path i{font-style:normal;color:var(--cyan);font-weight:700;text-transform:uppercase;font-size:11.5px}
+.vgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,2fr);gap:16px;align-items:stretch}
+.vstamp{border:1px solid color-mix(in srgb,var(--vc) 55%,transparent);border-radius:18px;background:color-mix(in srgb,var(--vc) 9%,transparent);padding:16px;display:flex;flex-direction:column;gap:10px;justify-content:center;box-shadow:inset 0 0 40px color-mix(in srgb,var(--vc) 10%,transparent)}
+.vs-k{font:500 10.5px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.xr .big1{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,3.4vw,38px);white-space:nowrap;line-height:1;color:var(--vc);text-shadow:0 0 26px color-mix(in srgb,var(--vc) 65%,transparent)}
+.vs-t{font-size:13.5px;color:var(--fg)}
+.vright{display:flex;flex-direction:column;gap:14px;min-width:0}
+.vcmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.vp{border:1px solid var(--line2);border-radius:16px;padding:13px 15px;background:rgba(12,18,46,.85);display:flex;flex-direction:column;gap:3px;min-width:0;height:100%}
+.vp.avg{border-color:rgba(255,201,61,.6);box-shadow:0 0 28px -16px var(--amber)}
+.vp.grp{border-color:rgba(164,123,255,.65);box-shadow:0 0 28px -16px var(--violet)}
+.vk{font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vv{font:700 clamp(26px,3.4vw,36px)/1.1 var(--f-display);margin-top:2px}
+.vp.avg .vv{color:var(--amber);text-shadow:0 0 20px rgba(255,201,61,.4)}
+.vp.grp .vv{color:var(--violet);text-shadow:0 0 20px rgba(164,123,255,.45)}
+.vu{font-size:13px;font-weight:600}
+.vsub{font-size:12.5px;color:var(--muted)}
+.vgap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:9px 14px;border-radius:14px;border:1px solid var(--vc);color:var(--vc);background:color-mix(in srgb,var(--vc) 10%,transparent);box-shadow:0 0 22px -8px var(--vc)}
+.vgap small{font:500 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.vgap b{font:700 15px var(--f-display)}
+.gauge{display:flex;flex-direction:column;gap:6px}
+.gflag{position:relative;height:16px}
+.gflag span{position:absolute;transform:translateX(-50%);font:600 11px var(--f-mono);color:var(--amber);white-space:nowrap}
+.gtrack{position:relative;height:18px;border-radius:10px;background:rgba(34,44,94,.7);overflow:hidden}
+.gtrack i{position:absolute;top:0;bottom:0;display:block;transform-origin:left;animation:gx .9s cubic-bezier(.2,.8,.2,1) both}
+.gtrack i.gf{background:linear-gradient(90deg,rgba(164,123,255,.5),var(--violet));box-shadow:0 0 14px -2px var(--violet)}
+.gtrack i.gp{background:var(--green)}
+.gtrack i.gr{background:rgba(45,255,164,.34)}
+.gtrack i.ggap{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--coral) 75%,transparent) 0 5px,transparent 5px 10px);border-right:1px dashed var(--coral)}
+.gtick{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--amber);box-shadow:0 0 10px var(--amber);z-index:2}
+@keyframes gx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.gleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted)}
+.gleg span{display:inline-flex;align-items:center;gap:8px}
+.gleg i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.gleg i.v{background:var(--violet);box-shadow:0 0 9px var(--violet)} .gleg i.g{background:var(--green);box-shadow:0 0 9px var(--green)} .gleg i.a{background:var(--amber);width:4px;height:14px;box-shadow:0 0 9px var(--amber)} .gleg i.h{background:repeating-linear-gradient(135deg,var(--coral) 0 3px,transparent 3px 6px);border:1px dashed var(--coral)}
+.vsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:vs}
+.vsteps li{border-top:2px solid var(--vc);padding-top:10px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--muted);min-width:0}
+.vsteps li::before{counter-increment:vs;content:"Step " counter(vs);font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--vc)}
+.vsteps li b{color:var(--fg);font-size:14.5px}
+.vlh{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vlater{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.vn{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(12,18,46,.75);display:flex;flex-direction:column;gap:5px;min-width:0}
+.vn.now{border-color:var(--vc);box-shadow:0 0 24px -10px var(--vc)}
+.vn .w{font:500 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.vn .m{font:900 24px var(--f-display)}
+.vn .m.g{color:var(--green)} .vn .m.b{color:var(--coral)} .vn .m.n{color:var(--muted)}
+.vn .t{font-size:13px;color:var(--muted)}
+.vnote{font-size:13px;color:var(--amber);border:1px dashed rgba(255,201,61,.5);border-radius:10px;padding:8px 12px;background:rgba(255,201,61,.06)}
+.vtime{display:flex;flex-direction:column;gap:10px}
+.vt-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end}
+.vt-c{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.vt-c b{font:600 12.5px var(--f-mono);font-variant-numeric:tabular-nums}
+.vt-c span{font:500 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.vt-c .bw{height:96px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line2)}
+.vt-c .bw i{display:block;width:70%;max-width:46px;border-radius:7px 7px 0 0;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.vt-c .bw i.rl{background:linear-gradient(180deg,var(--green),rgba(45,255,164,.55));box-shadow:0 0 16px -4px var(--green)}
+.vt-c .bw i.gs{background:linear-gradient(180deg,var(--violet),rgba(164,123,255,.5));box-shadow:0 0 16px -4px var(--violet)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}.vcmp{grid-template-columns:1fr}.vgap{flex-direction:row;justify-content:center;gap:10px}.vsteps{grid-template-columns:1fr}}
+.tablewrap code{font:500 12px var(--f-mono);color:var(--cyan)}
+@media(max-width:700px){.xst{grid-template-columns:28px minmax(0,1fr)}.xst .im{grid-column:2;flex-direction:row;align-items:center;gap:8px}.vt-bars{gap:6px}}
+
+/* smallest box */
+.minbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mb{background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.mb .big2{font:700 clamp(26px,3vw,32px) var(--f-display);color:var(--cyan);text-shadow:0 0 20px rgba(34,228,255,.45);line-height:1.1}
+.mb b{font:700 12.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.mb .l{font-size:13px;color:var(--muted)}
+.mbar{height:6px;border-radius:5px;background:rgba(34,44,94,.7);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font:400 11.5px var(--f-mono);color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* page 2 */
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prog{background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.prog .ph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prog h3{font:700 13px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.prog .who{font:400 11.5px var(--f-mono);color:var(--muted)}
+.pbody{display:flex;align-items:center;gap:14px}
+.ring{width:112px;height:112px;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .tr{stroke:var(--line)}
+.ring .pg{stroke:var(--cyan);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1),stroke .4s;filter:drop-shadow(0 0 6px var(--cyan))}
+.ring.ok .pg{stroke:var(--green);filter:drop-shadow(0 0 6px var(--green))}
+.ring.mid .pg{stroke:var(--amber);filter:drop-shadow(0 0 6px var(--amber))}
+.ring.low .pg{stroke:var(--coral);filter:drop-shadow(0 0 6px var(--coral))}
+.ring text{font:700 19px var(--f-display);fill:var(--fg);text-anchor:middle}
+.prog dl{margin:0;display:grid;grid-template-columns:1fr;gap:7px;min-width:0;flex:1}
+.prog dl div{display:flex;flex-direction:column}
+.prog dt{font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prog dd{margin:0;font:600 14px var(--f-mono);font-variant-numeric:tabular-nums}
+.metric-cap{font-size:13px;color:var(--muted);min-height:2.6em}
+details.tb{border:1px solid var(--line);border-radius:16px;background:rgba(12,18,46,.8)}
+details.tb summary{cursor:pointer;padding:12px 16px;font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.tb summary::-webkit-details-marker{display:none}
+details.tb summary::after{content:"+";font-size:16px;line-height:1}
+details.tb[open] summary::after{content:"\2212"}
+.tablewrap{overflow-x:auto;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid rgba(34,44,94,.7);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+thead th{font:500 11px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);background:rgba(9,14,36,.8)}
+tbody th{font-weight:600;color:var(--muted);width:26%;font-size:13px}
+td .r{color:var(--green);font-weight:700} td .g{color:var(--violet);font-weight:700}
+td.num,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.node{font:inherit;text-align:left;color:var(--fg);background:rgba(12,18,46,.9);border:1px solid var(--line2);border-radius:14px;padding:13px;cursor:pointer;display:flex;flex-direction:column;gap:5px;position:relative;transition:border-color .2s,box-shadow .2s,background .2s}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;left:100%;width:20px;height:2px;background:repeating-linear-gradient(90deg,var(--cyan) 0 4px,transparent 4px 8px);animation:flow 1s linear infinite}
+@keyframes flow{to{background-position:8px 0}}
+.node .t{font:500 10.5px var(--f-mono);color:var(--cyan);letter-spacing:.1em}
+.node .h{font-weight:700;font-size:14px}
+.node:hover{border-color:var(--cyan)}
+.node[aria-pressed="true"]{border-color:var(--cyan);background:rgba(34,228,255,.1);box-shadow:0 0 26px -8px var(--cyan)}
+.pdet{margin-top:12px;background:rgba(12,18,46,.85);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:14px;color:var(--muted)}
+.pdet b{color:var(--fg)}
+.leds{display:flex;flex-wrap:wrap;gap:5px}
+.leds i{width:16px;height:16px;border-radius:4px;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 70%,transparent);transition:opacity .25s,box-shadow .25s;opacity:.9}
+.leds i.off{opacity:.12;box-shadow:none}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grp{--c:var(--cyan);background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;flex-direction:column;gap:9px;min-width:0;transition:opacity .25s,border-color .25s}
+.grp:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.grp.off{opacity:.14}
+.grp .gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp .gh b{font:700 12.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-shadow:0 0 16px color-mix(in srgb,var(--c) 50%,transparent)}
+.grp .gh span{font:500 12px var(--f-mono);color:var(--muted)}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.grp li{font-size:13px;color:var(--muted)}
+.grp li code{font:500 11.5px var(--f-mono);color:var(--fg);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:6px;padding:1px 7px}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13.5px;color:var(--muted)}
+.key .sw{display:flex;align-items:center;gap:9px}
+.key .sw i{width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.key .sw b{color:var(--fg)}
+.pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:13.5px;color:var(--muted)}
+.pill{display:inline-block;font:700 13px var(--f-mono);padding:3px 13px;border-radius:999px;border:2px solid transparent;font-variant-numeric:tabular-nums}
+.pill.g{background:var(--green);color:#03180F;box-shadow:0 0 14px -2px var(--green)}
+.pill.a{background:var(--amber);color:#201600;box-shadow:0 0 14px -2px var(--amber)}
+.pill.r{background:var(--coral);color:#fff;box-shadow:0 0 14px -2px var(--coral)}
+.pill.ghost{background:transparent;color:var(--muted);border:1px solid var(--line2);font-weight:500}
+.pills span.t{display:inline-flex;align-items:center;gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{background:linear-gradient(180deg,rgba(17,25,67,.9),rgba(12,18,46,.9));border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:9px}
+.note.warn{background:rgba(255,201,61,.07);border-color:rgba(255,201,61,.45)}
+.note h3{font:700 12.5px var(--f-display);letter-spacing:.1em;text-transform:uppercase}
+.note.warn h3{color:var(--amber)}
+.note ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted)}
+.note li b{color:var(--fg)}
+.next{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.next::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--violet) 70%,var(--amber))}
+.nx{display:flex;flex-direction:column;gap:3px;position:relative}
+.nx::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px var(--cyan);margin-bottom:9px}
+.nx:last-child::before{border-color:var(--amber);box-shadow:0 0 12px var(--amber)}
+.nx .when{font:600 12.5px var(--f-mono);color:var(--cyan)}
+.nx:last-child .when{color:var(--amber)}
+.nx .what{font-size:13.5px;color:var(--muted)}
+h1.two-h{font-family:var(--f-display);font-weight:700;font-size:clamp(24px,4.4vw,44px);line-height:1.15;letter-spacing:.02em}
+h1.two-h .g{background:linear-gradient(100deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(34,228,255,.4))}
+
+@media (max-width:860px){
+  .hud{position:static}
+  .hero{grid-template-columns:1fr}
+  .lock-g{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .three,.minbox,.two,.groups,.progs{grid-template-columns:1fr}
+  .pipe{grid-template-columns:1fr 1fr;gap:10px}
+  .node:not(:last-child)::after{display:none}
+  .next{grid-template-columns:1fr 1fr}
+  .next::before{display:none}
+  .out{grid-template-columns:1fr}
+  .row{grid-template-columns:24px minmax(0,1fr) 64px;grid-template-areas:"ix qa m" ". box box"}
+  .row .ix{grid-area:ix} .row .qa{grid-area:qa} .row .box{grid-area:box} .row .m{grid-area:m}
+}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}.pipe,.next{grid-template-columns:1fr}.pbody{flex-direction:column;align-items:flex-start}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  @page{size:A4;margin:8mm}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hud,.bg{display:none}.deck{padding:0;gap:0;max-width:none}
+  .sheet{break-after:page;box-shadow:none;border-radius:0}
+}
+</style>
+
+<div class="bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--violet);stop-opacity:.4"/><stop offset="1" style="stop-color:var(--violet);stop-opacity:0"/></linearGradient></defs></svg>
+
+<main class="deck">
+  <header class="hud">
+    <div class="brand"><span class="live" aria-hidden="true"></span><b>PLTV Super Saiyan</b><span>Univest · the new method</span></div>
+    <nav class="jump" aria-label="Pages">
+      <a class="btn" href="#page1">Page 1 · What it is</a>
+      <a class="btn" href="#page2">Page 2 · The sheet</a>
+      <a class="btn primary" href="#" target="_blank" rel="noopener">Open the PLTV Super Saiyan sheet</a>
+    </nav>
+  </header>
+
+  <!-- ================= PAGE 1 ================= -->
+  <section class="sheet" id="page1" aria-labelledby="t1">
+    <span class="corner tl"></span><span class="corner br"></span>
+    <div class="head"><span><b>PLTV Super Saiyan</b> · Predicted Lifetime Value</span><span>Page 1 of 2 · data as of 1 Dec 2026</span></div>
+
+    <div class="hero">
+      <div class="hero-l">
+        <span class="eyebrow"><span class="live" aria-hidden="true"></span>Predicted Lifetime Value · PLTV Super Saiyan, the improved PLTV</span>
+        <h1 id="t1"><span class="giant">PLTV</span><span class="tag1">Know what a new customer is worth before the money arrives.</span></h1>
+        <p class="lede"><strong>PLTV is our guess of how much money a new person will bring us.</strong> The moment someone signs up, starts a trial, or pays for a subscription, we guess how much they will pay over the next 6 days, up to 1 year. Then we mark them <strong>1 (good)</strong> or <strong>0 (bad)</strong>, so our ads can look for more of the good ones, not just the cheap ones. <strong>The 1 or 0 can also be told to Meta</strong> (the Facebook and Instagram ads) the same day, so Meta can look for more people like the 1s without waiting for the money. <strong>This is PLTV Super Saiyan, the new method.</strong> For a person who has paid nothing yet it works out the chance that he buys nothing, a trial or a subscription, and multiplies each chance by what that kind of person really pays. So people who will probably buy nothing get a much smaller guess. It guesses three times: at 5 minutes, at the end of the signup day, and again on day 4 with the real money paid so far. Nothing has been sent to Meta by it.</p>
+        <div class="flow3" aria-label="How it works in three steps">
+          <span class="st"><i style="--c:var(--cyan)"></i>A person signs up</span><span class="ar" aria-hidden="true">→</span>
+          <span class="st"><i style="--c:var(--violet)"></i>We guess his money</span><span class="ar" aria-hidden="true">→</span>
+          <span class="st"><i style="--c:var(--green)"></i>We mark him 1 or 0</span><span class="ar" aria-hidden="true">→</span>
+          <span class="st"><i style="--c:var(--amber)"></i>Meta can learn it the same day</span>
+        </div>
+      </div>
+      <figure class="holo">
+        <div class="cvw"><span class="tip"><i></i>1 dot = 1 new person</span><canvas id="globe" role="img" aria-label="A turning cloud of dots. Each dot is a person. Green dots are flagged GOOD. Rings around it mark the days we look ahead: day 6, 30, 60, 180 and 360."></canvas></div>
+        <figcaption>
+          <span><i style="--c:var(--green)"></i><em><b>Green dot</b> = a person we mark GOOD (1). About 18 of every 100.</em></span>
+          <span><i style="--c:var(--violet)"></i><em><b>Violet dot</b> = a person we mark BAD (0). The other 82.</em></span>
+          <span><i class="ring"></i><em><b>Rings</b> = how many days ahead we guess his money. Dashed rings are too far ahead to check before 2027.</em></span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="lock glow">
+      <div class="lock-h">
+        <span class="lock-k"><span class="live" aria-hidden="true"></span>Real test on the same days · guess written down from what we knew each morning</span>
+        <h2 class="lock-t" style="font-family:var(--f-body);text-transform:none;letter-spacing:0;display:block">We wrote our guess down first. Then the real money came.</h2>
+        <p class="sub">Each day was guessed with what we knew the morning after it. Six days later we compare it with what people really paid. The early days are re-scores made on 27 Nov, not live locks. From 27 Nov the guess is locked every morning at 11:50 and nobody can change it afterwards (27, 28 and 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend; each of them still used only what was known the morning after its day).</p>
+      </div>
+      <div class="lock-g">
+        <div class="lock-big">
+          <svg class="ring ok" id="lockring" viewBox="0 0 112 112" role="img" aria-label="How close our total was, 98.2 percent"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="5.29"/><text x="56" y="62">98.2%</text></svg>
+          <div class="lab">How close our total was, by day 6</div>
+          <div class="lock-sums">
+            <div class="gs"><small>Our guess, PLTV Super Saiyan</small><b>₹429.0 lakh</b></div>
+            <div class="rl"><small>Real money</small><b>₹437.0 lakh</b></div>
+          </div>
+        </div>
+        <div class="lock-chart">
+          <div class="lg"><span><i style="--c:var(--violet)"></i>Our guess, PLTV Super Saiyan</span><span><i style="--c:var(--green)"></i>Real money that came</span><span class="un">₹ lakh, by day 6</span></div>
+          <div class="bars" role="img" aria-label="For each locked day, our guess against the real money in lakh rupees, with how close it was">
+          <div class="day"><div class="pair"><i class="bar gs" style="height:49.9%"></i><i class="bar rl" style="height:52.3%"></i></div><div class="vals"><span class="vg">13.4</span><span class="vr">14.1</span></div><div class="dt">1 Nov</div><span class="pill g">95.4%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:51.7%"></i><i class="bar rl" style="height:50.7%"></i></div><div class="vals"><span class="vg">13.9</span><span class="vr">13.6</span></div><div class="dt">2 Nov</div><span class="pill g">97.9%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:70.4%"></i><i class="bar rl" style="height:83.3%"></i></div><div class="vals"><span class="vg">18.9</span><span class="vr">22.4</span></div><div class="dt">3 Nov</div><span class="pill a">84.5%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:71.5%"></i><i class="bar rl" style="height:81.5%"></i></div><div class="vals"><span class="vg">19.2</span><span class="vr">21.9</span></div><div class="dt">4 Nov</div><span class="pill a">87.7%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:76.1%"></i><i class="bar rl" style="height:91.9%"></i></div><div class="vals"><span class="vg">20.4</span><span class="vr">24.7</span></div><div class="dt">5 Nov</div><span class="pill a">82.8%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:69.7%"></i><i class="bar rl" style="height:76.2%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">20.5</span></div><div class="dt">6 Nov</div><span class="pill g">91.4%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:93.1%"></i><i class="bar rl" style="height:91.2%"></i></div><div class="vals"><span class="vg">25.0</span><span class="vr">24.5</span></div><div class="dt">7 Nov</div><span class="pill g">98.0%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:84.9%"></i><i class="bar rl" style="height:100.0%"></i></div><div class="vals"><span class="vg">22.8</span><span class="vr">26.9</span></div><div class="dt">8 Nov</div><span class="pill a">84.9%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:79.3%"></i><i class="bar rl" style="height:85.1%"></i></div><div class="vals"><span class="vg">21.3</span><span class="vr">22.9</span></div><div class="dt">9 Nov</div><span class="pill g">93.2%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:71.9%"></i><i class="bar rl" style="height:79.1%"></i></div><div class="vals"><span class="vg">19.3</span><span class="vr">21.3</span></div><div class="dt">10 Nov</div><span class="pill g">90.9%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:79.4%"></i><i class="bar rl" style="height:66.0%"></i></div><div class="vals"><span class="vg">21.4</span><span class="vr">17.7</span></div><div class="dt">11 Nov</div><span class="pill r">79.6%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:69.5%"></i><i class="bar rl" style="height:70.8%"></i></div><div class="vals"><span class="vg">18.7</span><span class="vr">19.0</span></div><div class="dt">12 Nov</div><span class="pill g">98.2%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:70.0%"></i><i class="bar rl" style="height:65.3%"></i></div><div class="vals"><span class="vg">18.8</span><span class="vr">17.6</span></div><div class="dt">13 Nov</div><span class="pill g">92.7%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:65.9%"></i><i class="bar rl" style="height:62.7%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">16.8</span></div><div class="dt">14 Nov</div><span class="pill g">94.9%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:52.8%"></i><i class="bar rl" style="height:44.2%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">11.9</span></div><div class="dt">15 Nov</div><span class="pill a">80.6%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:64.1%"></i><i class="bar rl" style="height:58.1%"></i></div><div class="vals"><span class="vg">17.2</span><span class="vr">15.6</span></div><div class="dt">16 Nov</div><span class="pill a">89.7%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:65.7%"></i><i class="bar rl" style="height:57.2%"></i></div><div class="vals"><span class="vg">17.7</span><span class="vr">15.4</span></div><div class="dt">17 Nov</div><span class="pill a">85.2%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:67.1%"></i><i class="bar rl" style="height:65.4%"></i></div><div class="vals"><span class="vg">18.0</span><span class="vr">17.6</span></div><div class="dt">18 Nov</div><span class="pill g">97.4%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:67.5%"></i><i class="bar rl" style="height:65.5%"></i></div><div class="vals"><span class="vg">18.2</span><span class="vr">17.6</span></div><div class="dt">19 Nov</div><span class="pill g">96.9%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:59.0%"></i><i class="bar rl" style="height:69.0%"></i></div><div class="vals"><span class="vg">15.9</span><span class="vr">18.6</span></div><div class="dt">20 Nov</div><span class="pill a">85.5%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:50.2%"></i><i class="bar rl" style="height:48.9%"></i></div><div class="vals"><span class="vg">13.5</span><span class="vr">13.2</span></div><div class="dt">21 Nov</div><span class="pill g">97.3%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:53.0%"></i><i class="bar rl" style="height:52.1%"></i></div><div class="vals"><span class="vg">14.2</span><span class="vr">14.0</span></div><div class="dt">22 Nov</div><span class="pill g">98.4%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:61.0%"></i><i class="bar rl" style="height:60.0%"></i></div><div class="vals"><span class="vg">16.4</span><span class="vr">16.1</span></div><div class="dt">23 Nov</div><span class="pill g">98.2%</span></div>
+          <div class="day"><div class="pair"><i class="bar gs" style="height:52.5%"></i><i class="bar rl" style="height:49.4%"></i></div><div class="vals"><span class="vg">14.1</span><span class="vr">13.3</span></div><div class="dt">24 Nov</div><span class="pill g">93.8%</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="src">Signup days 1 to 24 Nov, 24 days · 225,795 signups checked · every day was guessed AGAIN on 27 Nov the PLTV Super Saiyan way, from only the history known the morning after · weakest: 11 Nov (79.6%, our guess was about 20% too high) · closest: 22 Nov (98.4%) · single days average 91.5% · in total our guess was about 1.8% below the real money · THE OLD METHOD on the same days: 92.4% in total, single days average 85.6%, weakest 15 Nov (70.1%) · 25 to 26 Nov are re-scored the same way and are judged as they reach day 6; live locks start on 27 Nov (27 to 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend)</p>
+    </div>
+
+<div class="tiles">
+      <div class="tile glow" style="--c:var(--cyan)"><span class="lab">Past people we learn from</span><div class="n"><span class="cnt" data-to="3.9" data-dec="1" data-suf="M">3.9M</span></div><div class="t">people who signed up since 1 March 2026. We learn from them again every day.</div></div>
+      <div class="tile glow" style="--c:var(--green)"><span class="lab">Real test · checked</span><div class="n"><span class="cnt" data-to="225795" data-dec="0" data-suf="" data-sep="1">225,795</span></div><div class="t">signups guessed again the new way and then checked against real money, over 6 days</div></div>
+      <div class="tile glow" style="--c:var(--cyan)"><span class="lab">Good pays more than bad</span><div class="n"><span class="cnt" data-to="24.5" data-dec="1" data-suf="×">24.5×</span></div><div class="t">People we marked 1 (good) really paid 24.5 times more money than people we marked 0 (bad). Real test on signups, 24 days (the old method: 4.8 times).</div></div>
+      <div class="tile glow" style="--c:var(--amber)"><span class="lab">Sent to Meta</span><div class="n">0</div><div class="t">messages so far. The 1 / 0 message is built; the tech team decides when to send it</div></div>
+    </div>
+
+    <div class="stack">
+      <h2>What it is, in three small ideas</h2>
+      <div class="three">
+        <div class="card glow">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><circle cx="20" cy="18" r="12"/><path d="M13 14c2-4 8-6 12-3" stroke="var(--violet)" stroke-linecap="round"/><path d="M10 34h20" stroke-linecap="round"/><path d="M14 30l-2 4M26 30l2 4" stroke-linecap="round"/></svg>
+          <h3>It is a guess</h3>
+          <p>When a person joins, we have not seen any of their money yet. So we ask a simple question: how much do people like him usually pay?</p>
+        </div>
+        <div class="card glow">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="4"/><rect x="10" y="10" width="20" height="20" rx="3" stroke="var(--violet)"/><rect x="16" y="16" width="8" height="8" rx="2" stroke="var(--green)"/></svg>
+          <h3>It works out chances</h3>
+          <p>Android or iPhone? Which ad, and how good was it lately? Which other apps are on his phone? Which phone brand and state? What did he click in his first minutes? Among all 39 lakh past people with the same answers we count who bought nothing, a trial or a subscription. Each chance times what that kind of person really pays (what a trial buyer and a subscription buyer pay is also guessed from who he is) becomes his guess; the tree of look-alike groups is mixed in (20%).</p>
+        </div>
+        <div class="card glow">
+          <svg viewBox="0 0 40 40" fill="none" stroke="var(--cyan)" stroke-width="2" aria-hidden="true"><rect x="4" y="12" width="32" height="16" rx="8"/><circle cx="28" cy="20" r="5" fill="var(--green)" stroke="none"/><path d="M11 17v6M9.5 18.5l1.5-1.5" stroke="var(--muted)" stroke-linecap="round"/></svg>
+          <h3>It ends with 1 or 0</h3>
+          <p>We take his money guess for 30 days and compare it with the line of the best 25 in 100 Meta signups of the last 7 days. At or above the line: he is 1 (good). Below: he is 0 (bad). That same day the 1 or 0 can go to Meta, so Meta looks for more 1s.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2>The 1 or 0 is also a message for Meta</h2>
+      <div class="two">
+        <div class="note glow">
+          <h3>The same day, not weeks later</h3>
+          <ul>
+            <li><b>Signups</b> get a first 1 or 0 about 5 minutes after they sign up, and a sharper one at the end of that day.</li>
+            <li><b>Trials and subscriptions</b> get theirs the moment the person takes the trial or pays.</li>
+            <li>Meta does not have to wait for the money to arrive. The 1 or 0 can be sent as a message that same day, and Meta can look for more people like the 1s.</li>
+          </ul>
+        </div>
+        <div class="note warn glow">
+          <h3>Where it stands</h3>
+          <ul>
+            <li><b>Built, not switched on.</b> The 1 or 0 message is ready (see the <code>LTV Event (Meta)</code> tabs). Nothing has been sent to Meta so far.</li>
+            <li><b>The tech team decides when</b> to switch it on, and how.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="walker" id="walker">
+      <div>
+        <h2>The questions we ask, step by step</h2>
+        <p class="sub" style="margin-top:8px">A decision tree is just a list of questions. These are the same questions as in the PLTV Decision Tree tabs of the sheet. Pick a program and a tree, then click an answer at every step. Step 0 is everybody. After every answer the group of old people who match gets smaller. Next to every answer you see how much those old people paid in their first 6 days (₹ each) and how many of the people are in that group (%).</p>
+      </div>
+      <div class="seg" id="xg" role="group" aria-label="Pick a program"></div>
+      <div class="seg" id="xt" role="group" aria-label="Pick a tree"></div>
+      <div class="pn" id="xglance"></div>
+      <div class="steps xs" id="xsteps" aria-live="polite"></div>
+      <div class="xr" id="xres" aria-live="polite"></div>
+    </div>
+
+    <div class="stack">
+      <h2>The smallest group we trust</h2>
+      <p class="sub">If the next group would hold fewer old people than this, we stop and keep the group before it. We also stop when we do not know the answer.</p>
+      <div class="minbox">
+        <div class="mb glow"><div class="big2">1,500</div><b>Signups</b><div class="mbar"><i style="width:100%"></i></div><div class="l">in the tree part (800 for Android with a PAN card, 300 for iPhone with a PAN card). The chance model needs no group.</div></div>
+        <div class="mb glow"><div class="big2">800</div><b>Trials</b><div class="mbar"><i style="width:53.3%"></i></div><div class="l">both phones</div></div>
+        <div class="mb glow"><div class="big2">200</div><b>Subscriptions</b><div class="mbar"><i style="width:13.3%"></i></div><div class="l">both phones (subscribers are rarer)</div></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>Univest · PLTV Super Saiyan two-pager</span><span>Money = payments above ₹50 · green = real, violet = guess</span></div>
+  </section>
+
+  <!-- ================= PAGE 2 ================= -->
+  <section class="sheet" id="page2" aria-labelledby="t2">
+    <span class="corner tl"></span><span class="corner br"></span>
+    <div class="head"><span><b>PLTV</b> · The Google Sheet at a glance</span><span>Page 2 of 2 · data as of 1 Dec 2026</span></div>
+    <div class="stack" style="gap:14px">
+      <h1 class="two-h" id="t2"><span class="g">3</span> programs. <span class="g">45</span> variations. <span class="g">1</span> idea.</h1>
+      <p class="lede">One method, run three times: for <strong>signups</strong> (a new app user), <strong>trials</strong> (pays ₹1 to try), and <strong>subscriptions</strong> (first payment above ₹50). The PLTV Super Saiyan sheet shows this one idea in 45 variations (the list is further down). Every number below comes from the PLTV Super Saiyan daily test and our honest tests.</p>
+    </div>
+
+    <div class="stack">
+      <h2>The scoreboard</h2>
+      <div class="seg" id="mseg" role="group" aria-label="Pick what the rings show">
+        <button type="button" aria-selected="true" data-m="acc">How close (6 days)</button>
+        <button type="button" aria-selected="false" data-m="good">Marked GOOD</button>
+        <button type="button" aria-selected="false" data-m="lift">Good pays more than bad</button>
+      </div>
+      <p class="metric-cap" id="mcap"></p>
+      <div class="progs" id="progs">
+        <article class="prog glow" data-p="signup" data-acc="96.4" data-good="17.5" data-lift="24.5">
+          <div class="ph"><h3>Signups</h3><span class="who">a new app user</span></div>
+          <div class="pbody">
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Signups"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="10.38"/><text x="56" y="62">96.4%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 1.2 million</dd></div><div><dt>People scored 25 Nov</dt><dd>7,105 people</dd></div><div><dt>Real test</dt><dd>98.2% by day 6 (24 days)</dd></div></dl>
+          </div>
+        </article>
+        <article class="prog glow" data-p="trial" data-acc="94.4" data-good="47" data-lift="2.1">
+          <div class="ph"><h3>Trials</h3><span class="who">pays ₹1 to try</span></div>
+          <div class="pbody">
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Trials"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="16.19"/><text x="56" y="62">94.4%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 161,000</dd></div><div><dt>People scored 25 Nov</dt><dd>1,644 people</dd></div><div><dt>Real test</dt><dd>99.7% by day 6 (19 days)</dd></div></dl>
+          </div>
+        </article>
+        <article class="prog glow" data-p="sub" data-acc="92.7" data-good="23" data-lift="3.0">
+          <div class="ph"><h3>Subscriptions</h3><span class="who">first payment above ₹50</span></div>
+          <div class="pbody">
+            <svg class="ring ok" viewBox="0 0 112 112" role="img" aria-label="Subscriptions"><circle class="tr" cx="56" cy="56" r="46"/><circle class="pg" cx="56" cy="56" r="46" stroke-dasharray="289.03" stroke-dashoffset="21.10"/><text x="56" y="62">92.7%</text></svg>
+            <dl><div><dt>Past people</dt><dd>about 57,000</dd></div><div><dt>People scored 25 Nov</dt><dd>556 people</dd></div><div><dt>Real test</dt><dd>94.9% by day 6 (19 days)</dd></div></dl>
+          </div>
+        </article>
+      </div>
+      <details class="tb" open>
+        <summary>Full scoreboard, side by side</summary>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th></th><th>Signups</th><th>Trials</th><th>Subscriptions</th></tr></thead>
+            <tbody>
+              <tr><th>Who</th><td>A new app user who has not paid in the first 5 minutes (the others go to the trial or subscription tree)</td><td>Pays the ₹1 trial payment, first time</td><td>First payment above ₹50</td></tr>
+              <tr><th>Money counted from</th><td>The signup day</td><td>The trial day (the ₹1 is not money)</td><td>The day of the first payment, which is <span class="r">real</span></td></tr>
+              <tr><th>Past people we learn from</th><td class="num">about 3.9 million (chance model), 1.2 million (tree)</td><td class="num">about 161,000</td><td class="num">about 57,000</td></tr>
+              <tr><th>Questions asked</th><td>Android: 7 (no PAN card) or 6 (with PAN card). iPhone: 6 (no PAN card) or 3 (with PAN card). First guess after 5 minutes. The chance model also uses the hour, the weekday, how good the ad was in the last 30 days and the clicks on Pro pay now and the payment page</td><td>7 on Android, 3 on iPhone</td><td>6 on Android, 6 on iPhone</td></tr>
+              <tr><th>Smallest group we trust</th><td class="num">1,500 in the tree (800 / 300 with a PAN card); none for the chance model</td><td class="num">800</td><td class="num">200</td></tr>
+              <tr><th>Cut line for a 1 (day-30 guess, best 25 in 100 Meta signups), Android / iPhone</th><td class="num">₹227 / ₹670 (first guess: ₹342 / ₹754)</td><td class="num">₹668 / ₹1,206</td><td class="num">₹4,104 / ₹6,454</td></tr>
+              <tr><th>Scored on 25 Nov</th><td class="num">7,105 people (all doors)</td><td class="num">1,644 people</td><td class="num">556 people</td></tr>
+              <tr><th>Marked GOOD (1)</th><td class="num">18%</td><td class="num">47%</td><td class="num">23%</td></tr>
+              <tr><th>Practice test: how close our total was, 6 days</th><td class="num g">96.4%</td><td class="num g">94.4%</td><td class="num g">92.7%</td></tr>
+              <tr><th>Practice test: how close our total was, 30 days</th><td class="num g">95.0%</td><td class="num g">91.3%</td><td class="num g">93.0%</td></tr>
+              <tr><th>A 1 pays this many times more than a 0</th><td class="num">24.5 times (real test, 24 days)</td><td class="num">2.1 times</td><td class="num">3.0 times</td></tr>
+              <tr><th>Real test so far</th><td class="num r">98.2% by day 6 (24 days)</td><td class="num r">99.7% by day 6 (19 days)</td><td class="num r">94.9% by day 6 (19 days)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+<p class="sub">Practice test = periods of ten days since 26 Jun 2026. For each period we build the groups only from the 120 days before it, then guess that period. How close = 100% minus how far our total guess is from the real total.</p>
+    </div>
+
+    <div class="stack">
+      <h2>How it runs by itself</h2>
+      <div class="pipe" id="pipe">
+        <button class="node" type="button" aria-pressed="true" data-i="0"><span class="t">EVERY MORNING 11:50</span><span class="h">Pull new days</span></button>
+        <button class="node" type="button" aria-pressed="false" data-i="1"><span class="t">EVERY MORNING 11:50</span><span class="h">Rebuild the models</span></button>
+        <button class="node" type="button" aria-pressed="false" data-i="2"><span class="t">EVERY MORNING 11:50</span><span class="h">Guess yesterday's people</span></button>
+        <button class="node" type="button" aria-pressed="false" data-i="3"><span class="t">EVERY MORNING 11:50</span><span class="h">Lock the guesses</span></button>
+        <button class="node" type="button" aria-pressed="false" data-i="4"><span class="t">DAY 6, 30</span><span class="h">Check with real money</span></button>
+      </div>
+      <div class="pdet" id="pdet" style="margin-top:0"></div>
+    </div>
+
+    <div class="stack">
+      <h2>The 45 variations, in plain words</h2>
+      <p class="sub">Ten kinds of view come three times each, once for signups, trials and subscriptions: that is 30. Fifteen guide and base tabs are shared by all three: that is 15. 30 + 15 = 45.</p>
+      <details class="tb" open>
+        <summary>10 views × 3 programs = 30 variations</summary>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>You want to…</th><th>Open this tab</th><th>Once for each</th></tr></thead>
+            <tbody>
+              <tr><th>See who came in today and who got a 1</th><td><code>LTV Today</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Look at 100 real people with their verdict</th><td><code>PLTV Sample Users</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Compare our guess with the real money, week by week</th><td><code>PLTV Weekly Summary</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>See the money line that decides a 1 or a 0</th><td><code>LTV Good or Bad</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Check yesterday's locked guesses against real money</th><td><code>PLTV Forward Test</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Read the questions in words and see how well they guess</th><td><code>PLTV Decision Tree</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>See every rule written out and try a calculator</th><td><code>PLTV Logic Sheet</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Tell tech how to get each fact</th><td><code>LTV Tech Spec</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>Give tech the lookup table of groups</th><td><code>LTV Scoring Table</code></td><td>Signups · Trials · Subscription</td></tr>
+              <tr><th>See the message that goes to Meta</th><td><code>LTV Event (Meta)</code></td><td>Signups · Trials · Subscription</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="tb" open>
+        <summary>15 shared tabs</summary>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>What for</th><th>Tabs</th><th>How many</th></tr></thead>
+            <tbody>
+              <tr><th>Start here, and the live front page</th><td><code>LTV Start Here</code> · <code>PLTV Mission Control</code></td><td class="num">2</td></tr>
+              <tr><th>Day by day and week by week numbers</th><td><code>pLTV Logic - Rules</code> · <code>LTV Weekly</code> · <code>LTV Daily</code> · <code>LTV Base Table</code></td><td class="num">4</td></tr>
+              <tr><th>Groups, channels and phones</th><td><code>LTV Decision Tree</code> · <code>LTV Channel Quality</code> · <code>LTV Lookup</code> · <code>LTV Model Groups</code> · <code>LTV Benchmarks</code></td><td class="num">5</td></tr>
+              <tr><th>Is the data right?</th><td><code>LTV Validation</code> · <code>LTV Data Check</code> · <code>LTV Prediction Log</code></td><td class="num">3</td></tr>
+              <tr><th>The signup lookup for tech</th><td><code>LTV Signup Table</code></td><td class="num">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+
+    <div class="stack">
+      <h2>Read the colors of the sheet</h2>
+      <div class="key">
+        <div class="sw"><i style="--c:var(--green)"></i><span><b>Green</b> real money that already came</span></div>
+        <div class="sw"><i style="--c:var(--violet)"></i><span><b>Violet</b> a guess</span></div>
+        <div class="sw"><i style="--c:var(--amber)"></i><span><b>Amber</b> a PLTV number, or a cell where you type</span></div>
+        <div class="sw"><i style="--c:var(--coral)"></i><span><b>Coral</b> bad or low</span></div>
+      </div>
+      <div class="pills" aria-label="Percentage pills in the weekly tabs">
+        <span class="t"><span class="pill g">96%</span>90% and above</span>
+        <span class="t"><span class="pill a">84%</span>80% and above</span>
+        <span class="t"><span class="pill r">71%</span>below 80%</span>
+        <span class="t"><span class="pill ghost">waiting</span>the real money is not all in yet, so we show no percentage</span>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="note glow">
+        <h3>How we keep ourselves honest</h3>
+        <ul>
+          <li><b>Only the past.</b> Each test builds the groups from the 120 days before a period, then guesses that period.</li>
+          <li><b>Locked guesses.</b> Every morning, yesterday's guesses are written down person by person. Nobody changes them later.</li>
+          <li><b>Checked on totals.</b> One person is a rough guess. Thousands of people together are guessed well.</li>
+        </ul>
+      </div>
+      <div class="note warn glow">
+        <h3>Read with care</h3>
+        <ul>
+          <li><b>Day 360 cannot be checked before 2027.</b> Days 6 to 60 are checked now.</li>
+          <li><b>The PAN card usually arrives a little after the payment.</b> At the moment a subscriber pays, about 85 in 100 Android and 77 in 100 iPhone subscribers have no PAN card yet, so the age question mostly answers "No PAN yet". Signups are different: we look for the PAN card again at the end of the signup day.</li>
+          <li><b>The first guess only sees the first 5 minutes.</b> At minute 5 PLTV Super Saiyan finds 69.9 in 100 of the real Meta Android payers in its best 25 in 100 people (the old method 66.4, PLTV Plus 66.4); at the end of the day 86.4 in 100 (the old method 77.2, PLTV Plus 83.6). The clicks on Pro pay now and the payment page are counted only until minute 5 in the first guess and until the end of the day in the second, which is why the end-of-day guess is much sharper. THE THIRD SIGNAL, day 4: on day 5 after signup everybody is guessed AGAIN with the real money paid so far. For the people who really paid, the guess is 94% right at D6 (51% at the end of the signup day) and 73% at D30 (43%); for the middle payers 94% against 28% at D6.</li>
+          <li><b>Weaker spots:</b> for iPhone trials and organic trials, the guess gets worse after day 6.</li>
+          <li><b>The newest questions</b> (phone brand and state, 12 Nov) changed almost nothing in the tests, because few people reach them.</li>
+          <li><b>Days 1 to 24 Nov are re-scores, not live locks.</b> They were guessed again on 27 Nov with the frozen PLTV Super Saiyan code, as of the morning after each day: the model learned only from people who had lived 6 days before it, so the money of the day was never used. But the other-apps list, the phone model and the click clues are read today, because the database keeps only the last version, so a live lock could differ a little. From 27 Nov a lock is made every morning at 11:50 (27 to 29 Nov were locked late, on 30 Nov, because the Mac was asleep over the weekend).</li>
+          <li><b>The real test is still short.</b> Signups have 24 days judged: 98.2% right in total with PLTV Super Saiyan (92.4% for the old method on the same days), single days run from 79.6% to 98.4%. Trials and subscriptions bought on any day (guessed by the PLTV Super Saiyan trial and subscription trees at the moment of buying) have 19 days each: in total 99.7% and 94.9% right, single days miss by 0 to 51% (trials: ten days too low (20%, 18%, 13%, 11%, 11%, 5%, 4%, 4%, 3%, 2%), nine days too high (51%, 27%, 16%, 15%, 13%, 6%, 5%, 2%, 1%); subscriptions: three days too low (3%, 2%, 1%), 16 days too high (19%, 16%, 14%, 12%, 10%, 9%, 8%, 8%, 7%, 7%, 5%, 4%, 2%, 1%, 0%, 0%)). More days will tell more.</li>
+                    <li><b>How many get a 1.</b> Out of 100 new signups, 11 to 20 were marked 1 at the end of the day on the 25 days (average 15), the old method marks about 37. PLTV Super Saiyan marks the best 25 in 100 Meta signups of each phone, using the cut line of the last 7 days. More 1s would mean more messages to Meta; nothing is sent yet.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <h2>What happens next</h2>
+      <div class="next">
+        <div class="nx"><span class="when">27 Nov, done</span><span class="what">PLTV Super Saiyan built: the chance model, its daily job and this page. Days 1 to 24 Nov guessed again the PLTV Super Saiyan way: 98.2% in total by day 6, the old method 92.4%.</span></div>
+        <div class="nx"><span class="when">Every morning 11:50</span><span class="what">PLTV Super Saiyan locks yesterday's people next to the old method and PLTV Plus, and judges every day that has lived 6 days. Nothing is sent to Meta.</span></div>
+        <div class="nx"><span class="when">27 to 30 Nov</span><span class="what">First live locks: 27 to 29 Nov were made late, on 30 Nov (the Mac was asleep); 30 Nov was made on 1 Dec. Then one more day every morning</span></div>
+        <div class="nx"><span class="when">2 and 4 Dec</span><span class="what">2 Dec: first day-30 check of the re-scored days (1 Nov). 4 Dec: first live lock (27 Nov people) judged at day 6</span></div>
+        <div class="nx"><span class="when">About 20 Dec</span><span class="what">Compare the three methods on about 3 weeks of locked days, then decide. None of them sends anything to Meta yet.</span></div>
+      </div>
+    </div>
+
+    <div class="foot"><span>Univest · PLTV Super Saiyan two-pager · sheet: PLTV Super Saiyan</span><span>Daily job 11:50 · forward test from 27 Nov</span></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var fmt=function(n){return Number(n).toLocaleString('en-US')};
+  var rs=function(n){return '₹'+fmt(n)};
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cs=getComputedStyle(document.documentElement);
+  function tok(n,d){var v=cs.getPropertyValue(n).trim();return v||d}
+
+  /* ---------- hero: turning cloud of people, orbited by the days we look ahead ---------- */
+  function initGlobe(){
+    var cv=document.getElementById('globe'); if(!cv||!cv.getContext) return;
+    var ctx=cv.getContext('2d'), W=0,H=0,R=0,cx=0,cy=0,DPR=1;
+    function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+    var rand=rng(11), N=380, pts=[], ga=Math.PI*(3-Math.sqrt(5)), i, j, tmp;
+    for(i=0;i<N;i++){var y=1-2*(i+.5)/N, r=Math.sqrt(1-y*y), th=i*ga; pts.push({x:Math.cos(th)*r,y:y,z:Math.sin(th)*r,good:false})}
+    var order=[]; for(i=0;i<N;i++) order.push(i);
+    for(i=N-1;i>0;i--){j=Math.floor(rand()*(i+1)); tmp=order[i]; order[i]=order[j]; order[j]=tmp}
+    for(i=0;i<Math.round(N*0.35);i++) pts[order[i]].good=true;
+    function sprite(rgb){var c=document.createElement('canvas'); c.width=c.height=48; var g=c.getContext('2d'), gr=g.createRadialGradient(24,24,0,24,24,24);
+      gr.addColorStop(0,'rgba('+rgb+',1)'); gr.addColorStop(.22,'rgba('+rgb+',.85)'); gr.addColorStop(1,'rgba('+rgb+',0)'); g.fillStyle=gr; g.fillRect(0,0,48,48); return c}
+    var spG=sprite('45,255,164'), spV=sprite('164,123,255'), spC=sprite('34,228,255');
+    var RINGS=[{k:1.3,l:'Day 6',dash:false,sp:.00110},{k:1.55,l:'Day 30',dash:false,sp:.00082},{k:1.8,l:'Day 60',dash:false,sp:.00062},{k:2.05,l:'Day 180',dash:true,sp:.00046},{k:2.3,l:'Day 360',dash:true,sp:.00036}];
+    var ROT=-0.3, cr=Math.cos(ROT), sr=Math.sin(ROT), LW=52;
+    function size(){var b=cv.getBoundingClientRect(); DPR=Math.min(window.devicePixelRatio||1,2); W=b.width; H=b.height; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);
+      cx=W*.4; cy=H*.54; R=Math.max(30,Math.min((cx-8)/2.25,(W-LW-18-cx)/2.25,H/2.9))}
+    function ep(rx,ry,phi){var ex=rx*Math.cos(phi), ey=ry*Math.sin(phi); return [cx+ex*cr-ey*sr, cy+ex*sr+ey*cr]}
+    function frame(t){
+      ctx.clearRect(0,0,W,H);
+      var a=t*0.00022, ca=Math.cos(a), sa=Math.sin(a), tl=.42, ct=Math.cos(tl), st=Math.sin(tl), k, n=RINGS.length;
+      ctx.globalCompositeOperation='source-over'; ctx.lineWidth=1;
+      for(k=0;k<n;k++){var rg=RINGS[k], rx=R*rg.k, ry=rx*.28;
+        ctx.strokeStyle='rgba(34,228,255,.32)'; ctx.setLineDash(rg.dash?[3,6]:[]);
+        ctx.beginPath(); ctx.ellipse(cx,cy,rx,ry,ROT,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      ctx.globalCompositeOperation='lighter';
+      for(i=0;i<N;i++){var p=pts[i];
+        var x1=p.x*ca+p.z*sa, z1=-p.x*sa+p.z*ca, y2=p.y*ct-z1*st, z2=p.y*st+z1*ct;
+        var pr=1/(1-z2*.28), sx=cx+x1*R*pr, sy=cy+y2*R*pr, d=(z2+1)/2;
+        var s=p.good?(3.2+3.6*d):(1.9+2.4*d);
+        ctx.globalAlpha=p.good?(.35+.65*d):(.12+.55*d);
+        ctx.drawImage(p.good?spG:spV,sx-s,sy-s,2*s,2*s);
+      }
+      for(k=0;k<n;k++){var q=RINGS[k], rx2=R*q.k, ry2=rx2*.28, phi=k*1.3+t*q.sp*3;
+        var pos=ep(rx2,ry2,phi); ctx.globalAlpha=1; ctx.drawImage(spC,pos[0]-9,pos[1]-9,18,18);
+      }
+      ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+      /* labels: one tidy column on the right, each tied to its ring by a thin line */
+      var xL=W-LW-6, step=17, ends=[], mean=0;
+      for(k=0;k<n;k++){ends.push(ep(R*RINGS[k].k,R*RINGS[k].k*.28,0)); mean+=ends[k][1]/n}
+      ctx.font='500 10.5px "Roboto Mono",ui-monospace,monospace'; ctx.textBaseline='middle'; ctx.textAlign='left';
+      for(k=0;k<n;k++){
+        var ly=mean-(k-(n-1)/2)*step, m=RINGS[k];
+        ctx.strokeStyle='rgba(34,228,255,.38)'; ctx.setLineDash(m.dash?[2,3]:[]); ctx.beginPath(); ctx.moveTo(ends[k][0]+2,ends[k][1]); ctx.lineTo(xL-5,ly); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle=m.dash?'rgba(143,155,203,.95)':'rgba(220,232,255,1)'; ctx.fillText(m.l,xL,ly);
+      }
+      ctx.fillStyle='rgba(143,155,203,.9)'; ctx.font='500 9px "Roboto Mono",ui-monospace,monospace'; ctx.fillText('DAYS AFTER SIGNUP',Math.min(xL,W-112),mean+((n-1)/2)*step+20);
+    }
+    var raf=0;
+    function loop(t){frame(t); raf=requestAnimationFrame(loop)}
+    function start(){if(!raf&&!reduce) raf=requestAnimationFrame(loop)}
+    function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+    size(); frame(2600);
+    window.addEventListener('resize',function(){size(); frame(raf?performance.now():2600)});
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){frame(raf?performance.now():2600)});
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting) start(); else stop()}).observe(cv)} else start();
+    document.addEventListener('visibilitychange',function(){if(document.hidden) stop(); else start()});
+  }
+  initGlobe();
+
+  /* ---------- forward-test ring fills up once ---------- */
+  (function(){
+    var rg=document.getElementById('lockring'); if(!rg||reduce) return;
+    var pg=rg.querySelector('.pg'), to=pg.getAttribute('stroke-dashoffset');
+    pg.style.transition='none'; pg.setAttribute('stroke-dashoffset','289.03'); void pg.getBoundingClientRect(); pg.style.transition='';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){pg.setAttribute('stroke-dashoffset',to)})});
+  })();
+
+  /* ---------- count-up for the big numbers ---------- */
+  if(!reduce){
+    Array.prototype.forEach.call(document.querySelectorAll('.cnt'),function(el){
+      var to=parseFloat(el.getAttribute('data-to')), dec=parseInt(el.getAttribute('data-dec'),10)||0, suf=el.getAttribute('data-suf')||'', t0=performance.now(), d=1100;
+      (function tick(now){var p=Math.min(1,(now-t0)/d), e=1-Math.pow(1-p,3); var tx=(to*e).toFixed(dec); if(el.getAttribute('data-sep')) tx=Number(tx).toLocaleString('en-US'); el.textContent=tx+suf; if(p<1) requestAnimationFrame(tick)})(t0);
+    });
+  }
+
+  /* ---------- pointer glow on cards ---------- */
+  document.addEventListener('pointermove',function(e){
+    var el=e.target.closest&&e.target.closest('.glow'); if(!el) return;
+    var r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px');
+  },{passive:true});
+
+  /* ---------- the decision trees, step by step: the same trees as the PLTV Decision Tree tabs of the sheet (16 Nov 2026) ---------- */
+  var X={"sig_A_NP":{"steps":["ch","ctype","camp","adset","apps","family","state"],"minn":1500,"line":34.0,"root":{"n":891631,"v":[24.7,34.0,39.3,42.9,51.2,61.0],"c":{"google":{"n":568725,"v":[13.5,20.0,22.6,24.0,29.6,35.5],"c":{"purchase":{"n":143423,"v":[18.1,26.9,30.4,32.4,40.0,47.8],"c":{"GA_UAC-TCPA_Android_BE-pro-activated-tROAS_Best-Region":{"n":65958,"v":[18.8,27.9,31.6,33.6,41.4,49.6],"c":{"ga_aud-signal_android_options_start-trial":{"n":65922,"v":[18.7,27.8,31.4,33.5,41.3,49.4],"c":{"finance_apps":{"n":23410,"v":[39.2,58.2,65.8,70.1,86.4,103],"c":{"oppo_oneplus_cph":{"n":4070,"v":[51.7,76.7,86.7,92.4,114,136]},"realme_rmx":{"n":1530,"v":[47.3,70.2,79.4,84.6,104,125]},"samsung_a":{"n":1752,"v":[37.9,56.2,63.6,67.8,83.5,100.0]},"vivo_v":{"n":4914,"v":[33.0,49.0,55.4,59.1,72.8,87.1]},"xiaomi_redmi_poco":{"n":2154,"v":[39.7,58.8,66.6,70.9,87.4,105]}}},"no_apps":{"n":29410,"v":[6.7,10.0,11.3,12.0,14.8,17.7],"c":{"oppo_oneplus_cph":{"n":6360,"v":[7.6,11.2,12.7,13.5,16.7,20.0],"c":{"Maharashtra":{"n":1694,"v":[8.2,12.2,13.8,14.7,18.1,21.6]}}},"realme_rmx":{"n":2316,"v":[7.2,10.7,12.1,12.9,16.0,19.1]},"samsung_a":{"n":2644,"v":[6.5,9.6,10.9,11.6,14.3,17.1]},"vivo_v":{"n":6149,"v":[3.7,5.5,6.2,6.6,8.2,9.8],"c":{"Maharashtra":{"n":1594,"v":[6.0,8.8,10.0,10.7,13.1,15.7]}}},"xiaomi_redmi_poco":{"n":3357,"v":[5.5,8.2,9.2,9.8,12.1,14.5]}}},"not_read":{"n":2131,"v":[14.8,22.0,24.8,26.5,32.6,39.0]},"other_apps":{"n":10971,"v":[8.9,13.1,14.9,15.8,19.5,23.4],"c":{"oppo_oneplus_cph":{"n":2322,"v":[9.9,14.7,16.6,17.7,21.8,26.1]},"vivo_v":{"n":2413,"v":[8.0,11.9,13.4,14.3,17.6,21.1]}}}}}}},"GA_UAC-TROAS_Android_Any-Pro-Sub_Best-Region_True-ROAS":{"n":14194,"v":[47.6,70.6,79.8,85.1,105,125],"c":{"ga_aud-signal_android_options_any-pro-sub":{"n":14127,"v":[51.4,76.3,86.3,91.9,113,136],"c":{"finance_apps":{"n":6080,"v":[97.6,145,164,174,215,257]},"no_apps":{"n":2825,"v":[28.0,41.5,46.9,50.0,61.6,73.7]},"not_read":{"n":3867,"v":[19.9,29.5,33.4,35.6,43.9,52.5]}}}}},"GA_UAC-TROAS_Android_tROAS_Pan-India_competitor-Keyword":{"n":4263,"v":[73.0,108,123,131,161,193],"c":{"ga_open_android_competitor-brand-keywords-fno_catalyst-trial&pro":{"n":1544,"v":[72.4,107,121,129,159,191]}}},"GA_UAC_Android_Catalyst-Quality-SU_Pan-India":{"n":57650,"v":[3.8,5.7,6.4,6.8,8.4,10.1],"c":{"ga_aud-signal_android_generic_catalyst-quality-su":{"n":28221,"v":[4.4,6.6,7.5,7.9,9.8,11.7],"c":{"finance_apps":{"n":4095,"v":[15.1,22.4,25.4,27.0,33.3,39.9]},"no_apps":{"n":4728,"v":[3.0,4.4,5.0,5.3,6.6,7.9]},"not_read":{"n":17033,"v":[1.6,2.3,2.6,2.8,3.4,4.1]},"other_apps":{"n":2365,"v":[4.6,6.8,7.7,8.2,10.1,12.1]}}},"ga_aud-signal_android_options_catalyst-quality-su":{"n":17178,"v":[2.4,3.5,4.0,4.2,5.2,6.2],"c":{"finance_apps":{"n":2142,"v":[6.2,9.2,10.4,11.1,13.6,16.3]},"no_apps":{"n":1838,"v":[2.0,2.9,3.3,3.5,4.3,5.2]},"not_read":{"n":12256,"v":[1.1,1.7,1.9,2.0,2.5,2.9]}}},"ga_super-winners_ad-group_quality-catalyst":{"n":11951,"v":[2.6,3.8,4.3,4.6,5.6,6.7],"c":{"finance_apps":{"n":2881,"v":[2.2,3.3,3.7,3.9,4.8,5.8]},"no_apps":{"n":3223,"v":[2.1,3.0,3.4,3.7,4.5,5.4]},"not_read":{"n":3898,"v":[3.2,4.8,5.4,5.8,7.1,8.5]},"other_apps":{"n":1949,"v":[2.0,3.0,3.4,3.6,4.4,5.3]}}}}}}},"trial":{"n":425302,"v":[11.8,17.5,19.8,21.1,26.0,31.1],"c":{"GA_UAC-TCPA_Android_Start-Trial_Best-Region":{"n":224428,"v":[5.8,8.7,9.8,10.4,12.9,15.4],"c":{"ga_aud-signal_android_options_start-trial":{"n":222843,"v":[5.8,8.6,9.7,10.4,12.8,15.3],"c":{"finance_apps":{"n":35196,"v":[9.5,14.1,15.9,17.0,20.9,25.0],"c":{"oppo_oneplus_cph":{"n":4306,"v":[11.5,17.1,19.3,20.5,25.3,30.3]},"realme_rmx":{"n":2404,"v":[9.6,14.2,16.1,17.1,21.1,25.2]},"vivo_v":{"n":6045,"v":[10.8,16.0,18.1,19.3,23.8,28.5],"c":{"Maharashtra":{"n":1571,"v":[9.6,14.2,16.0,17.1,21.0,25.2]}}},"xiaomi_redmi_poco":{"n":2497,"v":[6.3,9.3,10.5,11.2,13.8,16.5]}}},"no_apps":{"n":90143,"v":[5.4,8.0,9.0,9.6,11.8,14.1],"c":{"oppo_oneplus_cph":{"n":11922,"v":[4.9,7.3,8.2,8.8,10.8,12.9],"c":{"Maharashtra":{"n":3026,"v":[5.5,8.2,9.3,9.9,12.2,14.6]}}},"realme_rmx":{"n":6319,"v":[5.9,8.8,9.9,10.6,13.1,15.6],"c":{"Maharashtra":{"n":1589,"v":[9.1,13.5,15.2,16.2,20.0,23.9]}}},"samsung_a":{"n":2484,"v":[3.3,4.9,5.5,5.9,7.3,8.7]},"tecno_infinix":{"n":3244,"v":[4.2,6.2,7.0,7.5,9.2,11.0]},"vivo_v":{"n":12857,"v":[4.5,6.6,7.5,8.0,9.8,11.8],"c":{"Karnataka":{"n":1642,"v":[3.2,4.8,5.4,5.8,7.1,8.5]},"Maharashtra":{"n":3454,"v":[4.4,6.6,7.5,7.9,9.8,11.7]}}},"xiaomi_redmi_poco":{"n":6777,"v":[4.6,6.8,7.7,8.2,10.1,12.1],"c":{"Maharashtra":{"n":1739,"v":[3.5,5.3,5.9,6.3,7.8,9.3]}}}}},"not_read":{"n":56120,"v":[3.6,5.3,6.0,6.4,7.9,9.4]},"other_apps":{"n":41384,"v":[6.5,9.7,11.0,11.7,14.4,17.3],"c":{"oppo_oneplus_cph":{"n":4893,"v":[7.3,10.8,12.3,13.1,16.1,19.3]},"realme_rmx":{"n":2495,"v":[5.9,8.8,10.0,10.6,13.1,15.7]},"vivo_v":{"n":5315,"v":[7.0,10.4,11.8,12.6,15.5,18.5]},"xiaomi_redmi_poco":{"n":2462,"v":[8.2,12.2,13.8,14.7,18.1,21.6]}}}}}}},"GA_UAC-TROAS_Android_Catalyst-Quality-SU-Trial-Pro_Pan-India":{"n":33483,"v":[3.3,4.9,5.5,5.9,7.3,8.7],"c":{"ga_aud-signal_android_generic_catalyst-quality-su-trial-purchase":{"n":19650,"v":[2.9,4.4,4.9,5.3,6.5,7.8],"c":{"finance_apps":{"n":3849,"v":[6.9,10.3,11.6,12.4,15.3,18.3]},"no_apps":{"n":4064,"v":[2.8,4.2,4.7,5.0,6.2,7.4]},"not_read":{"n":7963,"v":[1.7,2.5,2.9,3.1,3.8,4.5]},"other_apps":{"n":3774,"v":[1.0,1.5,1.7,1.8,2.2,2.7]}}},"ga_aud-signal_android_options_catalyst-quality-su-trial-purchase":{"n":1540,"v":[3.7,5.5,6.2,6.6,8.1,9.7]},"ga_aud-signal_android_options_catalyst-quality-su-trial-purchase-test1":{"n":2609,"v":[2.0,3.0,3.3,3.6,4.4,5.3]},"ga_super-winners_ad-group_trial-pro-catalyst":{"n":9582,"v":[2.6,3.8,4.3,4.6,5.6,6.8],"c":{"finance_apps":{"n":2763,"v":[3.0,4.5,5.1,5.4,6.7,8.0]},"no_apps":{"n":3163,"v":[2.6,3.8,4.3,4.6,5.7,6.8]},"other_apps":{"n":2759,"v":[2.3,3.3,3.8,4.0,5.0,5.9]}}}}},"GA_UAC-TROAS_Android_Catalyst-Trial&Pro_Pan-India_Univest-Keyword":{"n":13284,"v":[13.0,19.3,21.8,23.2,28.6,34.2],"c":{"ga_open_android_brand-keywords_catalyst-trial&pro":{"n":12991,"v":[13.2,19.6,22.2,23.6,29.1,34.9],"c":{"not_read":{"n":11092,"v":[6.4,9.4,10.7,11.4,14.0,16.8]}}}}},"GA_UAC-TROAS_Android_Catalyst-Trial&Pro_Pan-India_competitor-Keyword":{"n":150815,"v":[22.5,33.4,37.7,40.2,49.6,59.3],"c":{"ga_open_android_brand-keywords_catalyst-trial&pro":{"n":10775,"v":[20.3,30.2,34.1,36.4,44.8,53.6],"c":{"finance_apps":{"n":3490,"v":[40.4,60.0,67.8,72.3,89.1,107]},"no_apps":{"n":3801,"v":[9.6,14.3,16.1,17.2,21.2,25.4]},"other_apps":{"n":2017,"v":[12.9,19.2,21.7,23.1,28.5,34.1]}}},"ga_open_android_competitor-brand-keywords-advisory_catalyst-trial&pro":{"n":50662,"v":[25.8,38.3,43.3,46.1,56.8,68.0],"c":{"finance_apps":{"n":14321,"v":[70.8,105,119,127,156,187],"c":{"oppo_oneplus_cph":{"n":1936,"v":[103,153,174,185,228,273]},"vivo_v":{"n":2320,"v":[61.3,91.0,103,110,135,162]}}},"no_apps":{"n":15818,"v":[9.5,14.1,16.0,17.0,21.0,25.1],"c":{"oppo_oneplus_cph":{"n":1705,"v":[6.7,10.0,11.3,12.0,14.8,17.8]},"vivo_v":{"n":2374,"v":[7.2,10.7,12.1,12.9,15.9,19.0]}}},"not_read":{"n":12439,"v":[6.6,9.8,11.1,11.8,14.5,17.4]},"other_apps":{"n":8084,"v":[9.8,14.5,16.4,17.5,21.6,25.8]}}},"ga_open_android_competitor-brand-keywords-equity_catalyst-trial&pro":{"n":11095,"v":[23.3,34.5,39.1,41.6,51.3,61.4],"c":{"finance_apps":{"n":3323,"v":[35.7,52.9,59.9,63.8,78.6,94.1]},"no_apps":{"n":3117,"v":[28.2,41.8,47.3,50.4,62.1,74.4]},"not_read":{"n":2880,"v":[10.1,15.0,17.0,18.1,22.3,26.7]},"other_apps":{"n":1775,"v":[16.5,24.5,27.8,29.6,36.4,43.6]}}},"ga_open_android_competitor-brand-keywords-fno_catalyst-trial&pro":{"n":57091,"v":[21.7,32.2,36.4,38.8,47.8,57.3],"c":{"finance_apps":{"n":16005,"v":[61.9,91.9,104,111,136,163],"c":{"oppo_oneplus_cph":{"n":2053,"v":[75.4,112,126,135,166,199]},"vivo_v":{"n":2607,"v":[55.6,82.5,93.4,99.5,123,147]}}},"no_apps":{"n":17409,"v":[6.5,9.6,10.8,11.5,14.2,17.0],"c":{"oppo_oneplus_cph":{"n":1862,"v":[6.3,9.4,10.6,11.3,14.0,16.7]},"vivo_v":{"n":2484,"v":[9.1,13.5,15.3,16.3,20.1,24.1]}}},"not_read":{"n":14419,"v":[5.9,8.8,10.0,10.6,13.1,15.7]},"other_apps":{"n":9258,"v":[6.5,9.7,10.9,11.6,14.3,17.2]}}},"ga_open_android_competitor-brand-keywords-mutual-funds_catalyst-trial&pro":{"n":7228,"v":[23.8,35.3,40.0,42.6,52.5,62.8],"c":{"finance_apps":{"n":2140,"v":[51.7,76.7,86.7,92.4,114,136]},"no_apps":{"n":2275,"v":[11.8,17.5,19.8,21.1,26.0,31.1]},"not_read":{"n":1592,"v":[14.8,22.0,24.9,26.5,32.7,39.1]}}},"ga_open_android_high-volume-stock-market_keywords_catalyst-trial&pro":{"n":13791,"v":[16.0,23.7,26.8,28.6,35.2,42.2],"c":{"finance_apps":{"n":4148,"v":[27.1,40.2,45.5,48.5,59.8,71.5]},"no_apps":{"n":4734,"v":[10.1,15.0,17.0,18.1,22.3,26.7]},"not_read":{"n":2393,"v":[10.9,16.1,18.2,19.4,23.9,28.6]},"other_apps":{"n":2516,"v":[11.7,17.3,19.6,20.8,25.7,30.8]}}}}}}}}},"meta":{"n":156769,"v":[76.9,103,117,129,150,176],"c":{"purchase":{"n":137810,"v":[86.1,116,131,145,168,197],"c":{"FB_MOF_AAA-TROAS_Android_Any-Pro-Sub_Pan-India_Bid":{"n":6257,"v":[107,144,163,180,209,245],"c":{"fb_mof_aaa_android_best-ads_any-pro-sub_bid":{"n":1682,"v":[82.4,111,126,139,161,189]},"fb_mof_aaa_android_blue-tick_any-pro-sub_bid":{"n":3708,"v":[136,183,208,229,266,312],"c":{"finance_apps":{"n":2576,"v":[179,241,274,302,350,411]}}}}},"FB_MOF_AAA-TROAS_Android_Any-Pro-Sub_Pan-India_BidCap_Test":{"n":2744,"v":[117,157,179,197,229,268],"c":{"fb_mof_aaa_android_open-target_any-pro-sub_bid":{"n":2565,"v":[135,182,206,227,264,310]}}},"FB_MOF_AAA_Android_Demat-Open_Pan-India_LAL":{"n":3897,"v":[36.7,49.3,55.9,61.6,71.6,83.9],"c":{"fb_mof_lal_android_high-volume-trader_demat-open":{"n":2637,"v":[18.8,25.3,28.7,31.7,36.8,43.1]}}},"FB_MOF_AAA_Android_Demat_Open_Pan-India":{"n":3831,"v":[32.7,43.9,49.8,55.0,63.8,74.8],"c":{"fb_mof_aaa_android_kyc-started_demat-open":{"n":2247,"v":[17.3,23.3,26.4,29.1,33.8,39.7]}}},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India":{"n":64577,"v":[89.5,120,136,150,175,205],"c":{"fb_mof_aa_android_v-aaj-phir-haar-gaya_pro-sub":{"n":1736,"v":[60.0,80.6,91.4,101,117,137]},"fb_mof_aa_android_v-ai-guy_be-pro-sub":{"n":1868,"v":[60.9,81.8,92.8,102,119,139],"c":{"finance_apps":{"n":1781,"v":[46.8,62.9,71.4,78.7,91.4,107]}}},"fb_mof_aa_android_v-market-vs-trader_pro-sub":{"n":2068,"v":[64.1,86.2,97.7,108,125,147]},"fb_mof_aa_android_v-pudumjee-stock-parrva_be-pro-sub":{"n":2180,"v":[75.4,101,115,127,147,173],"c":{"finance_apps":{"n":2002,"v":[71.8,96.5,109,121,140,164]}}}}},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India_Be_Event":{"n":12983,"v":[101,135,154,169,197,231],"c":{"fb_mof_open_android_be-pro-activated_pro-sub":{"n":9701,"v":[115,154,175,193,224,262],"c":{"finance_apps":{"n":8672,"v":[127,170,193,213,247,290]}}},"fb_mof_open_android_be_new-user-pro-activated_pro-sub":{"n":3282,"v":[75.7,102,115,127,148,173],"c":{"finance_apps":{"n":2177,"v":[78.9,106,120,133,154,181]}}}}},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India_LAL":{"n":36004,"v":[84.9,114,129,143,166,194],"c":{"fb_mof_lal_android_ltv-10k-20k_any-pro-sub":{"n":1742,"v":[65.5,88.0,99.8,110,128,150]},"fb_mof_lal_android_ltv-20kplus_any-pro-sub":{"n":3887,"v":[88.0,118,134,148,172,202],"c":{"finance_apps":{"n":2703,"v":[109,147,167,184,214,251]}}},"fb_mof_lal_android_quality-combined_any-pro-sub":{"n":2743,"v":[68.7,92.3,105,115,134,157]},"fb_mof_lal_android_quality28_any-pro-sub":{"n":10120,"v":[106,142,161,178,206,242],"c":{"finance_apps":{"n":9452,"v":[113,152,173,190,221,259],"c":{"oppo_oneplus_cph":{"n":1755,"v":[131,176,200,220,256,300]}}}}},"fb_mof_lal_android_quality32_any-pro-sub":{"n":6001,"v":[87.3,117,133,147,170,200],"c":{"finance_apps":{"n":5686,"v":[88.7,119,135,149,173,203]}}},"fb_mof_lal_android_quality8_any-pro-sub":{"n":1501,"v":[65.8,88.4,100,111,128,151]}}}}},"trial":{"n":17919,"v":[21.0,28.2,32.0,35.3,41.0,48.0],"c":{"FB_MOF_AAA_Android_Start-Trial_Pan-India_B4":{"n":4588,"v":[17.1,22.9,26.0,28.7,33.3,39.1],"c":{"fb_mof_aaa_android_best-ads_start-trial":{"n":3259,"v":[16.2,21.8,24.7,27.2,31.6,37.1],"c":{"finance_apps":{"n":2309,"v":[19.1,25.6,29.1,32.0,37.2,43.6]}}}}},"FB_MOF_AAA_Android_Start-Trial_Pan-India_Bid":{"n":2301,"v":[20.5,27.5,31.2,34.4,39.9,46.9],"c":{"fb_mof_aaa_android_start-trail_pro-sub_bid":{"n":1556,"v":[19.7,26.5,30.1,33.2,38.5,45.2]}}},"FB_MOF_AAA_Android_Start-Trial_Pan-India_Bid-Cap":{"n":6884,"v":[14.1,19.0,21.6,23.8,27.6,32.4],"c":{"fb_mof_aaa_android_best-ads_start-trial_bid-cap":{"n":2435,"v":[12.3,16.6,18.8,20.8,24.1,28.3]},"fb_mof_aaa_android_static-only_start-trial_bid-cap":{"n":4206,"v":[13.8,18.5,21.0,23.2,26.9,31.6],"c":{"not_read":{"n":3603,"v":[13.1,17.7,20.0,22.1,25.7,30.1]}}}}},"FB_MOF_AAA_Android_Start-Trial_Pan-India_Static":{"n":3738,"v":[17.3,23.2,26.3,29.0,33.7,39.6],"c":{"fb_mof_aaa_android_static_start-trial":{"n":3215,"v":[16.8,22.6,25.6,28.2,32.8,38.5],"c":{"no_apps":{"n":1730,"v":[13.6,18.2,20.7,22.8,26.5,31.1]}}}}}}}}},"organic":{"n":35297,"v":[38.7,51.9,64.3,75.3,77.8,91.4],"c":{"n/a":{"n":35297,"v":[39.5,52.9,65.5,76.8,79.4,93.1],"c":{"none":{"n":35297,"v":[39.5,52.9,65.6,76.8,79.4,93.2],"c":{"none":{"n":35297,"v":[39.5,52.9,65.6,76.8,79.4,93.2],"c":{"finance_apps":{"n":13651,"v":[83.2,111,138,162,167,196],"c":{"oppo_oneplus_cph":{"n":1972,"v":[97.1,130,161,189,195,229]},"vivo_v":{"n":2099,"v":[65.5,87.7,109,127,132,154]}}},"no_apps":{"n":9000,"v":[14.8,19.9,24.6,28.9,29.8,35.0]},"not_read":{"n":7970,"v":[11.4,15.2,18.8,22.1,22.8,26.8]},"other_apps":{"n":4676,"v":[19.9,26.7,33.0,38.7,40.0,47.0]}}}}}}}}},"other":{"n":130840,"v":[6.8,7.2,10.7,11.3,14.9,18.1],"c":{"n/a":{"n":5952,"v":[44.6,47.3,69.9,73.8,97.5,118]},"purchase":{"n":124888,"v":[4.2,4.4,6.6,6.9,9.2,11.1],"c":{"none":{"n":123867,"v":[3.3,3.5,5.2,5.5,7.2,8.8],"c":{"none":{"n":123867,"v":[3.3,3.5,5.2,5.5,7.2,8.7],"c":{"finance_apps":{"n":10501,"v":[28.6,30.2,44.7,47.2,62.4,75.5],"c":{"vivo_v":{"n":1781,"v":[20.2,21.4,31.6,33.4,44.1,53.4]}}},"no_apps":{"n":6195,"v":[3.3,3.5,5.2,5.5,7.3,8.8]},"not_read":{"n":104087,"v":[0.3,0.3,0.4,0.5,0.6,0.8],"c":{"motorola_g":{"n":1607,"v":[0.2,0.2,0.2,0.3,0.3,0.4]},"oppo_oneplus_cph":{"n":11266,"v":[0.3,0.3,0.4,0.4,0.6,0.7]},"realme_rmx":{"n":5136,"v":[0.1,0.1,0.1,0.1,0.2,0.2]},"samsung_a":{"n":4100,"v":[0.6,0.6,0.9,0.9,1.2,1.5]},"vivo_v":{"n":13999,"v":[0.2,0.2,0.2,0.3,0.3,0.4]},"xiaomi_redmi_poco":{"n":6331,"v":[0.4,0.4,0.6,0.7,0.9,1.1]}}},"other_apps":{"n":3084,"v":[4.2,4.4,6.5,6.9,9.1,11.0]}}}}}}}}}}},"line2":60.0},"sig_A_PAN":{"steps":["ch","age_d0","apps","ctype","family","state"],"minn":800,"line":60.0,"root":{"n":19048,"v":[939,1293,1494,1632,1947,2318],"c":{"google":{"n":8760,"v":[625,927,1049,1117,1377,1648],"c":{"18-24":{"n":3563,"v":[270,401,454,483,596,713],"c":{"finance_apps":{"n":1270,"v":[229,339,383,409,504,603],"c":{"trial":{"n":1141,"v":[208,308,349,372,458,548]}}},"no_apps":{"n":967,"v":[191,283,320,341,420,503],"c":{"trial":{"n":928,"v":[138,204,231,246,303,363]}}}}},"25-35":{"n":2348,"v":[615,913,1033,1100,1356,1623],"c":{"finance_apps":{"n":1206,"v":[815,1208,1367,1456,1795,2148],"c":{"trial":{"n":886,"v":[932,1383,1564,1667,2054,2459]}}}}},"36-54":{"n":2520,"v":[863,1281,1449,1544,1902,2277],"c":{"finance_apps":{"n":1336,"v":[1282,1902,2152,2293,2826,3382],"c":{"trial":{"n":926,"v":[1452,2154,2437,2596,3200,3830]}}}}}}},"meta":{"n":8333,"v":[1173,1576,1787,1971,2289,2685],"c":{"18-24":{"n":1923,"v":[671,902,1023,1128,1310,1536],"c":{"finance_apps":{"n":1004,"v":[537,722,819,903,1048,1230],"c":{"purchase":{"n":878,"v":[466,627,711,784,910,1068]}}}}},"25-35":{"n":3530,"v":[1011,1359,1541,1700,1974,2315],"c":{"finance_apps":{"n":2388,"v":[1171,1574,1785,1968,2286,2681],"c":{"purchase":{"n":2205,"v":[1296,1741,1975,2178,2529,2966]}}}}},"36-54":{"n":2602,"v":[1688,2268,2572,2837,3294,3864],"c":{"finance_apps":{"n":2027,"v":[2135,2869,3254,3588,4166,4887],"c":{"purchase":{"n":1959,"v":[2393,3216,3648,4023,4671,5479]}}}}}}},"organic":{"n":954,"v":[1140,1527,1891,2216,2291,2689]},"other":{"n":1001,"v":[1066,1129,1669,1763,2329,2820]}}}},"tri_A":{"steps":["ch","ctype","camp","adset","apps","family","state"],"minn":800,"line":669.8,"root":{"n":141970,"v":[519,670,721,760,891,1031],"c":{"google":{"n":84617,"v":[395,545,606,640,749,868],"c":{"purchase":{"n":11004,"v":[853,1177,1310,1384,1618,1876],"c":{"GA_UAC-TCPA_Android_BE-pro-activated-tROAS_Best-Region":{"n":5624,"v":[882,1218,1356,1432,1675,1941],"c":{"ga_aud-signal_android_options_start-trial":{"n":5617,"v":[887,1224,1362,1439,1683,1951],"c":{"finance_apps":{"n":3089,"v":[995,1373,1528,1614,1888,2188]},"no_apps":{"n":1514,"v":[808,1116,1242,1312,1534,1779]},"other_apps":{"n":921,"v":[774,1068,1189,1256,1469,1703]}}}}},"GA_UAC-TROAS_Android_Any-Pro-Sub_Best-Region_True-ROAS":{"n":2283,"v":[909,1255,1397,1475,1726,2000],"c":{"ga_aud-signal_android_options_any-pro-sub":{"n":2271,"v":[929,1282,1427,1507,1763,2044],"c":{"finance_apps":{"n":1494,"v":[1092,1506,1677,1771,2071,2401]}}}}},"GA_UAC-TROAS_Android_tROAS_Pan-India_competitor-Keyword":{"n":858,"v":[1096,1513,1684,1779,2081,2412]},"GA_UAC_Android_Catalyst-Quality-SU_Pan-India":{"n":1907,"v":[778,1074,1196,1263,1477,1712],"c":{"ga_aud-signal_android_generic_catalyst-quality-su":{"n":812,"v":[803,1108,1233,1302,1523,1766]}}}}},"trial":{"n":73613,"v":[319,440,490,518,606,702],"c":{"GA_UAC-TCPA_Android_Start-Trial_Best-Region":{"n":44513,"v":[219,303,337,356,417,483],"c":{"ga_aud-signal_android_options_start-trial":{"n":44126,"v":[218,301,335,353,413,479],"c":{"finance_apps":{"n":8044,"v":[239,330,367,388,454,526],"c":{"oppo_oneplus_cph":{"n":1012,"v":[251,346,385,407,476,552]},"vivo_v":{"n":1314,"v":[244,336,374,395,462,536]}}},"no_apps":{"n":16926,"v":[229,316,351,371,434,503],"c":{"oppo_oneplus_cph":{"n":2106,"v":[241,332,370,391,457,530]},"realme_rmx":{"n":1105,"v":[211,291,324,342,400,464]},"vivo_v":{"n":2270,"v":[239,329,367,387,453,525]},"xiaomi_redmi_poco":{"n":1234,"v":[226,311,347,366,428,496]}}},"not_read":{"n":9332,"v":[193,266,296,313,366,424]},"other_apps":{"n":9824,"v":[206,284,316,334,391,453],"c":{"oppo_oneplus_cph":{"n":1172,"v":[202,279,311,328,384,445]},"vivo_v":{"n":1241,"v":[210,290,323,341,399,462]}}}}}}},"GA_UAC-TROAS_Android_Catalyst-Quality-SU-Trial-Pro_Pan-India":{"n":994,"v":[544,751,835,882,1032,1196]},"GA_UAC-TROAS_Android_Catalyst-Trial&Pro_Pan-India_Univest-Keyword":{"n":2350,"v":[415,572,637,673,787,912],"c":{"ga_open_android_brand-keywords_catalyst-trial&pro":{"n":2305,"v":[445,614,683,722,844,978],"c":{"not_read":{"n":1557,"v":[311,429,477,504,589,683]}}}}},"GA_UAC-TROAS_Android_Catalyst-Trial&Pro_Pan-India_competitor-Keyword":{"n":24998,"v":[462,637,709,749,876,1015],"c":{"ga_open_android_brand-keywords_catalyst-trial&pro":{"n":1948,"v":[402,555,618,653,764,885],"c":{"finance_apps":{"n":814,"v":[490,676,752,795,929,1077]}}},"ga_open_android_competitor-brand-keywords-advisory_catalyst-trial&pro":{"n":7917,"v":[551,760,846,893,1045,1211],"c":{"finance_apps":{"n":3576,"v":[857,1183,1317,1391,1627,1886]},"no_apps":{"n":1744,"v":[358,495,551,582,680,788]},"not_read":{"n":1456,"v":[364,502,559,590,690,800]},"other_apps":{"n":1141,"v":[398,549,611,645,755,875]}}},"ga_open_android_competitor-brand-keywords-equity_catalyst-trial&pro":{"n":2023,"v":[405,559,622,657,768,891],"c":{"finance_apps":{"n":852,"v":[480,662,737,778,910,1055]}}},"ga_open_android_competitor-brand-keywords-fno_catalyst-trial&pro":{"n":9163,"v":[466,643,716,756,884,1025],"c":{"finance_apps":{"n":3847,"v":[744,1027,1143,1207,1412,1637]},"no_apps":{"n":2100,"v":[296,409,455,481,562,652]},"not_read":{"n":1747,"v":[298,411,457,483,565,655]},"other_apps":{"n":1469,"v":[322,444,495,522,611,708]}}},"ga_open_android_competitor-brand-keywords-mutual-funds_catalyst-trial&pro":{"n":1059,"v":[466,643,716,756,884,1025]},"ga_open_android_high-volume-stock-market_keywords_catalyst-trial&pro":{"n":2860,"v":[368,507,565,596,698,809],"c":{"finance_apps":{"n":1051,"v":[453,625,695,734,859,996]},"no_apps":{"n":850,"v":[295,407,453,478,559,648]}}}}}}}}},"meta":{"n":44112,"v":[734,890,928,970,1143,1324],"c":{"purchase":{"n":38468,"v":[815,990,1031,1078,1271,1472],"c":{"FB_MOF_AAA-TROAS_Android_Any-Pro-Sub_Pan-India_Bid":{"n":1673,"v":[1128,1370,1427,1492,1759,2037],"c":{"fb_mof_aaa_android_blue-tick_any-pro-sub_bid":{"n":1107,"v":[1316,1597,1664,1740,2051,2375],"c":{"finance_apps":{"n":870,"v":[1532,1860,1938,2026,2388,2766]}}}}},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India":{"n":18080,"v":[854,1036,1080,1129,1331,1541]},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India_Be_Event":{"n":3892,"v":[937,1138,1185,1239,1460,1692],"c":{"fb_mof_open_android_be-pro-activated_pro-sub":{"n":3168,"v":[932,1132,1179,1233,1453,1683],"c":{"finance_apps":{"n":2983,"v":[954,1158,1207,1262,1487,1723]}}}}},"FB_MOF_Manual-App_Android_Pro-Sub_Pan-India_LAL":{"n":10552,"v":[709,861,897,938,1105,1280],"c":{"fb_mof_lal_android_ltv-20kplus_any-pro-sub":{"n":909,"v":[753,914,952,996,1173,1359]},"fb_mof_lal_android_quality28_any-pro-sub":{"n":3405,"v":[740,898,935,978,1153,1335],"c":{"finance_apps":{"n":3237,"v":[751,911,949,993,1170,1355]}}},"fb_mof_lal_android_quality32_any-pro-sub":{"n":1817,"v":[766,930,969,1014,1194,1383],"c":{"finance_apps":{"n":1734,"v":[740,899,936,979,1154,1336]}}}}}}},"trial":{"n":5546,"v":[277,337,351,367,432,501],"c":{"FB_MOF_AAA_Android_Start-Trial_Pan-India_B4":{"n":1426,"v":[195,237,247,258,304,352],"c":{"fb_mof_aaa_android_best-ads_start-trial":{"n":1040,"v":[179,217,226,236,278,322]}}},"FB_MOF_AAA_Android_Start-Trial_Pan-India_Bid-Cap":{"n":2097,"v":[227,275,286,300,353,409],"c":{"fb_mof_aaa_android_static-only_start-trial_bid-cap":{"n":1260,"v":[233,282,294,308,363,420],"c":{"not_read":{"n":1056,"v":[229,278,289,302,356,413]}}}}},"FB_MOF_AAA_Android_Start-Trial_Pan-India_Static":{"n":1114,"v":[257,312,325,339,400,463],"c":{"fb_mof_aaa_android_static_start-trial":{"n":939,"v":[264,320,334,349,411,476]}}}}}}},"organic":{"n":5986,"v":[662,894,894,902,1035,1164],"c":{"n/a":{"n":5986,"v":[682,922,922,930,1067,1200],"c":{"none":{"n":5986,"v":[685,926,926,934,1072,1206],"c":{"none":{"n":5986,"v":[686,926,926,935,1072,1206],"c":{"finance_apps":{"n":3264,"v":[951,1284,1284,1296,1487,1672]},"no_apps":{"n":1061,"v":[481,650,650,656,752,847]},"not_read":{"n":910,"v":[492,664,664,670,769,865]}}}}}}}}},"other":{"n":7255,"v":[519,567,579,612,717,835],"c":{"n/a":{"n":1433,"v":[629,687,702,741,869,1012]},"purchase":{"n":5822,"v":[480,524,535,565,662,772],"c":{"none":{"n":5312,"v":[448,489,499,527,618,720],"c":{"none":{"n":5312,"v":[443,483,493,521,611,712],"c":{"finance_apps":{"n":2911,"v":[574,627,640,676,792,923]},"not_read":{"n":1077,"v":[317,346,354,374,438,510]}}}}}}}}}}}},"sub_A":{"steps":["plan","ten","apps","age_d0","family","state"],"minn":200,"line":4166.4,"p0":2698,"root":{"n":48306,"v":[1140,1468,1478,1589,2529,3602],"c":{"p001_200":{"n":220,"v":[543,699,704,757,1204,1715]},"p002_500":{"n":467,"v":[506,652,656,705,1122,1599],"c":{"d31p":{"n":265,"v":[309,398,401,431,686,977]}}},"p003_1000":{"n":3126,"v":[761,980,986,1061,1687,2404],"c":{"d0":{"n":342,"v":[1304,1679,1690,1818,2892,4119],"c":{"finance_apps":{"n":287,"v":[1662,2140,2154,2316,3685,5249],"c":{"unknown":{"n":243,"v":[1669,2149,2163,2326,3701,5272]}}}}},"d1_7":{"n":463,"v":[1308,1684,1695,1823,2900,4131],"c":{"finance_apps":{"n":379,"v":[1639,2110,2124,2284,3633,5176],"c":{"unknown":{"n":289,"v":[1577,2030,2044,2198,3496,4981]}}}}},"d31p":{"n":2043,"v":[369,475,479,515,819,1166],"c":{"finance_apps":{"n":665,"v":[845,1087,1095,1177,1873,2668],"c":{"unknown":{"n":489,"v":[1009,1299,1308,1406,2237,3187]}}},"not_read":{"n":1242,"v":[57.0,73.4,73.9,79.5,126,180],"c":{"unknown":{"n":1064,"v":[15.6,20.1,20.3,21.8,34.7,49.4],"c":{"oppo_oneplus_cph":{"n":201,"v":[11.8,15.2,15.3,16.4,26.1,37.2]},"vivo_v":{"n":229,"v":[7.3,9.4,9.5,10.2,16.2,23.0]}}}}}}},"d8_30":{"n":278,"v":[1067,1373,1382,1487,2365,3369],"c":{"finance_apps":{"n":233,"v":[1296,1668,1679,1806,2873,4093]}}}}},"p004_1500":{"n":8951,"v":[434,558,562,604,961,1370],"c":{"d0":{"n":390,"v":[1636,2106,2121,2280,3628,5168],"c":{"finance_apps":{"n":363,"v":[2142,2757,2776,2985,4749,6765],"c":{"unknown":{"n":328,"v":[2256,2904,2924,3144,5002,7125]}}}}},"d1_7":{"n":1819,"v":[702,904,910,978,1557,2217],"c":{"finance_apps":{"n":1378,"v":[907,1167,1175,1264,2010,2864],"c":{"unknown":{"n":1111,"v":[792,1020,1027,1104,1757,2502]}}}}},"d31p":{"n":5998,"v":[193,249,251,270,429,611],"c":{"finance_apps":{"n":1173,"v":[808,1040,1047,1126,1791,2551],"c":{"unknown":{"n":801,"v":[834,1073,1081,1162,1849,2633]}}},"no_apps":{"n":367,"v":[86.3,111,112,120,191,273],"c":{"unknown":{"n":315,"v":[36.0,46.4,46.7,50.2,79.8,114]}}},"not_read":{"n":4183,"v":[16.1,20.7,20.9,22.4,35.7,50.9],"c":{"unknown":{"n":3741,"v":[4.9,6.3,6.3,6.8,10.8,15.4],"c":{"oppo_oneplus_cph":{"n":654,"v":[8.6,11.1,11.2,12.0,19.1,27.3]},"realme_rmx":{"n":444,"v":[3.5,4.5,4.6,4.9,7.8,11.2]},"tecno_infinix":{"n":211,"v":[2.4,3.1,3.1,3.3,5.3,7.5]},"vivo_v":{"n":813,"v":[2.3,3.0,3.0,3.3,5.2,7.4]},"xiaomi_redmi_poco":{"n":516,"v":[9.0,11.6,11.7,12.6,20.0,28.5]}}}}},"other_apps":{"n":275,"v":[81.5,105,106,114,181,257],"c":{"unknown":{"n":228,"v":[38.1,49.0,49.3,53.1,84.4,120]}}}}},"d8_30":{"n":744,"v":[535,689,694,746,1186,1690],"c":{"finance_apps":{"n":454,"v":[781,1006,1012,1088,1732,2467],"c":{"unknown":{"n":337,"v":[772,994,1001,1076,1712,2439]}}}}}}},"p005_2000":{"n":6101,"v":[1257,1619,1630,1752,2788,3971],"c":{"d0":{"n":822,"v":[2554,3289,3311,3560,5664,8069],"c":{"finance_apps":{"n":775,"v":[2895,3728,3753,4036,6420,9146],"c":{"unknown":{"n":711,"v":[2960,3811,3837,4125,6563,9349]}}}}},"d1_7":{"n":1394,"v":[1578,2032,2045,2199,3499,4984],"c":{"finance_apps":{"n":1288,"v":[1669,2149,2164,2327,3702,5273],"c":{"unknown":{"n":1030,"v":[1634,2104,2118,2277,3623,5161]}}}}},"d31p":{"n":3326,"v":[741,954,960,1032,1642,2340],"c":{"finance_apps":{"n":1500,"v":[1429,1839,1852,1991,3168,4513],"c":{"unknown":{"n":1145,"v":[1573,2025,2039,2192,3488,4968],"c":{"oppo_oneplus_cph":{"n":274,"v":[1593,2051,2064,2220,3531,5031]}}}}},"no_apps":{"n":254,"v":[339,437,440,473,752,1072],"c":{"unknown":{"n":227,"v":[173,223,224,241,383,546]}}},"not_read":{"n":1411,"v":[121,155,156,168,267,381],"c":{"unknown":{"n":1293,"v":[40.9,52.7,53.0,57.0,90.7,129],"c":{"vivo_v":{"n":216,"v":[58.1,74.8,75.4,81.0,129,184]}}}}}}},"d8_30":{"n":559,"v":[1268,1633,1644,1768,2812,4006],"c":{"finance_apps":{"n":520,"v":[1312,1690,1701,1829,2910,4145],"c":{"unknown":{"n":382,"v":[1220,1571,1581,1700,2705,3853]}}}}}}},"p006_3000":{"n":25139,"v":[535,689,693,746,1186,1690],"c":{"d0":{"n":1073,"v":[4163,5360,5396,5802,9230,13149],"c":{"finance_apps":{"n":1002,"v":[4749,6114,6155,6619,10529,14999],"c":{"unknown":{"n":906,"v":[4771,6143,6185,6650,10580,15071]}}}}},"d1_7":{"n":13449,"v":[322,414,417,448,713,1016],"c":{"finance_apps":{"n":6789,"v":[586,754,759,816,1299,1850],"c":{"25-35":{"n":473,"v":[579,746,751,807,1284,1829]},"36-54":{"n":576,"v":[994,1280,1289,1386,2205,3141]},"unknown":{"n":5501,"v":[548,705,710,763,1215,1730],"c":{"oppo_oneplus_cph":{"n":965,"v":[539,694,699,751,1195,1702],"c":{"Maharashtra":{"n":294,"v":[505,650,655,704,1120,1595]}}},"realme_rmx":{"n":295,"v":[497,639,644,692,1101,1569]},"samsung_a":{"n":321,"v":[638,822,827,890,1415,2016]},"samsung_s_ultra_class":{"n":405,"v":[880,1134,1141,1227,1952,2781]},"vivo_v":{"n":772,"v":[549,706,711,765,1216,1733],"c":{"Maharashtra":{"n":210,"v":[394,507,510,549,873,1244]}}},"xiaomi_redmi_poco":{"n":336,"v":[545,701,706,759,1208,1720]}}}}},"no_apps":{"n":2829,"v":[53.3,68.6,69.1,74.3,118,168],"c":{"unknown":{"n":2612,"v":[9.6,12.4,12.5,13.4,21.3,30.4],"c":{"oppo_oneplus_cph":{"n":368,"v":[6.9,8.9,9.0,9.6,15.3,21.8]},"vivo_v":{"n":401,"v":[3.2,4.1,4.2,4.5,7.1,10.1]}}}}},"not_read":{"n":2262,"v":[59.7,76.9,77.4,83.3,132,189],"c":{"unknown":{"n":2063,"v":[39.9,51.4,51.7,55.6,88.5,126]}}},"other_apps":{"n":1569,"v":[78.5,101,102,109,174,248],"c":{"unknown":{"n":1408,"v":[28.7,37.0,37.2,40.0,63.7,90.7],"c":{"vivo_v":{"n":212,"v":[27.3,35.1,35.4,38.0,60.5,86.2]}}}}}}},"d31p":{"n":4382,"v":[618,796,801,862,1371,1952],"c":{"finance_apps":{"n":1940,"v":[1300,1674,1685,1812,2883,4106],"c":{"36-54":{"n":210,"v":[1530,1969,1983,2132,3391,4831]},"unknown":{"n":1470,"v":[1317,1695,1707,1835,2919,4159],"c":{"oppo_oneplus_cph":{"n":339,"v":[1460,1880,1892,2035,3237,4611]},"vivo_v":{"n":227,"v":[923,1188,1196,1286,2046,2915]}}}}},"no_apps":{"n":626,"v":[153,197,198,213,339,483],"c":{"unknown":{"n":558,"v":[44.1,56.8,57.1,61.4,97.7,139]}}},"not_read":{"n":1320,"v":[111,143,144,154,245,350],"c":{"unknown":{"n":1200,"v":[47.7,61.4,61.8,66.5,106,151],"c":{"oppo_oneplus_cph":{"n":201,"v":[43.2,55.7,56.1,60.3,95.9,137]},"vivo_v":{"n":223,"v":[36.7,47.3,47.6,51.2,81.5,116]}}}}},"other_apps":{"n":496,"v":[206,265,267,287,456,649],"c":{"unknown":{"n":417,"v":[66.6,85.8,86.4,92.9,148,211]}}}}},"d8_30":{"n":6235,"v":[192,247,249,267,425,606],"c":{"finance_apps":{"n":1791,"v":[550,708,712,766,1219,1736],"c":{"unknown":{"n":1407,"v":[503,647,652,701,1115,1588],"c":{"oppo_oneplus_cph":{"n":234,"v":[902,1161,1169,1257,1999,2848]},"vivo_v":{"n":225,"v":[428,551,555,597,950,1353]}}}}},"no_apps":{"n":1511,"v":[32.4,41.7,41.9,45.1,71.8,102],"c":{"unknown":{"n":1367,"v":[9.9,12.7,12.8,13.8,21.9,31.2]}}},"not_read":{"n":1913,"v":[36.0,46.4,46.7,50.2,79.9,114],"c":{"unknown":{"n":1742,"v":[18.9,24.4,24.6,26.4,42.0,59.9]}}},"other_apps":{"n":1020,"v":[45.4,58.4,58.8,63.2,101,143],"c":{"unknown":{"n":896,"v":[8.3,10.7,10.7,11.5,18.4,26.2]}}}}}}},"p007_6000":{"n":1919,"v":[4624,5954,5994,6445,10253,14606],"c":{"d0":{"n":462,"v":[8395,10809,10882,11701,18615,26517],"c":{"finance_apps":{"n":437,"v":[9754,12560,12644,13596,21629,30811],"c":{"unknown":{"n":394,"v":[9819,12643,12728,13686,21772,31015]}}}}},"d1_7":{"n":510,"v":[4681,6027,6067,6524,10378,14784],"c":{"finance_apps":{"n":495,"v":[4726,6085,6126,6587,10479,14928],"c":{"unknown":{"n":397,"v":[4818,6204,6246,6716,10684,15220]}}}}},"d31p":{"n":675,"v":[2931,3773,3799,4085,6498,9257],"c":{"finance_apps":{"n":646,"v":[2531,3259,3281,3528,5613,7996],"c":{"unknown":{"n":469,"v":[2541,3271,3293,3541,5634,8025]}}}}},"d8_30":{"n":272,"v":[3865,4977,5010,5387,8571,12209],"c":{"finance_apps":{"n":265,"v":[3435,4423,4452,4787,7616,10849],"c":{"unknown":{"n":200,"v":[3363,4330,4359,4687,7457,10622]}}}}}}},"p008_10k":{"n":1749,"v":[6582,8474,8531,9173,14594,20789],"c":{"d0":{"n":520,"v":[10541,13573,13664,14692,23374,33296],"c":{"finance_apps":{"n":478,"v":[11725,15096,15198,16342,25998,37035],"c":{"unknown":{"n":423,"v":[12629,16260,16370,17602,28003,39890]}}}}},"d1_7":{"n":428,"v":[5969,7685,7737,8319,13235,18854],"c":{"finance_apps":{"n":414,"v":[5875,7565,7616,8189,13028,18559],"c":{"unknown":{"n":308,"v":[5340,6875,6922,7443,11840,16867]}}}}},"d31p":{"n":584,"v":[5147,6627,6671,7174,11412,16257],"c":{"finance_apps":{"n":561,"v":[4791,6169,6211,6678,10624,15134],"c":{"unknown":{"n":409,"v":[4819,6205,6247,6717,10686,15222]}}}}},"d8_30":{"n":217,"v":[5975,7693,7745,8328,13249,18873],"c":{"finance_apps":{"n":208,"v":[5677,7309,7359,7912,12588,17932]}}}}},"p009_20k":{"n":480,"v":[7345,9457,9521,10237,16287,23201]}}}},"sig_I_NP":{"steps":["ch","ctype","camp","adset","family","state"],"minn":1500,"line":173.0,"root":{"n":82070,"v":[135,173,195,216,260,323],"c":{"google":{"n":2818,"v":[125,123,191,198,218,256],"c":{"trial":{"n":2015,"v":[95.8,94.5,146,152,167,196],"c":{"GA_UAC-TCPA_iOS_Start-Trial_Pan-India":{"n":1908,"v":[67.1,66.2,102,106,117,138]}}}}},"meta":{"n":15166,"v":[122,145,164,194,280,363],"c":{"purchase":{"n":13624,"v":[130,154,175,206,298,387],"c":{"FB_MOF_Manual-App_iOS_Pro-Sub_Pan-India_LAL":{"n":5825,"v":[113,134,152,179,258,335],"c":{"fb_mof_lal_android_ltv-10k-20k_any-pro-sub":{"n":2139,"v":[106,125,142,168,242,314]}}},"FB_MOF_Manual-App_iOS_Purchase_Pan-India":{"n":4097,"v":[135,160,181,214,309,401],"c":{"fb_mof_ios_open_troas":{"n":3349,"v":[122,145,164,194,279,362]}}}}},"trial":{"n":1535,"v":[80.5,95.4,108,128,184,239]}}},"organic":{"n":23335,"v":[153,197,231,258,258,260],"c":{"n/a":{"n":23335,"v":[155,199,233,261,261,262],"c":{"none":{"n":23335,"v":[155,199,233,261,261,262],"c":{"none":{"n":23335,"v":[155,199,233,261,261,262],"c":{"iphone":{"n":5796,"v":[178,229,269,300,300,302],"c":{"Maharashtra":{"n":1510,"v":[157,201,236,264,264,265]}}},"iphone_pro":{"n":2152,"v":[172,222,260,291,291,292]},"iphone_pro_max":{"n":1974,"v":[213,274,322,360,360,362]}}}}}}}}},"other":{"n":40751,"v":[129,177,186,201,248,308],"c":{"n/a":{"n":32467,"v":[154,210,221,239,295,367],"c":{"2143":{"n":5757,"v":[190,259,272,294,363,452],"c":{"2147":{"n":4702,"v":[207,283,297,321,396,493]}}},"2144":{"n":1640,"v":[154,210,220,238,294,366],"c":{"2150":{"n":1593,"v":[155,212,223,241,297,370]}}},"none":{"n":25009,"v":[146,199,209,226,279,347],"c":{"none":{"n":25009,"v":[145,198,208,225,278,346],"c":{"iphone":{"n":6867,"v":[144,196,206,223,275,342],"c":{"Maharashtra":{"n":1848,"v":[147,200,210,227,281,349]}}},"iphone_pro":{"n":2480,"v":[168,229,240,260,321,399]},"iphone_pro_max":{"n":2285,"v":[189,258,271,292,361,449]}}}}}}},"purchase":{"n":8284,"v":[46.1,63.0,66.1,71.5,88.2,110],"c":{"none":{"n":7670,"v":[16.2,22.1,23.2,25.1,31.0,38.6],"c":{"none":{"n":7670,"v":[10.0,13.7,14.4,15.5,19.1,23.8],"c":{"iphone":{"n":2079,"v":[6.0,8.1,8.5,9.2,11.4,14.2]}}}}}}}}}}},"line2":331.4},"sig_I_PAN":{"steps":["ch","family","state"],"minn":300,"line":331.4,"root":{"n":3891,"v":[2897,3726,4202,4654,5601,6954],"c":{"meta":{"n":895,"v":[2572,3047,3453,4080,5880,7638],"c":{"iphone":{"n":317,"v":[2062,2443,2768,3271,4713,6122]}}},"organic":{"n":1073,"v":[3159,4060,4766,5331,5331,5355],"c":{"iphone":{"n":339,"v":[2741,3523,4135,4626,4626,4646]}}},"other":{"n":1713,"v":[3085,4212,4423,4779,5900,7344],"c":{"iphone":{"n":561,"v":[2691,3674,3858,4168,5146,6406]}}}}}},"tri_I":{"steps":["plan","ctype","state"],"minn":800,"line":1186.6,"root":{"n":36527,"v":[1052,1187,1285,1337,1660,2006],"c":{"basic":{"n":3704,"v":[814,918,995,1035,1285,1553],"c":{"n/a":{"n":2789,"v":[792,893,968,1007,1250,1510]}}},"edge":{"n":1797,"v":[938,1058,1146,1193,1480,1789],"c":{"n/a":{"n":1288,"v":[882,995,1078,1121,1392,1682]}}},"super":{"n":15223,"v":[1277,1441,1560,1624,2015,2435],"c":{"n/a":{"n":11206,"v":[1363,1537,1665,1733,2150,2599],"c":{"Delhi":{"n":821,"v":[1318,1486,1609,1675,2079,2512]},"Karnataka":{"n":1731,"v":[1498,1690,1830,1904,2364,2856]},"Maharashtra":{"n":2891,"v":[1349,1522,1648,1715,2129,2573]}}},"purchase":{"n":3194,"v":[1198,1351,1464,1523,1891,2285],"c":{"Maharashtra":{"n":835,"v":[1249,1409,1526,1588,1971,2382]}}},"trial":{"n":819,"v":[1009,1138,1233,1283,1592,1924]}}},"super_higher":{"n":15789,"v":[920,1037,1123,1169,1451,1753],"c":{"n/a":{"n":10820,"v":[971,1095,1186,1234,1532,1852],"c":{"Karnataka":{"n":1574,"v":[1065,1201,1301,1354,1680,2030]},"Maharashtra":{"n":2823,"v":[969,1093,1184,1232,1529,1848]}}},"purchase":{"n":4311,"v":[847,956,1035,1077,1337,1616],"c":{"Maharashtra":{"n":1122,"v":[752,848,919,956,1187,1434]}}}}}}}},"sub_I":{"steps":["plan","ten","age_d0","aft","family","state"],"minn":200,"line":6387.7,"p0":3219,"root":{"n":13967,"v":[2772,3169,3737,4004,5182,7536],"c":{"p003_1000":{"n":957,"v":[1685,1925,2271,2433,3149,4579],"c":{"d0":{"n":228,"v":[1780,2034,2399,2570,3327,4838]},"d1_7":{"n":240,"v":[1578,1804,2128,2279,2950,4290]},"d31p":{"n":390,"v":[1452,1659,1957,2097,2714,3946],"c":{"unknown":{"n":276,"v":[1264,1445,1704,1826,2363,3437]}}}}},"p004_1500":{"n":1675,"v":[1297,1482,1748,1873,2424,3525],"c":{"d0":{"n":256,"v":[1702,1945,2295,2458,3182,4627],"c":{"unknown":{"n":230,"v":[1862,2128,2510,2689,3481,5062]}}},"d1_7":{"n":688,"v":[963,1101,1298,1391,1800,2618],"c":{"unknown":{"n":532,"v":[918,1049,1237,1325,1715,2495],"c":{"after_trial":{"n":480,"v":[803,918,1082,1159,1501,2182]}}}}},"d31p":{"n":519,"v":[1054,1205,1421,1523,1971,2866],"c":{"unknown":{"n":369,"v":[856,979,1154,1237,1601,2328]}}},"d8_30":{"n":212,"v":[1275,1457,1719,1841,2383,3466]}}},"p005_2000":{"n":2131,"v":[2265,2589,3053,3271,4234,6157],"c":{"d0":{"n":521,"v":[2913,3330,3927,4207,5445,7919],"c":{"unknown":{"n":466,"v":[3115,3560,4199,4498,5822,8467],"c":{"after_trial":{"n":269,"v":[3293,3763,4439,4755,6155,8951]}}}}},"d1_7":{"n":643,"v":[2010,2297,2710,2903,3757,5464],"c":{"unknown":{"n":508,"v":[1943,2221,2620,2807,3633,5283],"c":{"after_trial":{"n":373,"v":[1650,1885,2224,2382,3084,4484]}}}}},"d31p":{"n":712,"v":[1994,2280,2689,2880,3728,5422],"c":{"unknown":{"n":505,"v":[1657,1894,2234,2394,3098,4505],"c":{"after_trial":{"n":242,"v":[1653,1889,2228,2387,3089,4492]},"direct":{"n":263,"v":[1516,1733,2044,2190,2834,4122]}}}}},"d8_30":{"n":255,"v":[2029,2319,2735,2931,3793,5516]}}},"p006_3000":{"n":6639,"v":[1429,1633,1926,2064,2671,3884],"c":{"d0":{"n":735,"v":[3862,4414,5206,5578,7219,10499],"c":{"unknown":{"n":661,"v":[4370,4995,5891,6311,8169,11879],"c":{"after_trial":{"n":337,"v":[4758,5438,6414,6872,8894,12934]},"direct":{"n":324,"v":[4166,4762,5616,6017,7788,11325]}}}}},"d1_7":{"n":4340,"v":[928,1061,1251,1340,1735,2523],"c":{"25-35":{"n":545,"v":[710,812,957,1026,1327,1930],"c":{"after_trial":{"n":532,"v":[605,692,816,874,1132,1646]}}},"36-54":{"n":315,"v":[1621,1853,2185,2341,3030,4407],"c":{"after_trial":{"n":307,"v":[1865,2132,2514,2693,3486,5070]}}},"unknown":{"n":3317,"v":[860,982,1159,1241,1607,2337],"c":{"after_trial":{"n":3117,"v":[665,760,897,961,1244,1809],"c":{"iphone":{"n":815,"v":[695,795,938,1004,1300,1891],"c":{"Maharashtra":{"n":212,"v":[705,805,950,1018,1317,1916]}}},"iphone_pro":{"n":371,"v":[622,711,839,899,1163,1692]},"iphone_pro_max":{"n":404,"v":[805,920,1085,1163,1505,2189]}}},"direct":{"n":200,"v":[2436,2784,3284,3518,4554,6622]}}}}},"d31p":{"n":889,"v":[1494,1708,2015,2158,2793,4062],"c":{"unknown":{"n":664,"v":[1441,1647,1942,2081,2693,3917],"c":{"after_trial":{"n":273,"v":[1221,1396,1647,1764,2283,3321]},"direct":{"n":391,"v":[1598,1827,2155,2308,2988,4345]}}}}},"d8_30":{"n":675,"v":[1037,1186,1399,1498,1939,2820],"c":{"unknown":{"n":502,"v":[951,1087,1282,1374,1778,2585],"c":{"after_trial":{"n":409,"v":[716,819,965,1034,1339,1947]}}}}}}},"p007_6000":{"n":974,"v":[5967,6820,8043,8617,11153,16220],"c":{"d0":{"n":292,"v":[8916,10191,12019,12877,16667,24238],"c":{"unknown":{"n":261,"v":[9980,11407,13454,14414,18655,27130]}}},"d1_7":{"n":243,"v":[5187,5928,6992,7491,9695,14100]},"d31p":{"n":288,"v":[5435,6212,7326,7849,10159,14774],"c":{"unknown":{"n":202,"v":[5409,6182,7291,7812,10111,14703]}}}}},"p008_10k":{"n":1059,"v":[8674,9914,11693,12527,16214,23579],"c":{"d0":{"n":358,"v":[13322,15226,17958,19240,24902,36214],"c":{"unknown":{"n":313,"v":[15360,17556,20705,22183,28711,41754]}}},"d1_7":{"n":264,"v":[7543,8621,10168,10893,14099,20504],"c":{"unknown":{"n":204,"v":[6727,7688,9068,9715,12574,18285]}}},"d31p":{"n":310,"v":[7248,8285,9771,10468,13549,19704],"c":{"unknown":{"n":227,"v":[6535,7469,8810,9438,12216,17765]}}}}},"p009_20k":{"n":293,"v":[10212,11672,13767,14749,19089,27761]}}}}};
+  var BAND={p001_200:[0,200],p002_500:[201,500],p003_1000:[501,1000],p004_1500:[1001,1500],p005_2000:[1501,2000],p006_3000:[2001,3000],p007_6000:[3001,6000],p008_10k:[6001,10000],p009_20k:[10001,20000],p010_20kplus:[20001,Infinity]};
+  var LB={
+    ch:{google:'Google',meta:'Meta',other:'Other / unattributed',organic:'Organic (found us himself)'},
+    ctype:{trial:'Trial campaign',purchase:'Subscription (purchase) campaign','n/a':'No ad campaign'},
+    apps:{not_read:'Apps not read yet',no_apps:'No apps',finance_apps:'Finance apps',other_apps:'Other apps'},
+    family:{iphone:'iPhone',iphone_pro:'iPhone Pro',iphone_pro_max:'iPhone Pro Max',oppo_oneplus_cph:'Oppo / OnePlus',realme_rmx:'Realme',samsung_a:'Samsung A',samsung_s_ultra_class:'Samsung S / Ultra',tecno_infinix:'Tecno / Infinix',vivo_v:'Vivo',xiaomi_redmi_poco:'Redmi / Poco'},
+    age_d0:{'18-24':'Age 18-24','25-35':'Age 25-35','36-54':'Age 36-54','55+':'Age 55+',unknown:'No PAN yet (age unknown)'},
+    ten:{d0:'Same day as signup',d1_7:'1 to 7 days after signup',d8_30:'8 to 30 days after signup',d31p:'More than 30 days after signup'},
+    aft:{after_trial:'Paid after a trial',direct:'Bought straight away'},
+    phone:{A:'Android',I:'iPhone'}
+  };
+  var TPLAN={'basic':'Basic trial plan','edge':'Edge trial plan','super':'Super trial plan','super_higher':'Super trial, higher price'};
+  function r0(x){return fmt(Math.round(x))}
+  function lab(step,val,prog){
+    if(step==='plan'){
+      if(prog==='tri') return TPLAN[val]||val;
+      var b=BAND[val]; if(!b) return val;
+      return b[0]===0?('Up to ₹'+fmt(b[1])):(b[1]===Infinity?('₹'+fmt(b[0])+' and more'):('₹'+fmt(b[0])+' to '+fmt(b[1])));
+    }
+    if(step==='camp'||step==='adset') return val==='none'?'(none)':val;
+    var m=LB[step]; return (m&&m[val])||val;
+  }
+  var SM={
+    phone:{q:'Which PHONE: Android or iPhone',when:'The moment he signs up',why:'Everybody has a phone and we see it at once. An iPhone person pays about 6 times more than an Android person.'},
+    ch:{q:'WHERE he came from: a Google ad, a Meta ad, found us himself (organic), or other',when:'The moment he signs up',why:'Different doors bring different people, and they stay different later.'},
+    ctype:{q:'Which KIND OF AD brought him: a trial ad or a subscription ad',when:'The moment he signs up (we read it from the ad name)',why:'The ad promised him a trial or a subscription, and that changes what he does later.'},
+    camp:{q:'Which CAMPAIGN brought him (the name in the ad account)',when:'The moment he signs up (AppsFlyer, our tracking tool, tells us)',why:'Different campaigns bring different people, and campaigns change over time.'},
+    adset:{q:'Which AD GROUP inside the campaign',when:'The moment he signs up (AppsFlyer tells us)',why:'The same idea one step deeper. On its own it tells us very little.'},
+    apps:{q:'Which OTHER APPS are on his phone: money apps, other apps, none, or not read yet (Android only)',when:'The list usually arrives within 5 minutes (for about 82 in 100 Android people). If it has not come yet, the answer is \'not read yet\'',why:'People who already use trading or money apps pay more.'},
+    family:{q:'Which PHONE BRAND AND MODEL: Samsung A, Redmi, Vivo, Oppo, iPhone Pro ...',when:'At signup, when the phone tells us its model (a few phones do not say)',why:'Some phone brands pay more than others. It comes near the end and helps only a little (added 12 Nov).'},
+    state:{q:'Which STATE he lives in',when:'At signup, for about 9 in 10 people. Only states with many users get their own group',why:'People in some states pay more. It comes last, and is used only when the group still has enough old people (added 12 Nov).'},
+    age_d0:{q:'His AGE BAND from his PAN card: 18-24, 25-35, 36-54, 55+',when:'Only if he has already given his PAN card',why:'Older people pay more.'},
+    ten:{q:'HOW LONG AFTER SIGNUP he did this',when:'The moment he does it',why:'People who act on the same day behave differently from people who come back weeks later.'},
+    aft:{q:'Did he try the TRIAL first, or buy straight away?',when:'The moment he pays',why:'People who tried first and then paid are a different group from people who bought directly.'}
+  };
+  function smOf(step,prog){
+    if(step==='plan') return prog==='tri'?{q:'WHICH TRIAL PLAN he took (Super, Edge, Basic, higher price)',when:'The moment he takes the trial',why:'The plan decides the price he pays when the trial ends.'}:{q:'WHICH PLAN he paid for: the size of his first payment',when:'The moment he pays',why:'The plan he bought is the biggest part of his money. The questions only guess what comes AFTER the first payment.'};
+    var s=SM[step];
+    if(step==='age_d0'){
+      if(prog==='sig') return {q:s.q,when:'Only if he gave his PAN card on the signup day',why:'The strongest clue we have. People aged 25 and over pay much more than the 18-24.'};
+      return {q:s.q,when:'Only if he has already given his PAN card',why:'Older people pay more, but most people have no PAN card yet at this step.'};
+    }
+    return s;
+  }
+  var IMP={t1A:[59.7,22.7,5.0,3.0,0.0,9.6,0.0,0.0],t1I:[59.7,22.7,5.0,3.0,0.0,0.0,0.0],t2A:[16.7,22.7,22.4,29.1,4.7,4.4,0.0],t2I:[16.7,22.7,4.4,0.0],
+           tri_A:[24.4,37.7,14.4,1.1,22.2,0.2,0.0],tri_I:[77.9,22.1,0.0],sub_A:[66.6,22.3,9.2,1.9,0.0,0.0],sub_I:[74.2,21.0,3.8,0.9,0.1,0.0]};
+  var GR=[
+    {prog:'sig',name:'Signups',
+     note:'<b>How a signup is guessed, twice.</b> (1) About 5 minutes after he signs up we make the FIRST GUESS with Tree 1. We assume he has no PAN card, because only about 3 in 100 Android and 9 in 100 iPhone people give one on the first day. By then the list of his other apps has arrived for about 82 in 100 Android people. If it has not, the answer is "Apps not read yet". The iPhone gives no app list, so the iPhone tree has no apps question. (2) At the end of the signup day we look again. A PAN card means Tree 2 (these people pay about 22 times more on Android and 14 times more on iPhone). No PAN card means Tree 1 again, now with the apps list that arrived later.',
+     trees:[
+      {name:'1 · Tree 1: first guess, and no PAN card',phoneStep:true,key:function(p){return 'sig_'+p+'_NP'},imp:function(p){return p==='I'?IMP.t1I:IMP.t1A},who:'Everybody at the first guess (about 5 minutes after signup, we assume no PAN card); at the end of the day only people who did NOT give a PAN card',how:'End of day: Android 97 in 100, iPhone 91 in 100',steps:'Phone, then channel, trial or subscription ad, campaign, ad set, then the other apps (Android only), then phone family and region.'},
+      {name:'2 · Tree 2: has a PAN card (end of day)',phoneStep:true,key:function(p){return 'sig_'+p+'_PAN'},imp:function(p){return p==='I'?IMP.t2I:IMP.t2A},who:'People who gave a PAN card by the end of the signup day',how:'Android 3 in 100, iPhone 9 in 100',steps:'Android: phone, then channel first, then age band, then other apps, then trial or subscription ad (then phone family and region). iPhone: phone, then the channel (then phone family and region).'}]},
+    {prog:'tri',name:'Trials',
+     note:'<b>Trial takers:</b> a person pays the ₹1 trial payment. The trial trees never look at the PAN or the age, so everyone is asked the same questions. The money here is what the group pays from that day on.',
+     trees:[
+      {name:'A · Android trial takers',phone:'A',key:'tri_A',imp:function(){return IMP.tri_A},who:'Every Android person who takes a trial',steps:'Where he came from, then trial or subscription ad, then the campaign, then the ad set, then the other apps, then the phone family, then the region. Smallest group we trust: 800 past people.'},
+      {name:'i · iPhone trial takers',phone:'I',key:'tri_I',imp:function(){return IMP.tri_I},who:'Every iPhone person who takes a trial',steps:'Which trial plan he took, then trial or subscription ad, then the region. Smallest group we trust: 800 past people.'}]},
+    {prog:'sub',name:'Subscriptions',
+     note:'<b>Subscribers:</b> a person pays for a subscription (his first payment above ₹50). That first payment is already known, so the questions only guess the money that comes AFTER it. The PAN card comes in only as the age question, and most people have no PAN card yet at that moment (about 85 in 100 Android and 77 in 100 iPhone subscribers), so that question usually answers "No PAN yet".',
+     trees:[
+      {name:'A · Android subscribers',phone:'A',key:'sub_A',imp:function(){return IMP.sub_A},who:'Every Android person who pays for a subscription',steps:'Which plan he paid for, then how long after signup, then the other apps, then his age from the PAN card, then the phone family, then the region. Smallest group we trust: 200 past people.'},
+      {name:'i · iPhone subscribers',phone:'I',key:'sub_I',imp:function(){return IMP.sub_I},who:'Every iPhone person who pays for a subscription',steps:'Which plan he paid for, then how long after signup, then his age from the PAN card, then did he come through a trial first, then the phone family, then the region. Smallest group we trust: 200 past people.'}]}
+  ];
+  var xg=document.getElementById('xg'), xt=document.getElementById('xt'), xgl=document.getElementById('xglance'), xs=document.getElementById('xsteps'), xr=document.getElementById('xres');
+  var gi=0, ti=0, chosen=[], ex={};
+  function tel(tag,cls,txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e}
+  function sgm(host,labels,cur,pick){
+    host.innerHTML=''; labels.forEach(function(l,i){var b=tel('button',null,l); b.type='button'; b.setAttribute('aria-selected',i===cur?'true':'false'); b.addEventListener('click',function(){pick(i)}); host.appendChild(b)});
+  }
+  function walkTree(T){
+    var rows=[], node, tdata=null, ph=T.phone||null, i, step, ch, keys, pick;
+    if(T.phoneStep){
+      var ra=X[T.key('A')].root, ri=X[T.key('I')].root, nn=ra.n+ri.n;
+      node={n:nn,v:[(ra.v[0]*ra.n+ri.v[0]*ri.n)/nn],c:{A:ra,I:ri}};
+    } else { tdata=X[T.key]; node=tdata.root }
+    var start=node;
+    for(i=0;;i++){
+      if(T.phoneStep){ if(i===0) step='phone'; else step=tdata.steps[i-1]; } else step=tdata.steps[i];
+      if(!step) break;
+      ch=node.c;
+      if(!ch){ rows.push({stop:true,i:i,step:step}); break }
+      keys=Object.keys(ch).sort(function(a,b){return ch[b].n-ch[a].n});
+      pick=chosen[i]; if(pick===undefined||!ch[pick]) pick=keys[0];
+      rows.push({i:i,step:step,keys:keys,ch:ch,pick:pick,parent:node});
+      node=ch[pick];
+      if(T.phoneStep&&i===0){ ph=pick; tdata=X[T.key(pick)] }
+    }
+    return {rows:rows,last:node,tdata:tdata,ph:ph,start:start};
+  }
+  function renderX(){
+    var G=GR[gi], T=G.trees[ti], prog=G.prog;
+    sgm(xg,GR.map(function(g){return g.name}),gi,function(k){gi=k; ti=0; chosen=[]; ex={}; renderX()});
+    sgm(xt,G.trees.map(function(t){return t.name}),ti,function(k){ti=k; chosen=[]; ex={}; renderX()});
+    var W=walkTree(T);
+    xgl.innerHTML='';
+    var gl=tel('div'); gl.innerHTML='<b>Who goes in:</b> '+T.who+'.'+(T.how?' <b>How many:</b> '+T.how+'.':'')+' <b>The steps, in order:</b> '+T.steps; xgl.appendChild(gl);
+    var nt=tel('div'); nt.style.marginTop='8px'; nt.innerHTML=G.note; xgl.appendChild(nt);
+    xs.innerHTML='';
+    // step 0 = start
+    var s0=tel('div','xst start'); s0.appendChild(tel('div','ix','0'));
+    var m0=tel('div','mn'); m0.appendChild(tel('div','q','START: everybody in this tree')); m0.appendChild(tel('div','wn',r0(W.start.n)+' past people (the last 120 days), who paid about ₹'+r0(W.start.v[0])+' each by day 6'+(prog==='sub'?' after their first payment':'')+'.')); s0.appendChild(m0); s0.appendChild(tel('div')); xs.appendChild(s0);
+    W.rows.forEach(function(R){
+      var card=tel('div','xst'+(R.stop?' stop':''));
+      card.appendChild(tel('div','ix',String(R.i+1)));
+      var mn=tel('div','mn'); var meta=smOf(R.step,prog);
+      if(R.stop){
+        card.appendChild(tel('div','ix','■')).textContent='■'; card.removeChild(card.firstChild);
+        mn.appendChild(tel('div','q','STOP: '+meta.q)); mn.appendChild(tel('div','wn','No answer to this question has enough past people (the smallest group we trust is '+r0(W.tdata?W.tdata.minn:0)+'), so we stop here and keep the group we already have.'));
+        card.appendChild(mn); card.appendChild(tel('div')); xs.appendChild(card); return;
+      }
+      var qh=tel('div'); qh.appendChild(tel('div','q',meta.q)); qh.appendChild(tel('div','wn','When we know it: '+meta.when)); mn.appendChild(qh);
+      var opts=tel('div','opts'); var lim=ex[R.i]?R.keys.length:8;
+      R.keys.slice(0,lim).forEach(function(k){
+        var c=R.ch[k], b=tel('button'); b.type='button'; b.setAttribute('aria-pressed',k===R.pick?'true':'false');
+        b.appendChild(tel('span',null,lab(R.step,k,prog))); b.appendChild(tel('small',null,'₹'+r0(c.v[0])+' · '+(100*c.n/R.parent.n>=1?Math.round(100*c.n/R.parent.n):'under 1')+'%'));
+        b.addEventListener('click',function(){chosen[R.i]=k; chosen.length=R.i+1; renderX()}); opts.appendChild(b);
+      });
+      if(R.keys.length>8){var mb=tel('button','more',ex[R.i]?'Show fewer answers':'Show all '+R.keys.length+' answers'); mb.type='button'; mb.addEventListener('click',function(){ex[R.i]=!ex[R.i]; renderX()}); opts.appendChild(mb)}
+      mn.appendChild(opts);
+      var sel=R.ch[R.pick], pct=Math.max(4,100*(Math.log10(sel.n)-1)/(Math.log10(W.start.n)-1));
+      var af=tel('div','after'); var tr=tel('div','track'); var fl=tel('div','fill'); fl.style.width=pct.toFixed(1)+'%'; tr.appendChild(fl); af.appendChild(tr); af.appendChild(tel('span',null,'group now: '+r0(sel.n)+' old people · they paid ₹'+r0(sel.v[0])+' each by day 6')); mn.appendChild(af);
+      mn.appendChild(tel('div','why','Why we ask: '+meta.why));
+      card.appendChild(mn);
+      var imArr=T.imp(W.ph), im=imArr[R.i], box=tel('div','im'); box.appendChild(tel('small',null,'How much it matters'));
+      if(im===undefined){ var nb=tel('b',null,'new'); nb.style.fontSize='13px'; box.appendChild(nb); box.appendChild(tel('small',null,'adds very little')) }
+      else { box.appendChild(tel('b',null,im.toFixed(1)+' / 100')); var ib=tel('div','ib'); var ii=tel('i'); ii.style.width=Math.min(100,im)+'%'; ib.appendChild(ii); box.appendChild(ib) }
+      card.appendChild(box); xs.appendChild(card);
+    });
+    // ---------- the verdict, in plain words: the average person against people just like him
+    xr.innerHTML=''; xr.className='xr';
+    var L1=W.last, td=W.tdata, ph2=W.ph, phName=ph2==='I'?'iPhone':'Android';
+    var picks=W.rows.filter(function(R){return !R.stop}).map(function(R){return lab(R.step,R.pick,prog)});
+    var stopped=W.rows.some(function(R){return R.stop});
+    var line=td.line, v6=L1.v[0], v30=L1.v[1], isSub=prog==='sub', isNP=td.line2!==undefined;
+    function money(n){return '₹'+r0(n)}
+    var cls, plan=null, bd=[0,0], need=0, diff=Math.abs(Math.round(line)-Math.round(v30)), planTxt='';
+    if(isSub){
+      plan=W.rows[0]&&W.rows[0].pick; bd=BAND[plan]||[0,0]; need=Math.max(0,Math.round(line-v30)); planTxt=lab('plan',plan,'sub');
+      cls=bd[0]>=need?'good':(bd[1]<need?'bad':'mid');
+    } else { cls=v30>=line?'good':'bad'; }
+    xr.className='xr '+cls;
+    var stamp=cls==='good'?'1 · GOOD':(cls==='bad'?'0 · BAD':'1 or 0');
+    var meaning=cls==='good'?'A 1 means people like him pay the same or more than the average person.':(cls==='bad'?'A 0 means people like him pay less than the average person. It does not mean he pays nothing.':'His first payment decides. If it is big enough he is a 1. If not, he is a 0.');
+    var when=prog==='sig'?(isNP?'First guess, about 5 minutes after signup':'End-of-day guess, because he gave a PAN card'):(prog==='tri'?'Guess made the moment he takes the trial':'Guess made the moment he pays');
+    var avgName, avgSub, avgSentence;
+    if(prog==='sig'){
+      if(isNP){avgName='The average '+phName+' person'; avgSub='who just signed up and has no PAN card yet'; avgSentence='The average '+phName+' person who just signed up and has no PAN card yet pays '+money(line)+' in 30 days.'}
+      else {avgName='The average of ALL '+phName+' signups'; avgSub='with a PAN card or without'; avgSentence='At the end of the day everyone is compared with the same average: all '+phName+' signups, PAN card or not. That average is '+money(line)+' in 30 days.'}
+    } else if(prog==='tri'){avgName='The average '+phName+' trial taker'; avgSub='counted from the day he takes the trial'; avgSentence='The average '+phName+' trial taker pays '+money(line)+' in 30 days.'}
+    else {avgName='The average '+phName+' subscriber'; avgSub='his first payment is counted too'; avgSentence='The average '+phName+' subscriber pays '+money(line)+' in 30 days, first payment included.'}
+
+    xr.appendChild(tel('div','k','The verdict · why he is a 1 or a 0'));
+    var pth=tel('div','path'); pth.appendChild(tel('em',null,'His answers: ')); picks.forEach(function(p,k){ if(k) pth.appendChild(tel('i',null,' and ')); pth.appendChild(tel('span',null,p)) }); xr.appendChild(pth);
+
+    var vg=tel('div','vgrid');
+    var st=tel('div','vstamp'); st.appendChild(tel('div','vs-k',when)); st.appendChild(tel('div','big1',stamp)); st.appendChild(tel('div','vs-t',meaning)); vg.appendChild(st);
+
+    var rt=tel('div','vright');
+    var cp=tel('div','vcmp');
+    function pcard(c,kick,val,unit,sub){var d=tel('div','vp '+c); d.appendChild(tel('div','vk',kick)); d.appendChild(tel('div','vv',val)); d.appendChild(tel('div','vu',unit)); d.appendChild(tel('div','vsub',sub)); return d}
+    cp.appendChild(pcard('avg',avgName,money(line),isSub?'in 30 days, first payment included':'in 30 days',avgSub));
+    var gp=tel('div','vgap'); 
+    if(isSub){gp.appendChild(tel('small',null,'first payment needed')); gp.appendChild(tel('b',null,money(need)+' or more'))}
+    else {gp.appendChild(tel('small',null,'people like him pay')); gp.appendChild(tel('b',null,diff===0?'about the SAME':money(diff)+(v30>=line?' MORE':' LESS')))}
+    cp.appendChild(gp);
+    cp.appendChild(pcard('grp','People just like him',(isSub?'+':'')+money(v30),isSub?'more, after the first payment, in 30 days':'in 30 days',r0(L1.n)+' old people gave the same answers as he did'));
+    rt.appendChild(cp);
+
+    // the gauge: a bar to scale, with the average person as an amber tick
+    var gz=tel('div','gauge'), flag=tel('div','gflag'), trk=tel('div','gtrack'), mx, pl, legs=[];
+    function seg(c,from,to){var e=tel('i',c); e.style.left=Math.max(0,Math.min(100,from)).toFixed(2)+'%'; e.style.width=Math.max(0,Math.min(100,to)-Math.max(0,Math.min(100,from))).toFixed(2)+'%'; trk.appendChild(e)}
+    if(!isSub){
+      mx=Math.max(v30,line)*1.1; pl=100*line/mx; var pg=100*v30/mx;
+      seg('gf',0,Math.min(pg,pl));
+      if(v30>=line){seg('gp',pl,pg); legs=[['v','People like him: '+money(v30)],['g','The extra they pay: '+money(diff)],['a','The average person: '+money(line)]]}
+      else {seg('ggap',pg,pl); legs=[['v','People like him: '+money(v30)],['h','Short of the average by '+money(diff)],['a','The average person: '+money(line)]]}
+    } else {
+      mx=line*1.35; pl=100*line/mx; var c1=100*v30/mx, c2=100*(v30+bd[0])/mx, c3=100*(v30+bd[1])/mx;
+      seg('gf',0,c1); seg('gp',c1,c2); seg('gr',c2,c3);
+      legs=[['v','What people like him pay after the first payment: '+money(v30)],['g','His first payment (the plan he chose: '+planTxt+')'],['a','The average subscriber: '+money(line)]];
+    }
+    var fs=tel('span',null,'average '+money(line)); fs.style.left=Math.min(88,Math.max(12,pl)).toFixed(1)+'%'; flag.appendChild(fs);
+    var tk=tel('span','gtick'); tk.style.left=pl.toFixed(2)+'%'; trk.appendChild(tk);
+    gz.appendChild(flag); gz.appendChild(trk);
+    var lg=tel('div','gleg'); legs.forEach(function(l){var sp=tel('span'); sp.appendChild(tel('i',l[0])); sp.appendChild(document.createTextNode(l[1])); lg.appendChild(sp)}); gz.appendChild(lg);
+    rt.appendChild(gz);
+    vg.appendChild(rt); xr.appendChild(vg);
+
+    // three plain steps
+    var s1=stopped?'We stopped asking there, because the next question would leave fewer than '+r0(td.minn)+' old people, and a smaller group is a shaky guess.':'We used every question we have.';
+    var verdictSentence=isSub
+      ? avgSentence+' People like him add about '+money(v30)+' after the first payment, so he needs a first payment of '+money(need)+' or more ('+money(line)+' minus '+money(v30)+'). The plan he chose has a first payment of '+planTxt.charAt(0).toLowerCase()+planTxt.slice(1)+'. '+(cls==='good'?'Every first payment in that plan is big enough, so he is a 1.':(cls==='bad'?'Every first payment in that plan is too small, so he is a 0.':'That plan covers both sides, so the exact amount of his first payment decides.'))
+      : avgSentence+' People like him pay '+money(v30)+', which is '+(diff===0?'about the same':money(diff)+(v30>=line?' more':' less'))+'. '+(cls==='good'?'So he is a 1 (good).':'So he is a 0 (bad).');
+    var steps=[
+      ['We find people just like him',r0(L1.n)+' old people gave the same answers as he did. '+s1],
+      isSub?['We see what they paid after their first payment','In the 6 days after their first payment they paid about '+money(v6)+' more each. From that we work out about '+money(v30)+' more each in 30 days.']
+           :['We see what they paid','In their first 6 days they really paid about '+money(v6)+' each. From that we work out about '+money(v30)+' each in 30 days.'],
+      [isSub?'We add his first payment and compare':'We compare with the average person',verdictSentence]
+    ];
+    var ol=tel('ol','vsteps'); steps.forEach(function(x){var li=tel('li'); li.appendChild(tel('b',null,x[0])); li.appendChild(tel('span',null,x[1])); ol.appendChild(li)}); xr.appendChild(ol);
+
+    // what happens at the end of the day (signups only)
+    if(prog==='sig'){
+      var lt=tel('div','vlater'), g2=true;
+      function vn(c,w,m,mc,t){var d=tel('div','vn '+c); d.appendChild(tel('div','w',w)); d.appendChild(tel('div','m '+mc,m)); d.appendChild(tel('div','t',t)); return d}
+      if(isNP){
+        g2=v30>=td.line2;
+        lt.appendChild(vn('now','About 5 minutes after signup',cls==='good'?'1':'0',cls==='good'?'g':'b','The first guess. People like him against '+money(line)+', the average '+phName+' person with no PAN card yet.'));
+        lt.appendChild(vn('','End of the day, still no PAN card',g2?'1':'0',g2?'g':'b','The same group against '+money(td.line2)+', the average of ALL '+phName+' people. The mark is higher now, because the few people with a PAN card are counted too, and they pay a lot.'));
+        lt.appendChild(vn('','End of the day, PAN card given','→','n','He moves to Tree 2, where people pay much more.'));
+      } else {
+        lt.appendChild(vn('','About 5 minutes after signup','?','n','At first we did not know he would give a PAN card, so he was guessed with Tree 1.'));
+        lt.appendChild(vn('now','End of the day, PAN card given',cls==='good'?'1':'0',cls==='good'?'g':'b','Tree 2. People like him against '+money(line)+', the average of ALL '+phName+' people.'));
+      }
+      var lh=tel('div','vlh','And later in the day'); xr.appendChild(lh); xr.appendChild(lt);
+      if(isNP&&cls==='good'&&!g2) xr.appendChild(tel('div','vnote','A person can be a 1 first and a 0 later. A message already sent to Meta is not taken back.'));
+    }
+
+    // money as days pass
+    var tm=tel('div','vtime'); tm.appendChild(tel('div','vlh',isSub?'How much one person like him adds after the first payment, as time passes':'How much one person like him pays, as time passes'));
+    var bars=tel('div','vt-bars'), DL=['6 days','30 days','60 days','90 days','6 months','1 year'], mxv=Math.max.apply(null,L1.v);
+    L1.v.forEach(function(v,k){var c=tel('div','vt-c'); c.appendChild(tel('b',null,money(v))); var bw=tel('div','bw'); var bi=tel('i',k===0?'rl':'gs'); bi.style.height=Math.max(4,100*v/mxv).toFixed(1)+'%'; bw.appendChild(bi); c.appendChild(bw); c.appendChild(tel('span',null,DL[k])); bars.appendChild(c)});
+    tm.appendChild(bars);
+    var tl=tel('div','gleg'); [['g','What old people really paid in their first 6 days'],['v','Our guess for the later days (a whole year cannot be checked before 2027)']].forEach(function(l){var sp=tel('span'); sp.appendChild(tel('i',l[0])); sp.appendChild(document.createTextNode(l[1])); tl.appendChild(sp)}); tm.appendChild(tl);
+    xr.appendChild(tm);
+  }
+  renderX();
+
+
+  /* ---------- scoreboard rings ---------- */
+  var C=289.03;
+  var METRICS={
+    acc:{cap:'Practice test on the past: how close our total guess was to the real total money after 6 days (100% is a perfect match). Over 12 to 13 periods of ten days.',frac:function(v){return v/100},txt:function(v){return v.toFixed(1)+'%'},cls:function(v){return v>=90?'ok':v>=80?'mid':'low'}},
+    good:{cap:'Out of every 100 people scored on 25 Nov, how many we marked 1 (GOOD). Trials mark the most, subscriptions the fewest, because people who pay for a subscription are already a special group.',frac:function(v){return v/100},txt:function(v){return v.toFixed(0)+'%'},cls:function(){return 'neu'}},
+    lift:{cap:'Practice test: how many times more real money a person we marked 1 paid than a person we marked 0 (in 30 days). If the 1 and 0 meant nothing, it would be 1 time. The ring is full at 6 times.',frac:function(v){return Math.min(1,v/6)},txt:function(v){return v.toFixed(1)+'×'},cls:function(){return 'neu'}}
+  };
+  var progEls=document.querySelectorAll('#progs .prog'), mbtns=document.querySelectorAll('#mseg button'), mcap=document.getElementById('mcap');
+  function setMetric(m,animate){
+    var M=METRICS[m]; mcap.textContent=M.cap;
+    Array.prototype.forEach.call(mbtns,function(b){b.setAttribute('aria-selected',b.getAttribute('data-m')===m?'true':'false')});
+    Array.prototype.forEach.call(progEls,function(el){
+      var v=parseFloat(el.getAttribute('data-'+m)), ring=el.querySelector('.ring'), pg=ring.querySelector('.pg'), tx=ring.querySelector('text');
+      ring.setAttribute('class','ring '+M.cls(v)); tx.textContent=M.txt(v);
+      var off=(C*(1-M.frac(v))).toFixed(2);
+      if(animate&&!reduce){pg.style.transition='none'; pg.setAttribute('stroke-dashoffset',C); void pg.getBoundingClientRect(); pg.style.transition=''; requestAnimationFrame(function(){pg.setAttribute('stroke-dashoffset',off)})}
+      else pg.setAttribute('stroke-dashoffset',off);
+    });
+  }
+  Array.prototype.forEach.call(mbtns,function(b){b.addEventListener('click',function(){setMetric(b.getAttribute('data-m'),true)})});
+  setMetric('acc',false);
+
+  /* ---------- pipeline ---------- */
+  var PIPE=[
+    '<b>Pull new days.</b> Every morning at 11:30 the job asks the company database for yesterday\'s signups, trials and plans, and for older days whose money has matured (day 6 from day 7, day 30 from day 31).',
+    '<b>Rebuild the models.</b> The trial and subscription trees are rebuilt from the last 120 days. The chance model (nothing / trial / subscription) learns from ALL past signups since March, using only people whose first 6 days are over, as it stood the morning after the day being guessed.',
+    '<b>Guess yesterday\'s people.</b> Everyone gets a first guess (minute 5) and an end-of-day guess. People who bought a trial or a plan go to those trees; the rest get the chances times what each pays, mixed with the tree. Then a 1 or 0.',
+    '<b>Lock the guesses.</b> Yesterday\'s guesses are saved person by person and never changed. They are what the real test checks later. Nothing is sent to Meta.',
+    '<b>Check with real money.</b> When a locked day is 6 and 30 days old, we fetch the real money and compare it with the old method\'s own lock of the same day. The first live lock (27 Nov people) is judged from 4 Dec.'
+  ];
+  var pdet=document.getElementById('pdet'), nodes=document.querySelectorAll('#pipe .node');
+  function setPipe(i){Array.prototype.forEach.call(nodes,function(n,k){n.setAttribute('aria-pressed',k===i?'true':'false')}); pdet.innerHTML=PIPE[i]}
+  Array.prototype.forEach.call(nodes,function(n){n.addEventListener('click',function(){setPipe(parseInt(n.getAttribute('data-i'),10))})});
+  setPipe(0);
+
+
+})();
+</script>
